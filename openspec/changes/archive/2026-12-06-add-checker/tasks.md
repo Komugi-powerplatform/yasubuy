@@ -31,4 +31,4 @@
 
 ## 6. 完了
 
-- [ ] 6.1 `oss-vet check-proposal . add-checker --stage archive` が通る
+- [x] 6.1 `oss-vet check-proposal . add-checker --stage archive` が通る
