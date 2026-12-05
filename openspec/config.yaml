@@ -1,0 +1,55 @@
+schema: spec-driven
+
+context: |
+  Language: ja
+  All artifacts must be written in ja.
+  Keep OpenSpec structural headings and SHALL/MUST keywords in English.
+
+# Per-artifact rules (optional)
+# Add custom rules for specific artifacts.
+# Example:
+#   rules:
+#     proposal:
+#       - Keep proposals under 500 words
+#       - Always state what is out of scope
+#     tasks:
+#       - Break tasks into chunks of max 2 hours
+
+# Per-operation guidance (optional)
+# Add advisory guidance for how apply and archive work should be conducted.
+# This is separate from artifact rules above.
+# Example:
+#   operations:
+#     apply:
+#       guidance:
+#         - Keep test summaries concise
+#     archive:
+#       guidance:
+#         - Summarize the archive outcome before finishing
+
+# >>> oss-vet prior-art rules（oss-vet install-rules --remove で外せる） >>>
+rules:
+  proposal:
+    - "proposal に「## 既存実装の調査」節を必ず置く。OpenSpec を通す作業は挙動が変わるので「対象外」は使えない。"
+    - "作るものを機能に分け、表（列: 機能 | 判断 | 理由・借りるもの）にする。判断は 採用 / 応用 / 自作 のどれかで書き始める。採用は、自分で書くと 200 行を超えるか間違えやすい分野（認証・暗号・日付・解析器・音声など）で、oss-vet に fail が無いもの（warn は 1 件ずつ許す理由を書く）。応用は考え方・設計を借りるもので、コードを写すのは許容的なライセンスに限り出典の URL・コミット・ライセンス表示を残す（コピーレフトのコードは写さない）。自作は、必要な分が小さい・合う候補が無い・候補がすべて fail で借りる点も無いときで、「既存で足りない点」を書く。"
+    - "依存の候補は `oss-vet npm:<名前> pypi:<名前> github:<owner>/<repo>` で評価し、候補の表（列: 候補 | 総合 | 見送った理由 / 採用の条件）を 2 行以上書く。候補の列には `npm:` などの指定をそのまま書き、総合には oss-vet の結果（pass / warn / fail）を書き写す（check-proposal がかけ直して照合する）。判断表の「採用」の行には候補の指定を書く。パッケージ以外を採用するなら 採用（API）・採用（サービス）・採用（設定）・採用（同梱）・採用（既存）と書く。fail の候補は、ユーザーの決定（decide --by user）がある場合だけ採用できる。"
+    - "探す範囲は GitHub（gh search repos）・パッケージのレジストリ・既存の無料サービス。調べる時間は小さな変更で 15 分、大きな変更でも半日まで。調べなかった範囲は「未調査」と書き、ユーザーの承認を得て decide に起票する。"
+    - "調査節の初めに「調べた時間: 約 N 分（調べた場所）」の行を置く。採用・応用・自作の判断は decide に起票する（--tag prior-art --ref openspec/changes/<変更名>）。proposal を書き終えたら `oss-vet review-proposal . <変更名>`（別セッションの Claude が見落とし・事実・理由を審査する）→ `oss-vet check-proposal . <変更名>` の順に通す。審査が fail なら proposal を直して審査をやり直す。手順は ~/.claude/tools/oss-vet/README.md。"
+    - "途中で機能を足したり方針を変えたりしたら（update-change を含む）、調査節と起票も直し、check-proposal を通し直す。"
+  tasks:
+    - "最初のタスクを「`oss-vet review-proposal . <変更名>` と `oss-vet check-proposal . <変更名>` が通ることを確かめる」にする。最後のタスクを「`oss-vet check-proposal . <変更名> --stage archive` が通る」にする。"
+    - "採用した依存ごとに「版を固定して入れる（lockfile に残す）・その版で oss-vet をかけ直す・パッケージマネージャのクールダウン（7 日）をそろえる」タスクを置く。"
+    - "応用でコードを写すなら、写した箇所に出典の URL・コミット・ライセンス表示を残すタスクを置く。"
+# <<< oss-vet prior-art rules <<<
+
+# >>> oss-vet prior-art rules（oss-vet install-rules --remove で外せる） >>>
+operations:
+  apply:
+    guidance:
+      - "実装を始める前に `oss-vet check-proposal . <変更名>` を実行する（この時点の依存が控えられる）。失敗したら実装に入らず、proposal と起票を直し、審査をやり直す。"
+      - "入れる依存は proposal の判断表にあるものだけにする。表に無い依存を足す、または判断と違う実装にするときは、先に update-change で調査節を直してから進める。"
+      - "依存を入れたら、固定した版で oss-vet をかけ直す。fail ならユーザーの決定が無い限り入れない。"
+  archive:
+    guidance:
+      - "アーカイブの前に `oss-vet check-proposal . <変更名> --stage archive` を通す。実装で入った依存が判断表の採用の行に無い、または入った版が fail なら、アーカイブしない。"
+# <<< oss-vet prior-art rules <<<
