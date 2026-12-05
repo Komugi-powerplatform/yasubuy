@@ -45,4 +45,5 @@ skills/   Claude Code 用の見本のスキル
 
 ## ライセンス
 
-未定（コードと評価用データで分ける予定）。
+- コード（スクリプト・`skills/`）: MIT License（[`LICENSE`](LICENSE)）
+- データと文書（`spec/` `rules/` `packs/` `eval/` と README などの文書）: Creative Commons Attribution 4.0 International（[`LICENSE-DATA`](LICENSE-DATA)）
