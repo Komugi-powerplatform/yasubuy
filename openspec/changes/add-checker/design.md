@@ -4,7 +4,7 @@
 
 - 中身は `spec/schema/*.json`（JSON Schema draft 2020-12）、`rules/tiers.yaml`・`rules/cases.yaml`、`packs/jp/sites.yaml`・`genres.yaml`、Markdown の文書。
 - これまでの検査は、会話の中で使い捨ての Python で行っていた。照合の考え方（`all`・`any`・`eq`・`in`・`gte`、確かめられなかった信号は当たらない）は、そのとき確かめたものをそのまま使う。
-- 実行環境は macOS の手元と、GitHub Actions の ubuntu。Python 3.12 以上を前提にする。
+- 実行環境は macOS の手元と、GitHub Actions の ubuntu。Python 3.13 を前提にする。
 
 ## Goals / Non-Goals
 
@@ -28,7 +28,7 @@
 - **リンク切れの検査:** Markdown の `](相対パス)` を取り出し、ファイルが実在するかだけを見る。コードブロックの中は対象外にする。外部の URL・アンカー・参照形式のリンクは調べない。理由: 協力者に Python 以外の環境を求めないため。
 - **取得用のコードの検出:** `packs/` のファイルを行ごとに見て、`querySelector`・`fetch(`・`DOMParser`・`innerText`・`document.` を含む行を誤りにする。理由: 原則 8 を機械で守るため。誤検出はまれで、パックに JavaScript を書く理由はない。
 - **依存:** `requirements.txt` に `PyYAML==6.0.4` と `jsonschema==4.26.0`、`requirements-dev.txt` に `pytest==9.2.0` を固定する（いずれも oss-vet で評価した版）。pip の `--uploaded-prior-to`（クールダウン）は CI では使わず、固定した版で代える。
-- **CI:** `.github/workflows/check.yml`。`actions/checkout`・`actions/setup-python` をコミットの SHA で固定（タグはコメントに残す）、Python 3.12、依存を入れて `python3 tools/yasubuy_check.py all` と `pytest -q` を実行する。権限は `contents: read` だけにする。
+- **CI:** `.github/workflows/check.yml`。`actions/checkout`・`actions/setup-python` をコミットの SHA で固定（タグはコメントに残す）、Python 3.13、依存を入れて `python3 tools/yasubuy_check.py all` と `pytest -q` を実行する。権限は `contents: read` だけにする。
 
 ## Risks / Trade-offs
 
