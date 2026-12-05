@@ -2,6 +2,8 @@
 
 **版: 0.1.0**（`spec_version: "0.1.0"`）
 
+[`GOVERNANCE.md`](../GOVERNANCE.md#版の付け方) のとおり、仕様（`spec/`）・規則（`rules/`）・パック（`packs/`）は 1 つの版を共有します。`spec_version` はその共有の版を指し、各ファイルの先頭にも同じ値を書きます。
+
 最安の調査を、外から確かめられる形で行うための約束事です。AI エージェントやスキルがこの仕様に従うと、調査ごとに「どこを探したか」「どの段の候補か」「何をなぜ除外したか」が同じ書式で残ります。
 
 用語は [`docs/glossary.md`](../docs/glossary.md)、考え方は [`docs/principles.md`](../docs/principles.md) のとおりです。

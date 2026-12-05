@@ -1,10 +1,10 @@
-# 段の規則の例（rules_version 1）
+# 段の規則の例（版 0.1.0）
 #
 # 規則ごとに「当たる例」と「当たらない例」を置く。店・サイトの名前は架空のもの（.test）だけを使う。
 # signals に書いていない信号は「確かめられなかった」ものとして扱う（spec/tiers.md）。
 # 実行するテストは P1 で作る。それまでは、規則を変えたらこの例を手で照らし合わせる。
 
-rules_version: 1
+spec_version: "0.1.0"
 
 cases:
   # ---- 店 ----
@@ -40,7 +40,7 @@ cases:
     target: store
     about: 登録から 5 年未満で、除外の条件には当たらない → L3
     site: young-shop.test
-    signals: {domain_age_years: 3, payee_type: corporate, payment_methods: card_or_cod_or_postpay, external_verdict: no_warning, cheap_tld: false}
+    signals: {domain_age_years: 3, payee_type: corporate, payment_methods: card_or_cod_or_postpay, external_verdict: no_warning}
     expect: L3
 
   - id: store-bank-only-individual
@@ -64,12 +64,12 @@ cases:
     signals: {domain_age_years: 20, payee_type: corporate, payment_methods: card_or_cod_or_postpay, external_verdict: dangerous}
     expect: L4
 
-  - id: store-cheap-tld-new
+  - id: store-mismatched-payee-card
     target: store
-    about: 安価な TLD で、登録から 1 年未満 → L4
-    site: new-cheap.test
-    signals: {cheap_tld: true, domain_age_years: 0.5}
-    expect: L4
+    about: カード払いが使えても、支払先が店名と違う名義なら L2 にならない → L3
+    site: mismatch.test
+    signals: {domain_age_years: 8, payee_type: mismatched, payment_methods: card_or_cod_or_postpay, external_verdict: no_warning}
+    expect: L3
 
   - id: store-weak-signals-only
     target: store
@@ -82,25 +82,31 @@ cases:
   - id: listing-escrow-reviewed
     target: listing
     about: エスクローがあり、出品者に評価がある → L1
-    signals: {escrow: true, seller_review_count: 152}
+    signals: {escrow: true, seller_review_count: 152, off_platform_request: false}
     expect: L1
 
   - id: listing-escrow-no-reviews
     target: listing
     about: エスクローはあるが、評価が 0 件 → L2
-    signals: {escrow: true, seller_review_count: 0}
+    signals: {escrow: true, seller_review_count: 0, off_platform_request: false}
     expect: L2
 
   - id: listing-handoff
     target: listing
     about: エスクローはないが、手渡しで現物を見てから払える → L2
-    signals: {escrow: false, handoff_in_person: true}
+    signals: {escrow: false, handoff_in_person: true, off_platform_request: false}
     expect: L2
 
   - id: listing-no-escrow
     target: listing
     about: エスクローがなく、手渡しでもない → L3
     signals: {escrow: false, handoff_in_person: false}
+    expect: L3
+
+  - id: listing-unchecked-off-platform
+    target: listing
+    about: 外部への誘導の有無を確かめていなければ、エスクローと評価があっても L1・L2 にならない → L3
+    signals: {escrow: true, seller_review_count: 152}
     expect: L3
 
   - id: listing-off-platform

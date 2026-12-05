@@ -13,7 +13,7 @@
 ## 1. 調査の行（最初に 1 行）
 
 ```json
-{"kind":"run","ts":"2026-12-05T17:40:00+09:00","spec_version":"0.1.0","policy_version":1,"pack":"jp","query":"ゴルフ フルセット","required_composition":"アイアンとパターを含むフルセットで、アイアンがナイキ製"}
+{"kind":"run","ts":"2026-12-05T17:40:00+09:00","spec_version":"0.1.0","policy_version":1,"pack":"jp","rules":"rules/tiers.yaml","query":"ゴルフ フルセット","required_composition":"アイアンとパターを含むフルセットで、アイアンがナイキ製"}
 ```
 
 ## 2. サイトの行（見たサイトごとに 1 行）
@@ -26,10 +26,10 @@
 
 | 項目 | 意味 |
 |---|---|
-| `group` | パックが定義する段階（例: `A`） |
+| `group` | パックが定義する区分（例: `A`） |
 | `site` | パックのサイトの `id` |
 | `status` | `ok` / `zero`（0 件）/ `failed`（取得できなかった）/ `skipped`（回らなかった） |
-| `count` | 一覧で見えた件数。`failed` と `skipped` では省いてよい |
+| `count` | 一覧で見えた件数。`ok` と `zero` では必須、`failed` と `skipped` では省いてよい |
 | `note` | `failed` と `skipped` では理由を必ず書く |
 
 ## 3. 候補の行（詳しく見た候補ごとに 1 行）
@@ -49,9 +49,10 @@
 | `separate` | 方針の `cost.separate_fields` の項目。総額に含めない |
 | `match.result` | `一致` / `不一致` / `要確認`。必須の構成に照らした判定 |
 | `trust.tier` | `L1`〜`L4` |
+| `trust.l4_rule` | L4 のとき、当たった除外の条件の `id`（[`rules/tiers.yaml`](../rules/tiers.yaml)） |
 | `trust.signals` | 段を決めた信号の id と、その値（id は [`rules/tiers.yaml`](../rules/tiers.yaml) の `signals`） |
 | `trust.unverified` | 確かめられなかった信号の id |
-| `excluded` / `exclude_reason` | 除外したかと、その理由。`match.result` が `不一致` のもの、L4 のものは除外する |
+| `excluded` / `exclude_reason` | 除外したかと、その理由。`match.result` が `不一致` のもの、L4 のもの、方針の `trust.show_up_to` より下の段のものは除外する |
 
 ## 書いてはいけないもの（必須）
 
