@@ -1,0 +1,70 @@
+{
+  "proposal_sha256": "961ef4d7db714ce32578afce302b62a152dbb5582af4dfe97a887e3fd1724ea2",
+  "reviewed_at": "2026-12-06T00:11:14+09:00",
+  "model": "sonnet",
+  "budget_usd": 1.0,
+  "cost_usd": 0.0977367,
+  "num_turns": 6,
+  "permission_denials": [],
+  "verdict": "pass",
+  "missed_candidates": [],
+  "false_claims": [],
+  "weak_reasons": [
+    {
+      "row": "Markdown の相対リンク切れ（自作・20 行ほど）",
+      "why": "コードブロック内のリンク、参照形式のリンク、アンカー（#見出し）、URL エンコードを正しく扱うのは間違えやすい。20 行という見積もりは楽観的。外部 URL だけでなくアンカーも検査しないことを明記するか、リンクの抜き出し方を決めておくべき。Python 製の候補（refcheck・linkchecker-py・brokelink・linkcheckmd）は評価数の基準に届かないので見落としにはしないが、検討した旨を書けば理由が強くなる。"
+    },
+    {
+      "row": "段の判定（自作）",
+      "why": "「どの候補も確かめられなかった信号を扱う仕組みを持たない」は少し言い過ぎ。json-logic には missing / 既定値の仕組みがある。ただ、候補はどれも fail で、必要な分も小さいため、自作の結論は基準に合っている。"
+    },
+    {
+      "row": "CI（actions をタグで固定）",
+      "why": "タグは付け替えられる。サプライチェーンの面では、コミット SHA で固定するほうが強い。基準違反ではない。"
+    }
+  ],
+  "criteria_violations": [],
+  "searches": [
+    {
+      "tool": "gh search repos",
+      "query": "markdown link check (sort by stars)"
+    },
+    {
+      "tool": "gh search repos",
+      "query": "rule engine python (sort by stars)"
+    },
+    {
+      "tool": "gh search repos",
+      "query": "json logic python (sort by stars)"
+    },
+    {
+      "tool": "gh search repos",
+      "query": "yaml lint schema validate python (sort by stars)"
+    },
+    {
+      "tool": "gh api",
+      "query": "repos/santalvarez/python-rule-engine（62 stars）"
+    },
+    {
+      "tool": "gh api",
+      "query": "repos/CacheControl/json-rules-engine（3153 stars, JavaScript）"
+    },
+    {
+      "tool": "gh api",
+      "query": "repos/lycheeverse/lychee（4182 stars）"
+    },
+    {
+      "tool": "gh api",
+      "query": "repos/remarkjs/remark-validate-links（125 stars）"
+    },
+    {
+      "tool": "WebSearch",
+      "query": "python check broken relative links markdown files CLI"
+    },
+    {
+      "tool": "WebSearch",
+      "query": "python rule engine library json conditions all any"
+    }
+  ],
+  "summary": "判定は pass です。基準を満たしていて表に出てこない候補、事実と違う記述、基準違反は見つかりませんでした。\n\n**見落とし**\n- 段の判定（規則の評価器）：Python で使える候補に、スター 1,000 以上のものはありませんでした。最も近い python-rule-engine は 62 スターです。json-rules-engine は 3,153 スターですが JavaScript 製で、Python からそのままは使えません。\n- Markdown のリンク検査：Python 製の候補（refcheck、linkchecker-py、brokelink、linkcheckmd）は、どれもスター数が少ないとみられます。スター数とダウンロード数は確かめていません。lychee（4,182 スター）は表に出ています。remark-validate-links（125 スター）は Node が要ります。\n- YAML の読み込み、JSON Schema の検査、テスト、CI：表の採用は妥当です。\n\n**理由が弱い点（不合格にはしない）**\n- リンク検査を 20 行で作るという見積もりは楽観的です。コードブロック内のリンク、参照形式のリンク、アンカーなど、正しく扱いにくい点が残ります。\n- 「確かめられなかった信号を扱う仕組みがどの候補にも無い」は少し言い過ぎです。json-logic には missing や既定値の仕組みがあります。ただ候補はすべて fail で、必要な機能も小さいので、自作という結論は基準に合っています。\n- actions をタグで固定するより、コミット SHA で固定するほうが安全です。"
+}
