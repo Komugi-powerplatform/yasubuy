@@ -1,0 +1,110 @@
+# 段の規則の例（rules_version 1）
+#
+# 規則ごとに「当たる例」と「当たらない例」を置く。店・サイトの名前は架空のもの（.test）だけを使う。
+# signals に書いていない信号は「確かめられなかった」ものとして扱う（spec/tiers.md）。
+# 実行するテストは P1 で作る。それまでは、規則を変えたらこの例を手で照らし合わせる。
+
+rules_version: 1
+
+cases:
+  # ---- 店 ----
+  - id: store-mall-protection
+    target: store
+    about: モールの購入保護が効く出店は、ドメインの年数を問わず L1
+    site: shop-a.example-mall.test
+    signals: {mall_buyer_protection: true, domain_age_years: 2}
+    expect: L1
+
+  - id: store-old-corporate-card
+    target: store
+    about: 登録から 10 年以上・法人の支払先・カード払い・外部の判定で危険なし → L1
+    site: old-shop.test
+    signals: {domain_age_years: 15, payee_type: corporate, payment_methods: card_or_cod_or_postpay, external_verdict: no_warning}
+    expect: L1
+
+  - id: store-l1-missing-verdict
+    target: store
+    about: 外部の判定を確かめられなかったら、ほかがそろっていても L1・L2 にならない（推測で段を上げない）
+    site: old-shop-2.test
+    signals: {domain_age_years: 15, payee_type: corporate, payment_methods: card_or_cod_or_postpay}
+    expect: L3
+
+  - id: store-mid-age
+    target: store
+    about: 登録から 5〜10 年で、法人の支払先と危険なしの判定 → L2
+    site: mid-shop.test
+    signals: {domain_age_years: 7, payee_type: corporate, payment_methods: card_or_cod_or_postpay, external_verdict: no_warning}
+    expect: L2
+
+  - id: store-young
+    target: store
+    about: 登録から 5 年未満で、除外の条件には当たらない → L3
+    site: young-shop.test
+    signals: {domain_age_years: 3, payee_type: corporate, payment_methods: card_or_cod_or_postpay, external_verdict: no_warning, cheap_tld: false}
+    expect: L3
+
+  - id: store-bank-only-individual
+    target: store
+    about: 銀行振込のみで、支払先が個人名 → L4（ほかの信号がよくても除外）
+    site: bank-only.test
+    signals: {domain_age_years: 12, payee_type: individual, payment_methods: bank_transfer_only, external_verdict: no_warning}
+    expect: L4
+
+  - id: store-bank-only-corporate
+    target: store
+    about: 銀行振込のみでも、支払先が法人名なら L4 にはならない（この例は L2）
+    site: bank-only-corp.test
+    signals: {domain_age_years: 8, payee_type: corporate, payment_methods: bank_transfer_only, external_verdict: no_warning}
+    expect: L2
+
+  - id: store-dangerous-verdict
+    target: store
+    about: 外部の判定で危険 → L4
+    site: flagged.test
+    signals: {domain_age_years: 20, payee_type: corporate, payment_methods: card_or_cod_or_postpay, external_verdict: dangerous}
+    expect: L4
+
+  - id: store-cheap-tld-new
+    target: store
+    about: 安価な TLD で、登録から 1 年未満 → L4
+    site: new-cheap.test
+    signals: {cheap_tld: true, domain_age_years: 0.5}
+    expect: L4
+
+  - id: store-weak-signals-only
+    target: store
+    about: 弱い信号（特定商取引法の表記・デザイン・レビュー・大きな値引き）だけでは段は上がらない → L3
+    site: pretty-shop.test
+    signals: {tokushoho_page: true, site_design: true, onsite_reviews: 4.8, discount_rate: 0.6}
+    expect: L3
+
+  # ---- 出品 ----
+  - id: listing-escrow-reviewed
+    target: listing
+    about: エスクローがあり、出品者に評価がある → L1
+    signals: {escrow: true, seller_review_count: 152}
+    expect: L1
+
+  - id: listing-escrow-no-reviews
+    target: listing
+    about: エスクローはあるが、評価が 0 件 → L2
+    signals: {escrow: true, seller_review_count: 0}
+    expect: L2
+
+  - id: listing-handoff
+    target: listing
+    about: エスクローはないが、手渡しで現物を見てから払える → L2
+    signals: {escrow: false, handoff_in_person: true}
+    expect: L2
+
+  - id: listing-no-escrow
+    target: listing
+    about: エスクローがなく、手渡しでもない → L3
+    signals: {escrow: false, handoff_in_person: false}
+    expect: L3
+
+  - id: listing-off-platform
+    target: listing
+    about: 運営の外での支払いへの誘導がある → L4（エスクローや評価があっても除外）
+    signals: {escrow: true, seller_review_count: 300, off_platform_request: true}
+    expect: L4

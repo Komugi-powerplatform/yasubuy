@@ -1,0 +1,166 @@
+# 段の規則（rules_version 1、spec 0.1.0 に対応）
+#
+# - 段の意味と、確かめられなかった信号の扱いは spec/tiers.md のとおり。
+# - 判定は order の順に条件を当て、最初に当たった段に決める。どれにも当たらなければ最後の段。
+# - 確かめられなかった信号は「条件を満たさない」として扱う（段を上げる方向に推測しない）。
+# - 数値のしきい値に "provisional: true" とあるものは仮の値。評価用データで確かめてから確定する。
+# - 規則を変えるときは、根拠（evidence: sources のキー）を付ける（GOVERNANCE.md・原則 9）。
+# - rationale（notes のキー）は仕組みの説明で、外部の根拠ではない。evidence が空の信号は、根拠の付与が残っている。
+
+rules_version: 1
+spec_version: "0.1.0"
+
+sources:
+  beyond_phish: "Bitaab et al. (2023) Beyond Phish: Toward Detecting Fraudulent e-Commerce Websites at Scale. IEEE S&P."
+  scammagnifier: "Bitaab et al. (2025) SCAMMAGNIFIER: Piercing the Veil of Fraudulent Shopping Website Campaigns. NDSS."
+  npa_fake_shop: "警察庁「偽ショッピングサイト・詐欺サイト対策」 https://www.npa.go.jp/bureau/cyber/countermeasures/fake-shop.html （2026-12-05 確認）"
+  sagicheck: "SAGICHECK（JC3 の情報をもとにした判定サービス） https://sagicheck.jp/"
+
+signals:
+  # ---- 店（store）の信号 ----
+  mall_buyer_protection:
+    target: store
+    strength: strong
+    values: [true, false]
+    label: 出店しているモールの購入保護が、その注文に効く
+    how: モールの購入保護の規約と、注文画面の表示で確かめる
+    rationale: [mall_protection_note]
+    evidence: []   # 外部の根拠は未付与
+  domain_age_years:
+    target: store
+    strength: strong
+    values: number
+    label: ドメインの登録からの年数
+    how: ".jp は `whois -h whois.jprs.jp \"{domain}/e\"` の [Created on]、それ以外は `whois {domain}` の Creation Date"
+    evidence: [beyond_phish]
+  payee_type:
+    target: store
+    strength: strong
+    values: [corporate, individual, mismatched]
+    label: 支払先の名義（法人名／個人名／店名と違う名義）
+    how: 購入手続きの手前（支払方法の案内・特定商取引法の表記の支払方法）で確かめる。購入の手続きは進めない
+    evidence: [scammagnifier, npa_fake_shop]
+  payment_methods:
+    target: store
+    strength: strong
+    values: [card_or_cod_or_postpay, bank_transfer_only]
+    label: 使える支払方法（カード・代引き・後払いのどれかが使える／銀行振込のみ）
+    how: 支払方法の案内で確かめる
+    evidence: [npa_fake_shop]
+  external_verdict:
+    target: store
+    strength: strong
+    values: [no_warning, dangerous]
+    label: 外部の判定サービスの結果（危険の判定なし／危険）
+    how: SAGICHECK に URL を入れて確かめる
+    evidence: [sagicheck]
+  cheap_tld:
+    target: store
+    strength: strong
+    values: [true, false]
+    label: 安価に取れるトップレベルドメインを使っている
+    how: ドメインの末尾で判断する。どの末尾を安価とみなすかの一覧は、まだ決めていない（未定のあいだは「確かめられなかった」として扱う）
+    evidence: [beyond_phish]
+
+  # ---- 出品（listing）の信号 ----
+  escrow:
+    target: listing
+    strength: strong
+    values: [true, false]
+    label: 運営による決済保護（エスクロー）がその取引に効く
+    how: 場の取引の仕組みで確かめる（パックの escrow を参照）
+    rationale: [escrow_note]
+    evidence: []   # 外部の根拠は未付与
+  seller_review_count:
+    target: listing
+    strength: strong
+    values: number
+    label: 出品者の評価の件数
+    how: 出品者のページで確かめる
+    rationale: [escrow_note]
+    evidence: []   # 外部の根拠は未付与
+  handoff_in_person:
+    target: listing
+    strength: strong
+    values: [true, false]
+    label: 手渡しで受け取り、現物を見てから支払える
+    how: 出品の受け渡しの条件で確かめる
+    rationale: [escrow_note]
+    evidence: []   # 外部の根拠は未付与
+  off_platform_request:
+    target: listing
+    strength: strong
+    values: [true, false]
+    label: 運営の外での支払い・連絡や、外部のサイトへの誘導がある
+    how: 説明文と、出品者とのやり取りで確かめる
+    evidence: [npa_fake_shop]
+
+  # ---- 弱い信号（段を上げる根拠にしない）----
+  tokushoho_page: {target: store, strength: weak, label: 特定商取引法の表記がある}
+  site_design: {target: store, strength: weak, label: サイトのデザインが整っている}
+  onsite_reviews: {target: store, strength: weak, label: サイト内のレビュー}
+  description_text: {target: listing, strength: weak, label: 説明文の内容}
+  discount_rate:
+    target: store
+    strength: weak
+    label: 相場からの値引きの大きさ
+    note: Beyond Phish は、値引きの大きさが今の詐欺サイトを見分ける手がかりにならなくなったと報告している
+    evidence: [beyond_phish]
+
+notes:  # rationale から参照する仕組みの説明
+  mall_protection_note: モールの購入保護は、モールが代金や返金を保証する仕組みで、店ごとのサイトの信頼とは独立に効く。保護の範囲（金額・条件）はモールごとに違うので、報告に書く
+  escrow_note: エスクローや手渡しは、出品者がだましても代金を失わずに済む仕組み。出品者の評価の件数は、場の中での取引の実績を表す
+
+thresholds:
+  store_l1_domain_age_years: {value: 10, provisional: true, why: "Beyond Phish では、詐欺サイトの登録からの年数は平均約 2 年、正規のサイトは約 13 年。その間に置いた仮の値"}
+  store_l2_domain_age_years: {value: 5, provisional: true, why: "同上。L1 より緩めた仮の値"}
+  store_l4_young_domain_years: {value: 1, provisional: true, why: "安価な TLD と組み合わせたときの、登録から間もないドメインの仮の値"}
+  listing_l1_min_reviews: {value: 1, provisional: true, why: "評価が 1 件以上あれば、場の中での取引の実績がある。件数の目安は、日本のフリマの実態を調べてから決め直す"}
+
+tiers:
+  store:
+    order: [L4, L1, L2, L3]
+    L4:
+      any:
+        - all:
+            - {signal: payment_methods, eq: bank_transfer_only}
+            - {signal: payee_type, in: [individual, mismatched]}
+        - {signal: external_verdict, eq: dangerous}
+        - all:
+            - {signal: cheap_tld, eq: true}
+            - {signal: domain_age_years, lt: store_l4_young_domain_years}
+      reason_label: 除外の条件に当たった（銀行振込のみで支払先が個人名か別名義／外部の判定で危険／安価な TLD で登録から間もない）
+    L1:
+      any:
+        - {signal: mall_buyer_protection, eq: true}
+        - all:
+            - {signal: domain_age_years, gte: store_l1_domain_age_years}
+            - {signal: payee_type, eq: corporate}
+            - {signal: payment_methods, eq: card_or_cod_or_postpay}
+            - {signal: external_verdict, eq: no_warning}
+    L2:
+      all:
+        - {signal: domain_age_years, gte: store_l2_domain_age_years}
+        - any:
+            - {signal: payee_type, eq: corporate}
+            - {signal: payment_methods, eq: card_or_cod_or_postpay}
+        - {signal: external_verdict, eq: no_warning}
+    L3:
+      otherwise: true
+
+  listing:
+    order: [L4, L1, L2, L3]
+    L4:
+      any:
+        - {signal: off_platform_request, eq: true}
+      reason_label: 運営の外での支払い・連絡や、外部のサイトへの誘導
+    L1:
+      all:
+        - {signal: escrow, eq: true}
+        - {signal: seller_review_count, gte: listing_l1_min_reviews}
+    L2:
+      any:
+        - {signal: escrow, eq: true}
+        - {signal: handoff_in_person, eq: true}
+    L3:
+      otherwise: true
