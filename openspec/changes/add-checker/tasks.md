@@ -25,9 +25,9 @@
 ## 5. リポジトリへの適用
 
 - [x] 5.1 `python3 tools/yasubuy_check.py all` をこのリポジトリで実行し、誤り 0 件になることを確かめる（誤りが出たら、中身の誤りか検査の誤りかを切り分けて直す）
-- [ ] 5.2 `.github/workflows/check.yml` を追加し、push して GitHub Actions が成功することを確かめる
-- [ ] 5.3 わざと規則と食い違う例を入れた一時的なブランチで CI が失敗することを確かめ、そのブランチを消す
-- [ ] 5.4 `CONTRIBUTING.md` に、PR の前に `python3 tools/yasubuy_check.py all` を実行することを書く
+- [x] 5.2 `.github/workflows/check.yml` を追加し、push して GitHub Actions が成功することを確かめる
+- [x] 5.3 わざと規則と食い違う例を入れた一時的なブランチで CI が失敗することを確かめ、そのブランチを消す
+- [x] 5.4 `CONTRIBUTING.md` に、PR の前に `python3 tools/yasubuy_check.py all` を実行することを書く
 
 ## 6. 完了
 

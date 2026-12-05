@@ -61,6 +61,18 @@ AI を使って書いた変更も受け付けます。ただし、**PR を出し
 - 用語は [`docs/glossary.md`](docs/glossary.md) のとおりに使います。新しい用語が要るときは、先に用語集に足します。
 - 方針ファイル・規則・パックは YAML で書きます。
 
+## PR を出す前の検査
+
+PR を出す前に、手元で中身の検査とテストを通してください。PR を出すと、同じ検査が GitHub Actions で自動で走ります。
+
+```sh
+python3 -m venv .venv && .venv/bin/pip install -r requirements-dev.txt
+.venv/bin/python tools/yasubuy_check.py all   # 誤りがあれば終了コード 1
+.venv/bin/python -m pytest -q
+```
+
+方針ファイルや証拠の記録を書いたときは、`tools/yasubuy_check.py schema <ファイル>` で検査できます。規約の確認日から 90 日を過ぎたパックの項目は警告として出ます（PR は止まりません）。
+
 ## PR のチェックリスト
 
 PR を出すと、[テンプレート](.github/pull_request_template.md)が表示されます。すべての項目に答えてください。
