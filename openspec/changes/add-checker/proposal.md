@@ -45,6 +45,7 @@
 | YAML の読み込み | 採用 pypi:pyyaml | 解析器は間違えやすい分野。oss-vet は warn（scorecard 4.8、依存の数を取れなかった）。Python で YAML を読む事実上の標準で、推移的な依存がないので許す |
 | JSON Schema での検査 | 採用 pypi:jsonschema | 仕様の解釈（draft 2020-12 の if/then・oneOf）を自分で書くと 200 行を超え、間違えやすい。oss-vet は pass |
 | テストの実行 | 採用 pypi:pytest | 開発用だけ。oss-vet は pass |
+| jsonschema が内部で使う依存 | 採用 pypi:referencing・pypi:jsonschema-specifications・pypi:attrs・pypi:rpds-py | jsonschema を入れると入る推移的な依存で、版を固定する。referencing と jsonschema-specifications は oss-vet が fail だが、理由はスター数だけ（週間ダウンロードは約 1.7 億、既知の脆弱性なし、jsonschema と同じ作者の組織）。ユーザーの決定で採用（D-0009） |
 | 段の判定（規則の評価器） | 自作 | 必要なのは all・any・eq・in・gte と「確かめられなかった信号は当たらない」だけで、50 行ほど。候補の business-rules・rule-engine・json-logic は oss-vet がすべて fail（保守・scorecard・adoption）で、どれも「確かめられなかった信号」を扱う仕組みを持たない。all/any の条件の組という書き方は business-rules と同じ形にしてある |
 | パックの項目の形（必須の項目・値の種類） | 採用 pypi:jsonschema | `packs/schema/sites.schema.json` を置き、`tos` の必須項目と `automated_access` の値を JSON Schema で検査する。上の行と同じ依存 |
 | パックの参照・期限・禁止事項 | 自作 | サイトの `id` の重複・ジャンルからの参照・確認日から 90 日・取得用コードの禁止は、ファイルをまたぐ照合や日付の計算で、スキーマでは表せない。合わせて 40 行ほど |
@@ -56,6 +57,10 @@
 | pypi:pyyaml | warn | 採用。版を固定し、その版で oss-vet をかけ直す |
 | pypi:jsonschema | pass | 採用。版を固定する |
 | pypi:pytest | pass | 採用（開発用）。版を固定する |
+| pypi:referencing | fail | 採用（ユーザーの決定 D-0009）。fail は adoption のスター数だけ。版 0.37.0 に固定 |
+| pypi:jsonschema-specifications | fail | 採用（ユーザーの決定 D-0009）。fail は adoption のスター数だけ。版 2025.9.1 に固定 |
+| pypi:attrs | pass | 採用（jsonschema の依存）。版 26.1.0 に固定 |
+| pypi:rpds-py | warn | 採用（jsonschema の依存）。版 2026.9.1 に固定 |
 | pypi:check-jsonschema | fail | 見送り。license が非標準、adoption がしきい値に届かない。jsonschema を直接使えば足りる |
 | pypi:yamllint | warn | 見送り。GPL-3.0 で、YAML の書式の検査は今は要らない |
 | pypi:business-rules | fail | 見送り。最終リリースが 2022 年（maintenance fail）、scorecard 3.1。all/any の条件の組の形だけ参考にした |
@@ -76,6 +81,6 @@
 ## Impact
 
 - 新しいファイル: `tools/yasubuy_check.py`、`tools/yasubuy/`（`tiers.py`・`checks.py`）、`packs/schema/sites.schema.json`、`tests/`、`.github/workflows/check.yml`、`requirements.txt`、`requirements-dev.txt`
-- 依存: PyYAML・jsonschema（実行用）、pytest（開発用）。いずれも版を固定する。
+- 依存: PyYAML・jsonschema とその推移的な依存（実行用、`requirements.txt` ですべて版を固定）、pytest（開発用、`requirements-dev.txt` で pytest の版だけを固定。pytest の推移的な依存は固定しない）。
 - ライセンス: `tools/` と `tests/` のコードは MIT（README のライセンスの節のとおり）。
 - CI: 非公開のリポジトリでも、GitHub Actions の無料枠で動く。

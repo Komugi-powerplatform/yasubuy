@@ -1,26 +1,22 @@
 {
-  "proposal_sha256": "961ef4d7db714ce32578afce302b62a152dbb5582af4dfe97a887e3fd1724ea2",
-  "reviewed_at": "2026-12-06T00:11:14+09:00",
+  "proposal_sha256": "fd0fa4d005bdc4d2e84a93e7fb946f36aee751175bf58ae8ee59c2fb7fa7a179",
+  "reviewed_at": "2026-12-06T00:21:49+09:00",
   "model": "sonnet",
   "budget_usd": 1.0,
-  "cost_usd": 0.0977367,
-  "num_turns": 6,
+  "cost_usd": 0.1020122,
+  "num_turns": 7,
   "permission_denials": [],
   "verdict": "pass",
   "missed_candidates": [],
   "false_claims": [],
   "weak_reasons": [
     {
-      "row": "Markdown の相対リンク切れ（自作・20 行ほど）",
-      "why": "コードブロック内のリンク、参照形式のリンク、アンカー（#見出し）、URL エンコードを正しく扱うのは間違えやすい。20 行という見積もりは楽観的。外部 URL だけでなくアンカーも検査しないことを明記するか、リンクの抜き出し方を決めておくべき。Python 製の候補（refcheck・linkchecker-py・brokelink・linkcheckmd）は評価数の基準に届かないので見落としにはしないが、検討した旨を書けば理由が強くなる。"
+      "row": "Markdown の相対リンク切れ（自作）",
+      "why": "「20 行ほど」で収まるのは、ファイルの有無だけを調べる場合に限られる。アンカー（#見出し）、URL エンコード、画像のリンク、参照形式のリンクを扱わないことが明記されていない。自作でよいという結論は変わらない。Python 製の linkbust・mdrefcheck・md-link-checker などもあるが、どれもスター 1,000 未満で基準に届かない。"
     },
     {
-      "row": "段の判定（自作）",
-      "why": "「どの候補も確かめられなかった信号を扱う仕組みを持たない」は少し言い過ぎ。json-logic には missing / 既定値の仕組みがある。ただ、候補はどれも fail で、必要な分も小さいため、自作の結論は基準に合っている。"
-    },
-    {
-      "row": "CI（actions をタグで固定）",
-      "why": "タグは付け替えられる。サプライチェーンの面では、コミット SHA で固定するほうが強い。基準違反ではない。"
+      "row": "依存の版の固定（What Changes と Impact）",
+      "why": "What Changes には「版を固定して書く」とあるが、Impact では pytest の推移的な依存を固定しないとしている。互いに食い違っているので、開発用の依存は固定しない方針だと明記したほうがよい。"
     }
   ],
   "criteria_violations": [],
@@ -34,37 +30,25 @@
       "query": "rule engine python (sort by stars)"
     },
     {
-      "tool": "gh search repos",
-      "query": "json logic python (sort by stars)"
+      "tool": "WebSearch",
+      "query": "python check relative links markdown files CLI tool pre-commit"
+    },
+    {
+      "tool": "WebFetch",
+      "query": "https://pypi.org/pypi/rpds-py/json (2026.9.1 の存在を確認)"
     },
     {
       "tool": "gh search repos",
-      "query": "yaml lint schema validate python (sort by stars)"
+      "query": "json logic --language python"
     },
     {
-      "tool": "gh api",
-      "query": "repos/santalvarez/python-rule-engine（62 stars）"
-    },
-    {
-      "tool": "gh api",
-      "query": "repos/CacheControl/json-rules-engine（3153 stars, JavaScript）"
-    },
-    {
-      "tool": "gh api",
-      "query": "repos/lycheeverse/lychee（4182 stars）"
-    },
-    {
-      "tool": "gh api",
-      "query": "repos/remarkjs/remark-validate-links（125 stars）"
+      "tool": "gh search repos",
+      "query": "rules engine --language python"
     },
     {
       "tool": "WebSearch",
-      "query": "python check broken relative links markdown files CLI"
-    },
-    {
-      "tool": "WebSearch",
-      "query": "python rule engine library json conditions all any"
+      "query": "python rules engine library all any conditions popular github stars"
     }
   ],
-  "summary": "判定は pass です。基準を満たしていて表に出てこない候補、事実と違う記述、基準違反は見つかりませんでした。\n\n**見落とし**\n- 段の判定（規則の評価器）：Python で使える候補に、スター 1,000 以上のものはありませんでした。最も近い python-rule-engine は 62 スターです。json-rules-engine は 3,153 スターですが JavaScript 製で、Python からそのままは使えません。\n- Markdown のリンク検査：Python 製の候補（refcheck、linkchecker-py、brokelink、linkcheckmd）は、どれもスター数が少ないとみられます。スター数とダウンロード数は確かめていません。lychee（4,182 スター）は表に出ています。remark-validate-links（125 スター）は Node が要ります。\n- YAML の読み込み、JSON Schema の検査、テスト、CI：表の採用は妥当です。\n\n**理由が弱い点（不合格にはしない）**\n- リンク検査を 20 行で作るという見積もりは楽観的です。コードブロック内のリンク、参照形式のリンク、アンカーなど、正しく扱いにくい点が残ります。\n- 「確かめられなかった信号を扱う仕組みがどの候補にも無い」は少し言い過ぎです。json-logic には missing や既定値の仕組みがあります。ただ候補はすべて fail で、必要な機能も小さいので、自作という結論は基準に合っています。\n- actions をタグで固定するより、コミット SHA で固定するほうが安全です。"
+  "summary": "見落とし・事実の誤り・基準違反は見つからず、判定は pass。\n\n見落とし: 判断表の機能ごとに探した。段の判定に使えそうな規則エンジンのうち、基準（スター 1,000 以上）を満たすのは StackStorm/st2 と cloud-custodian だけだった。どちらも汎用の自動化基盤で、そのまま使える候補ではない。json-logic-py（スター 228）・py-rules-engine など、ほかは基準に届かない。Markdown のリンク検査も、markdown-link-check（スター 723）と lychee は表に載っている。Python 製の linkbust・mdrefcheck などは基準に届かない。YAML・JSON Schema・テスト・CI は有名な候補を採用している。\n\n事実確認: rpds-py の最新版が 2026.9.1 であることを PyPI で確かめた。候補表の判定は別の機械の検査で oss-vet と照合済みなので、見直していない。\n\n基準: fail の候補（referencing・jsonschema-specifications）はユーザーの決定 D-0009 で採用されており、基準どおり。自作の 3 件（規則の評価器・パックの参照と期限・相対リンク）は、必要な分が小さく合う候補も無いという理由で、妥当と判断した。\n\n指摘（軽微）: リンク検査の範囲がはっきりしない。また、依存の版を固定する方針について、What Changes と Impact の書き方が食い違っている。"
 }

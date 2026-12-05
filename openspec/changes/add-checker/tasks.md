@@ -2,19 +2,19 @@
 
 ## 1. 着手前の確認
 
-- [ ] 1.1 `oss-vet review-proposal . add-checker` と `oss-vet check-proposal . add-checker` が通ることを確かめる
+- [x] 1.1 `oss-vet review-proposal . add-checker` と `oss-vet check-proposal . add-checker` が通ることを確かめる
 
 ## 2. 依存
 
-- [ ] 2.1 `requirements.txt`（`PyYAML==6.0.4`・`jsonschema==4.26.0`）と `requirements-dev.txt`（`pytest==9.2.0`）を置き、版を固定する
-- [ ] 2.2 固定した版で `oss-vet pypi:pyyaml@6.0.4 pypi:jsonschema@4.26.0 pypi:pytest@9.2.0` をかけ直し、fail がないことを確かめる。クールダウン（7 日）を満たしていることを確かめる
-- [ ] 2.3 手元に仮想環境を作り、固定した版を入れる
+- [x] 2.1 `requirements.txt`（`PyYAML==6.0.4`・`jsonschema==4.26.0`）と `requirements-dev.txt`（`pytest==9.2.0`）を置き、版を固定する
+- [x] 2.2 固定した版で `oss-vet pypi:pyyaml@6.0.4 pypi:jsonschema@4.26.0 pypi:pytest@9.2.0` をかけ直し、fail がないことを確かめる。クールダウン（7 日）を満たしていることを確かめる
+- [x] 2.3 手元に仮想環境を作り、固定した版を入れる
 
 ## 3. 段の判定（TDD）
 
-- [ ] 3.1 `tests/test_tiers.py` に、spec の各シナリオ（順序・確かめられなかった信号・L4 の条件・しきい値の参照・規則の誤り）のテストを書き、失敗することを確かめる
-- [ ] 3.2 `tools/yasubuy/tiers.py` に `evaluate_tier` と `RuleError` を実装し、テストを通す
-- [ ] 3.3 `rules/cases.yaml` の全例が `evaluate_tier` で `expect` どおりになることを、テストで確かめる
+- [x] 3.1 `tests/test_tiers.py` に、spec の各シナリオ（順序・確かめられなかった信号・L4 の条件・しきい値の参照・規則の誤り）のテストを書き、失敗することを確かめる
+- [x] 3.2 `tools/yasubuy/tiers.py` に `evaluate_tier` と `RuleError` を実装し、テストを通す
+- [x] 3.3 `rules/cases.yaml` の全例が `evaluate_tier` で `expect` どおりになることを、テストで確かめる
 
 ## 4. 検査（TDD）
 
