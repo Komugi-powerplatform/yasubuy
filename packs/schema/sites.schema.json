@@ -1,0 +1,49 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/Komugi-powerplatform/yasubuy/packs/schema/sites.schema.json",
+  "title": "yasubuy pack sites.yaml (spec 0.1.0)",
+  "type": "object",
+  "required": ["spec_version", "region", "groups", "sites"],
+  "properties": {
+    "spec_version": { "type": "string", "pattern": "^\\d+\\.\\d+\\.\\d+$" },
+    "region": { "type": "string" },
+    "groups": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "required": ["label"],
+        "properties": { "label": { "type": "string" }, "note": { "type": "string" } }
+      }
+    },
+    "sites": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "name", "group", "target", "search_url", "tos"],
+        "properties": {
+          "id": { "type": "string", "pattern": "^[a-z0-9][a-z0-9-]*$" },
+          "name": { "type": "string", "minLength": 1 },
+          "group": { "type": "string" },
+          "target": { "enum": ["store", "listing"] },
+          "escrow": { "oneOf": [ { "type": "boolean" }, { "const": "partial" } ] },
+          "search_url": { "type": ["string", "null"] },
+          "shipping": { "type": "string" },
+          "notes": { "type": "array", "items": { "type": "string" } },
+          "tos": {
+            "type": "object",
+            "required": ["url", "checked_at", "automated_access", "clause"],
+            "properties": {
+              "url": { "type": ["string", "null"] },
+              "checked_at": { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$" },
+              "automated_access": { "enum": ["allowed", "conditional", "prohibited", "unknown"] },
+              "clause": { "type": "string", "minLength": 1 },
+              "quote_verified": { "type": "boolean" }
+            },
+            "if": { "properties": { "url": { "type": "null" } } },
+            "then": { "properties": { "automated_access": { "const": "unknown" } } }
+          }
+        }
+      }
+    }
+  }
+}
