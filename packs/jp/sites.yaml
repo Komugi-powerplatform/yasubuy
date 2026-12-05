@@ -1,0 +1,336 @@
+# 日本のサイトのパック（版 0.1.0。仕様・規則と 1 つの版を共有する）
+#
+# - search_url の {q} は URL エンコードしたキーワード。null は「型を確かめていない」。トップページの検索窓から探し、結果の URL で埋める（当て推量で作らない）。
+# - 取得用のコード（一覧を一括で集めるスクリプトなど）はここに置かない（原則 8）。
+# - tos.automated_access:
+#     allowed      … 規約が自動での閲覧を認めている
+#     conditional  … 過度な負荷・不正な操作・営利目的・二次利用などに限って禁じている
+#     prohibited   … 量や目的にかかわらず、自動での閲覧や収集を禁じている（使ったら報告で知らせる。決定 D-0004）
+#     unknown      … 該当する条項が見つからない、または規約を読めなかった
+# - tos の条項の引用は 2026-12-05 に調査用のエージェントが原文から取った。quote_verified: true はメンテナーが原文と突き合わせたもの。
+# - unknown のときは、clause に読めなかった理由か「該当する条項がない」ことを書く。
+# - escrow は場の仕組み。partial は取引の方法によって効くかが変わる（その取引で効くかどうかで、信号 escrow の true / false を決める）。
+# - 「当てはまりそうか」の判断は解釈であり、法的な助言ではない。
+# - tos.checked_at から 90 日を過ぎた項目は「未確認」として扱う（GOVERNANCE.md）。
+
+spec_version: "0.1.0"
+region: jp
+
+groups:
+  A: {label: 大手フリマ・オークション, note: 方針で「必ず回る」にすることを勧める}
+  B: {label: 地域・手渡し, note: 大型品・手渡し向きの品で重要}
+  C: {label: リユース店の EC・モール}
+  D: {label: ジャンルの専門店, note: どのジャンルでどの店を回るかは genres.yaml}
+  E: {label: 海外}
+
+sites:
+  # ---------------- A 大手フリマ・オークション ----------------
+  - id: mercari
+    name: メルカリ（メルカリ Shops を含む）
+    group: A
+    target: listing
+    escrow: true
+    search_url: "https://jp.mercari.com/search?keyword={q}&status=on_sale&sort=price&order=asc"
+    shipping: ほぼ送料込み
+    notes:
+      - メルカリ Shops の出品は、Yahoo!フリマ・ラクマにも同時に出ていることが多い（重複を除く）
+    tos:
+      url: https://static.jp.mercari.com/tos
+      checked_at: 2026-12-05
+      automated_access: unknown
+      clause: "規約本文と禁止行為のガイド（https://help.jp.mercari.com/guide/articles/258/）に、自動での閲覧・収集を扱う条項は見当たらない。第8条で、禁止行為をガイドに委ね、運営が合理的に判断する行為を禁じている"
+      quote_verified: false
+
+  - id: yahoo-auctions
+    name: Yahoo!オークション
+    group: A
+    target: listing
+    escrow: true
+    search_url: "https://auctions.yahoo.co.jp/search/search?p={q}&s1=cbids&o1=a&n=100"
+    shipping: 一覧に受け取りの地域への送料が出る
+    notes:
+      - 当て推量のカテゴリ ID を入れると 0 件になる
+    tos:
+      url: https://www.lycorp.co.jp/ja/company/terms/
+      checked_at: 2026-12-05
+      automated_access: conditional
+      clause: "LINEヤフー共通利用規約 15(5)「BOT、チートツール、その他の技術的手段を利用して当社サービスを不正に操作する行為」。ガイドライン細則 E.1(6)「当社のサーバーまたはネットワークに過度な負荷をかけると当社が合理的に判断する行為」"
+      quote_verified: false
+
+  - id: yahoo-fleamarket
+    name: Yahoo!フリマ
+    group: A
+    target: listing
+    escrow: true
+    search_url: "https://paypayfleamarket.yahoo.co.jp/search/{q}?open=1&sort=price&order=asc"
+    shipping: 全品送料無料
+    notes:
+      - 1 ページに出る件数が少ない。価格帯（minPrice / maxPrice）を区切って複数回見る
+    tos:
+      url: https://paypayfleamarket.yahoo.co.jp/guide/guideline/
+      checked_at: 2026-12-05
+      automated_access: conditional
+      clause: "第7条・第8条「商品にかかる取引に必要な範囲を超えた、他のお客様の個人情報や他のお客様が投稿をしたコンテンツ等の収集および利用は禁止します。」。LINEヤフー共通利用規約も適用される"
+      quote_verified: false
+
+  - id: rakuma
+    name: 楽天ラクマ
+    group: A
+    target: listing
+    escrow: true
+    search_url: "https://fril.jp/s?query={q}&order=asc&sort=sell_price&transaction=selling"
+    shipping: 詳細ページの「配送料の負担」を見る（着払いがある）
+    notes: []
+    tos:
+      url: https://fril.jp/info/policy
+      checked_at: 2026-12-05
+      automated_access: unknown
+      clause: "第19条で禁止事項を「ラクマのルール」に委ねているが、委任先のページは読めなかった。第17条はコンテンツの複製・改変・公衆送信などを、書面の承諾なしに禁じている"
+      quote_verified: false
+
+  # ---------------- B 地域・手渡し ----------------
+  - id: jimoty
+    name: ジモティー
+    group: B
+    target: listing
+    escrow: partial
+    search_url: "https://jmty.jp/{area}/sale?keyword={q}"
+    shipping: 手渡しなら 0 円
+    notes:
+      - "{area} は都道府県のローマ字（tokyo・kanagawa など）。全国の検索の 1 ページ目だけでは、地元の出品を見落とす"
+      - 一覧に受付終了・取引中が混ざる
+      - エスクローはオンライン決済を選んだ取引だけに効く
+    tos:
+      url: https://jmty.jp/about/terms
+      checked_at: 2026-12-05
+      automated_access: prohibited
+      clause: "第2.1.3条「ユーザーは投稿等をクロール等で自動的に収集、解析する行為を行ってはならないものとします。」"
+      quote_verified: true
+
+  - id: facebook-marketplace
+    name: Facebook マーケットプレイス
+    group: B
+    target: listing
+    escrow: false
+    search_url: null
+    shipping: 手渡しが中心
+    notes:
+      - ログインが必要
+    tos:
+      url: https://www.facebook.com/terms/
+      checked_at: 2026-12-05
+      automated_access: prohibited
+      clause: "3.2「弊社から事前の許可を得ることなく、自動化手段を用いて弊社製品のデータにアクセスしたり、データを取得したりすること…は禁止されています。」（ログインの有無を問わない）"
+      quote_verified: false
+
+  # ---------------- C リユース店の EC・モール ----------------
+  - id: 2ndstreet
+    name: 2nd STREET
+    group: C
+    target: store
+    search_url: "https://www.2ndstreet.jp/search?keyword={q}&sortBy=price&sortOrder=asc"
+    notes:
+      - 店舗からの取り寄せができる
+    tos:
+      url: https://www.2ndstreet.jp/guide/contract
+      checked_at: 2026-12-05
+      automated_access: conditional
+      clause: "第9条4項「お客様は、当サービスを利用することにより得られる一切の情報を、当社または当該情報の権利者の事前承諾なしにお客様個人の私的使用以外の目的で複製、出版、放送等、方法の如何を問わず第三者に供さないものとします。」。自動での閲覧を名指しする条項はない"
+      quote_verified: false
+
+  - id: offmall
+    name: オフモール（ハードオフ）
+    group: C
+    target: store
+    search_url: "https://netmall.hardoff.co.jp/search/?q={q}"
+    notes:
+      - 楽器・オーディオ・PC・ゴルフに強い
+    tos:
+      url: https://netmall.hardoff.co.jp/member/CMmMemberEntry.jsp
+      checked_at: 2026-12-05
+      automated_access: conditional
+      clause: "第14条 (8)「サイトに掲載されている写真、画像および文章を二次利用すること」、(10)「本サービス又は当グループサーバー等に過度の負担をかけること」"
+      quote_verified: false
+
+  - id: surugaya
+    name: 駿河屋
+    group: C
+    target: store
+    search_url: null
+    notes:
+      - 本・ゲーム・ホビー
+    tos:
+      url: https://www.suruga-ya.jp/text/tuhan.html
+      checked_at: 2026-12-05
+      automated_access: conditional
+      clause: "通販規約 第26条 (4)「本サービスを妨害する行為」、(7)「不正なアクセスとなる行為、またはそのおそれのある行為」"
+      quote_verified: false
+
+  - id: bookoff
+    name: ブックオフ公式オンラインストア
+    group: C
+    target: store
+    search_url: null
+    notes: []
+    tos:
+      url: https://shopping.bookoff.co.jp/policies/terms
+      checked_at: 2026-12-05
+      automated_access: conditional
+      clause: "第10条「本サービスに支障をきたすおそれのある行為」。第23条「利用者は、権利者の許諾を得ないで、本サービスを通じて提供されるいかなる情報も、著作権法で認められる個人の私的複製等著作権の制限規定の範囲外での使用をすることはできません。」"
+      quote_verified: false
+
+  - id: trefac
+    name: トレジャーファクトリー（トレファク）
+    group: C
+    target: store
+    search_url: null
+    notes:
+      - 家具・家電
+    tos:
+      url: https://www.treasurefactory.co.jp/others/terms.html
+      checked_at: 2026-12-05
+      automated_access: conditional
+      clause: "第4条 ⑧「本件サービスのネットワーク又はシステム等に過度な負担をかける行為」、⑩「当社のネットワーク又はシステム等への不正アクセス」"
+      quote_verified: false
+
+  - id: rakuten-ichiba
+    name: 楽天市場
+    group: C
+    target: store
+    search_url: null
+    notes:
+      - モールの中の出店として扱う（spec/tiers.md）。購入保護の範囲は確かめていない
+    tos:
+      url: https://www.rakuten.co.jp/doc/info/rule/ichiba_shopping.html
+      checked_at: 2026-12-05
+      automated_access: prohibited
+      clause: "第7条1項(7)「当社の事前の許可を得ることなく、自動化された手段（自動購入ツール・ロボットなどこれらに準ずる手段）を用いて商品を購入すること（商品ページ上の情報取得等を含む）」"
+      quote_verified: false
+
+  - id: amazon-jp
+    name: Amazon.co.jp
+    group: C
+    target: store
+    search_url: null
+    notes:
+      - マーケットプレイスの出品者の商品は、モールの中の出店として扱う
+    tos:
+      url: https://www.amazon.co.jp/gp/help/customer/display.html?nodeId=GLSBYFE9MGKKQXXM
+      checked_at: 2026-12-05
+      automated_access: prohibited
+      clause: "利用許可に「データマイニング、ロボットなどのデータ収集・抽出ツールの使用は、一切含まれません。」。エージェント節「エージェントは、常にエージェント条件の第3項に定める要件に厳格に従い自己を明らかにして動作しない限り、アマゾンサービスへのアクセス、その使用、またはやりとりを行うことができません。」"
+      quote_verified: false
+
+  # ---------------- D ジャンルの専門店（どのジャンルで回るかは genres.yaml）----------------
+  - id: golfdo
+    name: ゴルフドゥ
+    group: D
+    target: store
+    search_url: "https://www.golfdo.com/club/model?club_type=17&search={q}"
+    notes:
+      - club_type=17 はクラブセット
+    tos:
+      url: https://www.golfdo.com/guide/term_of_service/
+      checked_at: 2026-12-05
+      automated_access: conditional
+      clause: "禁止事項「当社の承認なく当サイトを通じて、または当サイトに関連して営利を目的とする行為、またはその準備を目的とする行為を行なうこと。」「当サイトの運営を妨げる行為」。自動での閲覧を名指しする条項はない"
+      quote_verified: false
+
+  - id: gdo-used
+    name: GDO 中古クラブ
+    group: D
+    target: store
+    search_url: null
+    notes:
+      - クラブセットの一覧は https://shop.golfdigest.co.jp/used/f/genre_001001008
+    tos:
+      url: https://company.golfdigest.co.jp/reg/19.html
+      checked_at: 2026-12-05
+      automated_access: conditional
+      clause: "第12条(4)「通常利用の範囲を超えてサーバーに負担をかける行為」。第12条 商業行為(3)「当グループサービスを通じて入手したすべての情報について、複製、販売、出版、公開その他の方法において、個人としての私的使用以外の使用をする行為」"
+      quote_verified: false
+
+  - id: mapcamera
+    name: マップカメラ
+    group: D
+    target: store
+    search_url: null
+    notes: [保証付きの中古が多い]
+    tos:
+      url: https://www.mapcamera.com/kiyaku/terms_user.html
+      checked_at: 2026-12-05
+      automated_access: conditional
+      clause: "ユーザーの義務 1)(8)「本サイト及び本サービスの運営を妨げるような行為」。ページ末尾「当社のWEB上の如何なる情報も無断転用を禁止します。」"
+      quote_verified: false
+
+  - id: kitamura
+    name: カメラのキタムラ（中古）
+    group: D
+    target: store
+    search_url: null
+    notes: []
+    tos:
+      url: https://shop.kitamura.jp/ec/guide/kiyaku.html
+      checked_at: 2026-12-05
+      automated_access: unknown
+      clause: "自動での閲覧を扱う条項はない。第11条「当社が著作権を有する著作物の二次利用の一切はお断りしております。」"
+      quote_verified: false
+
+  - id: janpara
+    name: じゃんぱら
+    group: D
+    target: store
+    search_url: null
+    notes:
+      - 2026-12-05 時点で販売サイトが「システムの安全性確認および点検のため」止まっていた
+    tos:
+      url: https://www.janpara.co.jp/contents/members_agreement
+      checked_at: 2026-12-05
+      automated_access: unknown
+      clause: 規約のページを読めなかった
+      quote_verified: false
+
+  - id: iosys
+    name: イオシス
+    group: D
+    target: store
+    search_url: null
+    notes:
+      - robots.txt で検索結果の URL（/items?*）がクローラ向けに除外されている
+    tos:
+      url: null
+      checked_at: 2026-12-05
+      automated_access: unknown
+      clause: サイト全体の利用規約が見つからなかった（保証規約と預かり規約だけ）
+      quote_verified: false
+
+  - id: digimart
+    name: デジマート
+    group: D
+    target: store
+    search_url: null
+    notes: [楽器店の中古を横断して探せる]
+    tos:
+      url: https://www.digimart.net/term/
+      checked_at: 2026-12-05
+      automated_access: conditional
+      clause: "第8条「本サービスに対し、悪影響を及ぼすコンピュータプログラムを使用したり、弊社および弊社グループ会社のシステムに悪影響を及ぼす行為」「本サービスの情報やコンテンツの無断転載・流用、またそれらの再加工・流布・販売等の行為」"
+      quote_verified: false
+
+  # ---------------- E 海外 ----------------
+  - id: ebay
+    name: eBay
+    group: E
+    target: listing
+    escrow: true
+    search_url: "https://www.ebay.com/sch/i.html?_nkw={q}&_sop=15&_ipg=120"
+    shipping: 日本への送料は 1 万円以上がふつう。輸入時の税を概算で足す
+    notes:
+      - お届け先が日本になっていることを確かめる
+      - 公式の API（Browse API など）を使えば、規約に沿って検索できる
+    tos:
+      url: https://www.ebay.com/help/policies/member-behaviour-policies/user-agreement?id=4259
+      checked_at: 2026-12-05
+      automated_access: prohibited
+      clause: "Section 3「use any robot, spider, scraper, data mining tools, data gathering and extraction tools, or other automated means (including, without limitation buy-for-me agents, LLM-driven bots, or any end-to-end flow that attempts to place orders without human review) to access our Services for any purpose, except with the prior express permission of eBay;」"
+      quote_verified: true

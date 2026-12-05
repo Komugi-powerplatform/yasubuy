@@ -1,0 +1,45 @@
+# ジャンルごとの専門店と、必須の構成の書き方の例（版 0.1.0）
+#
+# - sites はすべて sites.yaml の id。区分 D の店を、どのジャンルで回るかを決める。
+# - required_composition_examples は、調査の最初に「何を同じ商品と認めるか」を一文で書くときの例。
+# - common_misses は、タイトルだけでは見抜けない外れのよくある型。
+
+genres:
+  golf:
+    label: ゴルフ
+    sites: [golfdo, gdo-used]
+    required_composition_examples:
+      - アイアンとパターを含むフルセットで、アイアンが指定のブランド製
+      - 指定のモデルのドライバー単品で、ロフトとシャフトの硬さが指定どおり
+    common_misses:
+      - タイトルにブランド名があるのに、そのブランドの品は一部だけ
+      - 子供用・レディース・左利き用
+      - ブランドがバッグやケースだけ
+    notes:
+      - 専門店は単品が中心で、フルセットはまれ
+
+  camera:
+    label: カメラ
+    sites: [mapcamera, kitamura]
+    required_composition_examples:
+      - 指定のボディで、ショット数と付属品（バッテリー・充電器）が書かれている
+    common_misses:
+      - レンズだけ・ボディだけの取り違え
+      - 海外向けの品（保証が国内で効かない）
+
+  pc-phone:
+    label: PC・スマホ
+    sites: [janpara, iosys]
+    required_composition_examples:
+      - 指定のモデルと容量で、ネットワーク利用制限が「◯」
+    common_misses:
+      - 容量・色・SIM の制限の違い
+      - 部品取り用・ジャンク
+
+  instrument:
+    label: 楽器
+    sites: [digimart, offmall]
+    required_composition_examples:
+      - 指定のモデルで、付属のケースの有無が書かれている
+    common_misses:
+      - 型番は同じでも製造の年代・国が違う
