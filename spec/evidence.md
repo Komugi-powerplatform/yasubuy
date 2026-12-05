@@ -1,0 +1,64 @@
+# 証拠の記録
+
+1 回の調査ごとに 1 つのディレクトリを作り、`evidence.jsonl`（1 行 1 件の JSON）と、利用者に出した報告 `report.md` を置きます。
+
+```
+{evidence_dir}/{YYYYMMDD-HHMM}-{品名の短い英数字}/
+├─ evidence.jsonl
+└─ report.md
+```
+
+行は足すだけで、書き換えません（推奨）。行には 3 種類あります。
+
+## 1. 調査の行（最初に 1 行）
+
+```json
+{"kind":"run","ts":"2026-12-05T17:40:00+09:00","spec_version":"0.1.0","policy_version":1,"pack":"jp","query":"ゴルフ フルセット","required_composition":"アイアンとパターを含むフルセットで、アイアンがナイキ製"}
+```
+
+## 2. サイトの行（見たサイトごとに 1 行）
+
+0 件だったサイト、取得できなかったサイト、回らなかったサイトも書きます（必須）。
+
+```json
+{"kind":"site","ts":"2026-12-05T17:41:00+09:00","group":"A","site":"example-flea","query":"ナイキ ゴルフ セット","status":"ok","count":42,"note":""}
+```
+
+| 項目 | 意味 |
+|---|---|
+| `group` | パックが定義する段階（例: `A`） |
+| `site` | パックのサイトの `id` |
+| `status` | `ok` / `zero`（0 件）/ `failed`（取得できなかった）/ `skipped`（回らなかった） |
+| `count` | 一覧で見えた件数。`failed` と `skipped` では省いてよい |
+| `note` | `failed` と `skipped` では理由を必ず書く |
+
+## 3. 候補の行（詳しく見た候補ごとに 1 行）
+
+除外した候補も書きます（必須）。
+
+```json
+{"kind":"candidate","ts":"2026-12-05T17:45:00+09:00","site":"example-flea","url":"https://example-flea.test/item/123","target":"listing","title":"ゴルフクラブ フルセット","cost":{"本体":18000,"送料":"不明","手数料":0,"関税の概算":0},"total":18000,"total_has_unknown":true,"separate":{"ポイント還元":0},"match":{"result":"一致","reason":"説明文で、アイアンとパターがナイキ製と確認"},"trust":{"tier":"L1","signals":{"escrow":true,"seller_review_count":152},"unverified":[]},"excluded":false,"exclude_reason":""}
+```
+
+| 項目 | 意味 |
+|---|---|
+| `target` | `store`（店）か `listing`（出品）。[段](tiers.md#店と出品で物差しを分ける)の物差しを決める |
+| `cost` | 方針の `cost.fields` の項目ごとの金額。分からない項目は `"不明"`（必須。0 にしない） |
+| `total` | 分かっている項目の合計 |
+| `total_has_unknown` | `cost` に `"不明"` が 1 つでもあれば `true` |
+| `separate` | 方針の `cost.separate_fields` の項目。総額に含めない |
+| `match.result` | `一致` / `不一致` / `要確認`。必須の構成に照らした判定 |
+| `trust.tier` | `L1`〜`L4` |
+| `trust.signals` | 段を決めた信号の id と、その値（id は [`rules/tiers.yaml`](../rules/tiers.yaml) の `signals`） |
+| `trust.unverified` | 確かめられなかった信号の id |
+| `excluded` / `exclude_reason` | 除外したかと、その理由。`match.result` が `不一致` のもの、L4 のものは除外する |
+
+## 書いてはいけないもの（必須）
+
+- 出品者の本名・住所・電話番号・メールアドレス（出品者の表示名と評価件数まではよい）
+- ページの本文や画像の写し（`title` は一覧に出る題名だけにする）
+- 利用者の受け取りの地域や連絡先（`policy.local.yaml` の中身）
+
+## 検査
+
+各行は [`schema/evidence.schema.json`](schema/evidence.schema.json) で検査できます。

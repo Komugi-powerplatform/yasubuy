@@ -1,0 +1,86 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/Komugi-powerplatform/yasubuy/spec/schema/evidence.schema.json",
+  "title": "yasubuy evidence.jsonl line (spec 0.1.0)",
+  "type": "object",
+  "required": ["kind", "ts"],
+  "properties": {
+    "kind": { "enum": ["run", "site", "candidate"] },
+    "ts": { "type": "string", "format": "date-time" }
+  },
+  "oneOf": [
+    {
+      "properties": { "kind": { "const": "run" } },
+      "required": ["spec_version", "policy_version", "pack", "query", "required_composition"],
+      "additionalProperties": true
+    },
+    {
+      "properties": {
+        "kind": { "const": "site" },
+        "group": { "type": "string" },
+        "site": { "type": "string" },
+        "query": { "type": "string" },
+        "status": { "enum": ["ok", "zero", "failed", "skipped"] },
+        "count": { "type": "integer", "minimum": 0 },
+        "note": { "type": "string" }
+      },
+      "required": ["group", "site", "status"],
+      "allOf": [
+        {
+          "if": { "properties": { "status": { "enum": ["failed", "skipped"] } } },
+          "then": { "required": ["note"], "properties": { "note": { "minLength": 1 } } }
+        }
+      ]
+    },
+    {
+      "properties": {
+        "kind": { "const": "candidate" },
+        "site": { "type": "string" },
+        "url": { "type": "string" },
+        "target": { "enum": ["store", "listing"] },
+        "title": { "type": "string" },
+        "cost": {
+          "type": "object",
+          "additionalProperties": { "oneOf": [ { "type": "number" }, { "const": "不明" } ] }
+        },
+        "total": { "type": "number" },
+        "total_has_unknown": { "type": "boolean" },
+        "separate": { "type": "object" },
+        "match": {
+          "type": "object",
+          "required": ["result", "reason"],
+          "properties": {
+            "result": { "enum": ["一致", "不一致", "要確認"] },
+            "reason": { "type": "string" }
+          }
+        },
+        "trust": {
+          "type": "object",
+          "required": ["tier", "signals", "unverified"],
+          "properties": {
+            "tier": { "enum": ["L1", "L2", "L3", "L4"] },
+            "signals": { "type": "object" },
+            "unverified": { "type": "array", "items": { "type": "string" } }
+          }
+        },
+        "excluded": { "type": "boolean" },
+        "exclude_reason": { "type": "string" }
+      },
+      "required": ["site", "url", "target", "cost", "total", "total_has_unknown", "match", "trust", "excluded"],
+      "allOf": [
+        {
+          "if": { "properties": { "excluded": { "const": true } } },
+          "then": { "required": ["exclude_reason"], "properties": { "exclude_reason": { "minLength": 1 } } }
+        },
+        {
+          "if": { "properties": { "trust": { "properties": { "tier": { "const": "L4" } } } } },
+          "then": { "properties": { "excluded": { "const": true } } }
+        },
+        {
+          "if": { "properties": { "match": { "properties": { "result": { "const": "不一致" } } } } },
+          "then": { "properties": { "excluded": { "const": true } } }
+        }
+      ]
+    }
+  ]
+}
