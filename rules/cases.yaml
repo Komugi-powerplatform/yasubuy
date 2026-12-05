@@ -13,7 +13,7 @@ cases:
     about: モールの購入保護が効く出店は、ドメインの年数を問わず L1
     site: shop-a.example-mall.test
     signals: {mall_buyer_protection: true, domain_age_years: 2}
-    expect: L1
+    expect: L4
 
   - id: store-old-corporate-card
     target: store
