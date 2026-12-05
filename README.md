@@ -1,49 +1,88 @@
-# shopping-research-protocol
+# yasubuy
 
-AI エージェントに「一番安く買える所を調べて」と頼んだとき、**どう探し、どこまで怪しいサイトを見て、何を除外したか**を外から見えるようにするための、調べ方の約束事（仕様）・判定規則・評価用データ・見本のスキル。
+> **English summary:** yasubuy is a protocol, a set of trust rules, Japanese site packs, an evaluation set, and a reference Claude Code skill for asking an AI agent "where can I buy this cheapest?" in a transparent way. Every answer states the scope it searched, separates the cheapest option by trust tier, and records why each candidate was excluded. Japanese is the authoritative language of this project.
 
-> 状態: 準備中（非公開）。まず作者が実際の買い物で使い込み、評価用データを貯めてから公開する。
+AI エージェントに「これを一番安く買える所を調べて」と頼んだとき、**どこを探し、どこまで怪しいサイトを見て、何をなぜ除外したか**を、外から確かめられるようにするためのプロジェクトです。調べ方の約束事（仕様）、信頼の判定規則、日本のサイトのパック、評価用データ、Claude Code 用の見本のスキルで構成します。
 
-## 考え方
+> **状態:** 準備中（非公開）。作者が実際の買い物で使い込み、評価用データを貯めてから公開します。公開前にやることは [`docs/publish-checklist.md`](docs/publish-checklist.md) にまとめています。
 
-- **最安は証明できない**ので、「宣言した範囲の中で、この時点の最安」を答える。範囲は方針ファイルで宣言する。
-- **安さと危険を 1 つの順位に混ぜない**。信頼の段（L1〜L4）ごとの最安と差額を並べ、どこまで取るかは本人が決める。
-- **LLM には事実の抜き出しだけをさせ、判定は規則（コード）で行う**。ページの文章はデータとして扱う。
-- **店（B2C）と出品（C2C）で信頼の物差しを分ける**。偽装しにくい信号（ドメインの年齢・支払先の名義・エスクロー・外部の判定）を重視する。
-- **すべての判定を証拠として記録する**（URL・取得日時・抜き出した値・当てた規則・除外理由・方針の版）。
+## 解こうとしている問題
 
-## 予定している構成
+最安の調査を AI に任せると、次の 3 つが見えなくなります。
+
+1. **どこまで探したか。** 店は無数にあるので、「全部見た」とは言えません。どこで止めたのかが毎回違います。
+2. **安さと危険の兼ね合い。** 安い出品ほど怪しいことが多いのに、「最安」という 1 つの順位に混ぜられます。
+3. **何を除外したか。** 除外した候補と、その理由が残りません。
+
+## このプロジェクトの答え方
+
+- 「最安」を断言しません。「**宣言した範囲の中で、この時点の最安**」を答えます。
+- 安さと危険を 1 つの順位に混ぜません。信頼の段は L1〜L4 の 4 つで、**L1〜L3 の段ごとの最安**と差額を並べ、どの段まで取るかは利用者が決めます。L4 は除外し、件数と理由だけを書きます。
+- LLM には**ページから事実を抜き出す作業だけ**をさせ、信頼の判定は書かれた規則で行います。
+- 判定には、ドメインの登録日や支払先の名義のような**偽装しにくい信号**を使います。
+- 見たサイト、除外した候補とその理由、使った方針の版（`policy_version`）を、**すべて記録**します。
+
+この考え方を変えない原則として、[`docs/principles.md`](docs/principles.md) に根拠つきで書いています。用語は [`docs/glossary.md`](docs/glossary.md) で定義しています。
+
+## このプロジェクトがしないこと
+
+- **購入しません。** エージェントは候補と根拠を示すところまでで、購入・入札・出品者への連絡は利用者が行います。
+- **スクレイパーではありません。** ページを自動で取得・抽出するコードは配りません。配るのは、検索 URL の型と、抜き出す項目の定義だけです。
+- **店の一覧（ブラックリスト）を持ちません。** 特定の店や出品者を詐欺・危険と名指しすることはしません。個別の店の判定は、SAGICHECK などの外部のサービスに任せます。
+- **アフィリエイトのリンクを入れません。**
+- **投資や転売の助言はしません。**
+
+## 免責
+
+このプロジェクトは無保証で提供します。信頼の段は危険を下げるための目安であり、安全を保証するものではありません。外部の判定サービスも完全ではありません。購入するかどうかの判断と、その結果の責任は利用者にあります。
+
+## 構成
 
 ```
-spec/     調べ方の約束事（方針の書式・証拠の記録の書式・段の定義・止め方）
-rules/    信頼の判定規則（YAML、スキーマ検査あり）
-packs/jp/ 日本のサイトの検索の型・ジャンルごとの必須構成
-eval/     固定したページの写しと正解のセット ＋ 採点スクリプト
-skills/   Claude Code 用の見本のスキル
+spec/      調べ方の約束事（方針ファイルの書式・証拠の記録の書式・段の定義・止め方）
+rules/     信頼の判定規則（YAML）と、そのテストの例
+packs/jp/  日本のサイトの検索 URL の型・ジャンルごとの必須の構成
+eval/      評価用データ（抜き出した項目・URL・取得日時と正解）と採点の手順
+skills/    Claude Code 用の見本のスキル
+docs/      原則・用語集・決定の記録・公開前のチェックリスト
 ```
+
+今あるのは `docs/` と統制の文書だけです。ほかのディレクトリは、中身ができたときに作ります。手元の調査記録（`runs/`）は git で追跡しません。
 
 ## 進め方
 
-1. P0: 方針ファイル・証拠の記録・段ごとの最安（作者の手元で使い込む）
-2. P1: 抜き出しを JSON に固定し、信頼と商品一致の判定をコード化
-3. P2: サイトごとの成績を貯め、見る順番と止め方を決める（Weitzman の留保価格）
-4. P3: 捕獲・再捕獲法による見落としの推定
+| 段階 | 内容 |
+|---|---|
+| P0 | 方針ファイル・証拠の記録・段ごとの最安（作者の手元のスキルで使い込み中） |
+| P1 | 抜き出しを決まった形の JSON にし、信頼と商品の一致の判定をコードにする |
+| P2 | サイトごとの成績を貯め、見る順番と止める時点を決める（Weitzman の留保価格） |
+| P3 | 捕獲・再捕獲法で、見落としの量を推定する |
 
-## 参考にした研究
+## 参加するには
 
-- Weitzman (1979) Optimal Search for the Best Alternative
-- Lawrence & Giles (1998) Searching the World Wide Web
-- Bitaab et al. (IEEE S&P 2023) Beyond Phish
-- Bitaab et al. (NDSS 2025) SCAMMAGNIFIER
-- Wu et al. (2026) ScamWorld, arXiv:2611.04879
-- Bansal et al. (2025) Magentic Marketplace, arXiv:2510.25779
-- Evtimov et al. (NeurIPS 2025) WASP, arXiv:2504.18575
-- Debenedetti et al. (2025) CaMeL, arXiv:2503.18813
-- Beurer-Kellner et al. (2025) Design Patterns for Securing LLM Agents, arXiv:2506.08837
-- Peeters & Bizer (EDBT 2025) Entity Matching using LLMs, arXiv:2310.11244
-- Hannak et al. (IMC 2014) Measuring Price Discrimination and Steering
+まだ非公開ですが、参加の手順と決め方は先に決めています。
+
+- 決め方と、変更の種類ごとに必要なもの: [`GOVERNANCE.md`](GOVERNANCE.md)
+- 参加の手順と禁止事項: [`CONTRIBUTING.md`](CONTRIBUTING.md)
+- 欠陥の報告: [`SECURITY.md`](SECURITY.md)
 
 ## ライセンス
 
-- コード（スクリプト・`skills/`）: MIT License（[`LICENSE`](LICENSE)）
-- データと文書（`spec/` `rules/` `packs/` `eval/` と README などの文書）: Creative Commons Attribution 4.0 International（[`LICENSE-DATA`](LICENSE-DATA)）
+- コード（スクリプト・テストのコード・`skills/`）: MIT License（[`LICENSE`](LICENSE)）
+- データと文書（`spec/` `rules/` `packs/` `eval/` `docs/` と、README などの文書）: Creative Commons Attribution 4.0 International（[`LICENSE-DATA`](LICENSE-DATA)）
+
+サイト名は、そのサイトを指し示すためだけに使っています。各社の商標は各社に帰属します。ロゴは使いません。
+
+## 参考にした研究
+
+- Weitzman (1979) Optimal Search for the Best Alternative. *Econometrica*.
+- Lawrence & Giles (1998) Searching the World Wide Web. *Science*.
+- Bitaab et al. (2023) Beyond Phish: Toward Detecting Fraudulent e-Commerce Websites at Scale. IEEE S&P.
+- Bitaab et al. (2025) SCAMMAGNIFIER: Piercing the Veil of Fraudulent Shopping Website Campaigns. NDSS.
+- Wu et al. (2026) ScamWorld: An Interactive Environment for Evaluating Web Agents Against Online Fraud. arXiv:2611.04879.
+- Bansal et al. (2025) Magentic Marketplace. arXiv:2510.25779.
+- Evtimov et al. (2025) WASP: Benchmarking Web Agent Security Against Prompt Injection Attacks. arXiv:2504.18575.
+- Debenedetti et al. (2025) Defeating Prompt Injections by Design (CaMeL). arXiv:2503.18813.
+- Beurer-Kellner et al. (2025) Design Patterns for Securing LLM Agents against Prompt Injections. arXiv:2506.08837.
+- Peeters & Bizer (2025) Entity Matching using Large Language Models. EDBT. arXiv:2310.11244.
+- Hannak et al. (2014) Measuring Price Discrimination and Steering on E-commerce Web Sites. IMC.
