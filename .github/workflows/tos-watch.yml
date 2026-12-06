@@ -1,0 +1,64 @@
+name: tos-watch
+
+# パックの各サイトの規約の変化と引用のずれを、週 1 回調べる（LLM は使わない）。
+# - 規約のページだけを、robots.txt を守り、名乗って取得する（原則 8 の例外・決定 D-0016）
+# - 取得した本文は保存も公開もしない。前回のハッシュは Actions のキャッシュにだけ置く
+# - 変化があれば、ラベル tos-watch の issue を 1 つだけ開くか、開いているものを更新する
+
+on:
+  schedule:
+    - cron: "17 0 * * 1" # 毎週月曜 09:17（日本時間）
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+concurrency:
+  group: tos-watch
+  cancel-in-progress: false
+
+jobs:
+  watch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.13"
+      - name: 依存を入れる（版は requirements.txt で固定）
+        run: python -m pip install -r requirements.txt
+
+      - name: 前回のハッシュを戻す
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: tos-watch-state.json
+          key: tos-watch-state-${{ github.run_id }}
+          restore-keys: tos-watch-state-
+
+      - name: 規約を見張る
+        env:
+          TOS_WATCH_USER_AGENT: ${{ vars.TOS_WATCH_USER_AGENT }}
+          GITHUB_TOKEN: ${{ github.token }}
+        run: python tools/yasubuy_tos_watch.py --state tos-watch-state.json --out tos-watch.md
+
+      - name: ハッシュを保存する
+        if: always()
+        uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: tos-watch-state.json
+          key: tos-watch-state-${{ github.run_id }}
+
+      - name: issue を開く・更新する
+        if: hashFiles('tos-watch.md') != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh label create tos-watch --color FBCA04 --description "規約の見張りの結果" 2>/dev/null || true
+          num=$(gh issue list --label tos-watch --state open --json number --jq '.[0].number')
+          if [ -n "$num" ]; then
+            gh issue edit "$num" --body-file tos-watch.md
+          else
+            gh issue create --title "規約の見張り: パックの tos を見直す" --label tos-watch --body-file tos-watch.md
+          fi
