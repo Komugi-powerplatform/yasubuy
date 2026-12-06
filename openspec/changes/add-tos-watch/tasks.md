@@ -1,7 +1,7 @@
 ## 1. 準備
 
-- [ ] 1.1 `oss-vet review-proposal . add-tos-watch` と `oss-vet check-proposal . add-tos-watch` が通ることを確かめる
-- [ ] 1.2 `actions/cache` の版をコミットの SHA で固定し、その版で oss-vet をかけ直す（Python の依存は増やさない）
+- [x] 1.1 `oss-vet review-proposal . add-tos-watch` と `oss-vet check-proposal . add-tos-watch` が通ることを確かめる
+- [x] 1.2 `actions/cache` の版をコミットの SHA で固定し、その版で oss-vet をかけ直す（Python の依存は増やさない）
 
 ## 2. 判定の部品（TDD）
 
@@ -22,8 +22,8 @@
 
 ## 5. ワークフローと文書
 
-- [ ] 5.1 `.github/workflows/tos-watch.yml` を書く（毎週と手動・`contents: read`・`issues: write`・キャッシュ・名乗りの変数・issue の作成と更新）
-- [ ] 5.2 `docs/principles.md` の原則 8 に例外を足し、`GOVERNANCE.md` のパックの節に見張りの issue の扱いを、`docs/publish-checklist.md` に名乗りの設定を足す
+- [x] 5.1 `.github/workflows/tos-watch.yml` を書く（毎週と手動・`contents: read`・`issues: write`・キャッシュ・名乗りの変数・issue の作成と更新）
+- [x] 5.2 `docs/principles.md` の原則 8 に例外を足し、`GOVERNANCE.md` のパックの節に見張りの issue の扱いを、`docs/publish-checklist.md` に名乗りの設定を足す
 
 ## 6. 確かめる
 

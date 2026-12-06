@@ -26,6 +26,8 @@
 - [ ] `CHANGELOG.md` を置いた
 - [ ] `docs/decisions/decisions.jsonl` が追記だけで変わっていることを確かめる検査を、CI に入れた
 
+- [ ] リポジトリの変数 `TOS_WATCH_USER_AGENT` に、プロジェクトの URL を含む名乗り（例: `yasubuy-tos-watch/0.1 (+プロジェクトの URL)`）を設定した。公開前は既定の `tos-watch/0.1` のまま
+
 ## 公開のあと
 
 - [ ] `README.md` と `CONTRIBUTING.md` から「非公開」「準備中」の記述を消した
