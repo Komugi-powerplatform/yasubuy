@@ -27,7 +27,7 @@
 
 ## 6. 確かめる
 
-- [ ] 6.1 手元で入口を実際のパックに対して 1 回動かし、状態の分かれ方が試しの結果と合うかを見る（取得は各サイト 1 回）
-- [ ] 6.2 ワークフローを手動で起動し、issue が 1 つでき、規約の本文が載っていないことを確かめる。もう一度起動して、同じ issue が更新されることを確かめる
-- [ ] 6.3 `yasubuy_check.py all` と pytest と CI が通る
-- [ ] 6.4 `oss-vet check-proposal . add-tos-watch --stage archive` が通る
+- [x] 6.1 手元で入口を実際のパックに対して 1 回動かし、状態の分かれ方が試しの結果と合うかを見る（取得は各サイト 1 回）
+- [x] 6.2 ワークフローを手動で起動し、issue が 1 つでき、規約の本文が載っていないことを確かめる。もう一度起動して、同じ issue が更新されることを確かめる
+- [x] 6.3 `yasubuy_check.py all` と pytest と CI が通る
+- [x] 6.4 `oss-vet check-proposal . add-tos-watch --stage archive` が通る
