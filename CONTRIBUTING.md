@@ -71,7 +71,7 @@ python3 -m venv .venv && .venv/bin/pip install -r requirements-dev.txt
 .venv/bin/python -m pytest -q
 ```
 
-方針ファイルや証拠の記録を書いたときは、`tools/yasubuy_check.py schema <ファイル>` で検査できます。規約の確認日から 90 日を過ぎたパックの項目は警告として出ます（PR は止まりません）。
+方針ファイル・利用者の差分（名前が `.local.yaml` で終わるファイル）・証拠の記録を書いたときは、`tools/yasubuy_check.py schema <ファイル>` で検査できます。`all` は既定の方針（`spec/default-policy.yaml`）も検査します。利用者の差分は手で書かず、`tools/yasubuy_settings.py` で書きます（[`spec/settings.md`](spec/settings.md)）。規約の確認日から 90 日を過ぎたパックの項目は警告として出ます（PR は止まりません）。
 
 ## PR のチェックリスト
 
