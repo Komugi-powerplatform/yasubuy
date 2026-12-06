@@ -1,13 +1,13 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://github.com/Komugi-powerplatform/yasubuy/packs/schema/sites.schema.json",
-  "title": "yasubuy pack sites.yaml (spec 0.1.0)",
+  "title": "yasubuy pack sites.yaml (spec 0.2.0)",
   "type": "object",
-  "required": ["spec_version", "region", "groups", "sites"],
+  "required": ["spec_version", "region", "channels", "sites"],
   "properties": {
     "spec_version": { "type": "string", "pattern": "^\\d+\\.\\d+\\.\\d+$" },
     "region": { "type": "string" },
-    "groups": {
+    "channels": {
       "type": "object",
       "additionalProperties": {
         "type": "object",
@@ -19,11 +19,11 @@
       "type": "array",
       "items": {
         "type": "object",
-        "required": ["id", "name", "group", "target", "search_url", "tos"],
+        "required": ["id", "name", "channel", "target", "search_url", "tos"],
         "properties": {
           "id": { "type": "string", "pattern": "^[a-z0-9][a-z0-9-]*$" },
           "name": { "type": "string", "minLength": 1 },
-          "group": { "type": "string" },
+          "channel": { "type": "string", "pattern": "^[a-z][a-z0-9_]*$" },
           "target": { "enum": ["store", "listing"] },
           "escrow": { "oneOf": [ { "type": "boolean" }, { "const": "partial" } ] },
           "search_url": { "type": ["string", "null"] },
