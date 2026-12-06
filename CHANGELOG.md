@@ -13,3 +13,5 @@
 - 利用者の差分を書く道具（`tools/yasubuy_settings.py`）。
 - 規約の見張り（`tools/yasubuy_tos_watch.py`）と、週 1 回の GitHub Actions。
 - 統制の文書、行動規範、issue のフォーム、CODEOWNERS。
+- CI の検査: 決定の台帳が追記だけで変わること、PR のすべてのコミットに DCO の署名があること（`tools/yasubuy_check.py ledger`・`dco`）。
+- 見本のスキル（`skills/yasubuy/`、試用）と、スキルの書式・禁止事項の検査（`tools/yasubuy_check.py skills`）。
