@@ -4,7 +4,7 @@
 
 AI エージェントに「これを一番安く買える所を調べて」と頼んだとき、**どこを探し、どこまで怪しいサイトを見て、何をなぜ除外したか**を、外から確かめられるようにするためのプロジェクトです。調べ方の約束事（仕様）、信頼の判定規則、日本のサイトのパック、評価用データ、Claude Code 用の見本のスキルで構成します。
 
-> **状態:** 初期の段階です。仕様・規則・日本のサイトのパック・検査の道具はありますが、評価用データ（`eval/`）と見本のスキル（`skills/`）はまだありません。パックの規約の引用は、多くがまだ人の目で原文と突き合わせていません（[`good first issue`](https://github.com/Komugi-powerplatform/yasubuy/labels/good%20first%20issue) で協力を募っています）。
+> **状態:** 初期の段階です。仕様・規則・日本のサイトのパック・検査の道具と、試用の段階の見本のスキル（`skills/yasubuy/`）があります。評価用データ（`eval/`）はまだありません。版の番号を付けた最初のリリースもまだです。パックの規約の引用は、多くがまだ人の目で原文と突き合わせていません（[`good first issue`](https://github.com/Komugi-powerplatform/yasubuy/labels/good%20first%20issue) で協力を募っています）。
 
 ## 解こうとしている問題
 
@@ -49,7 +49,25 @@ skills/    Claude Code 用の見本のスキル
 docs/      原則・用語集・決定の記録・公開前のチェックリスト
 ```
 
-いまあるのは `docs/`・`spec/`・`rules/`・`packs/jp/` と統制の文書です。`eval/` と `skills/` は、中身ができたときに作ります。手元の調査記録（`runs/`）は git で追跡しません。
+いまあるのは `docs/`・`spec/`・`rules/`・`packs/jp/`・`skills/` と統制の文書です。`eval/` は、使い込みの記録がたまってから作ります。手元の調査記録（`runs/`）は git で追跡しません。
+
+## 見本のスキルを使う
+
+見本のスキル [`skills/yasubuy/`](skills/yasubuy/SKILL.md) は、Claude Code で使えます（書式は [Agent Skills](https://agentskills.io/specification) に従います）。スキルは、このリポジトリの仕様・規則・パック・道具を読むので、リポジトリごと手元に置きます。
+
+```sh
+git clone https://github.com/Komugi-powerplatform/yasubuy.git ~/yasubuy
+cd ~/yasubuy
+python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
+mkdir -p ~/.claude/skills
+ln -s ~/yasubuy/skills/yasubuy ~/.claude/skills/yasubuy
+```
+
+そのあと Claude Code で「〇〇を中古で一番安く探して」のように頼みます。初めての調査の前に、受け取りの地域など 3 つだけ質問されます。答えはリポジトリの外（`~/.config/yasubuy/policy.local.yaml`）に保存されます。調査の記録は `~/yasubuy/runs/` に残ります。
+
+- **まだ試用の段階です。** 版の番号を付けたリリースができるまでは `main` を使うことになりますが、`main` は予告なく変わります。リリースができたら、タグを指定して使ってください（[GOVERNANCE](GOVERNANCE.md#スキル本体について)）。
+- スキルは購入・入札・出品者への連絡をしません。質問の文案までを示します。
+- スキルの文章は AI への指示です。取り込む前に、中身を読んでください。
 
 ## 進め方
 

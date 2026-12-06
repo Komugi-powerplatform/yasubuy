@@ -394,6 +394,68 @@ def check_links(root: Path) -> list[Finding]:
     return out
 
 
+# ---------------- skills ----------------
+
+SKILL_NAME = re.compile(r"^[a-z0-9]+(-[a-z0-9]+)*$")
+SKILL_MAX_LINES = 500
+REPO_PATH = re.compile(r"`((?:spec|rules|packs|tools)/[^`\s{}*<>]+)`")
+
+
+def _skill_front(text: str):
+    """SKILL.md の前置き（YAML）を返す。なければ None。"""
+    if not text.startswith("---\n"):
+        return None
+    end = text.find("\n---", 4)
+    if end < 0:
+        return None
+    try:
+        data = yaml.safe_load(text[4:end])
+    except yaml.YAMLError:
+        return None
+    return data if isinstance(data, dict) else None
+
+
+def check_skills(root: Path) -> list[Finding]:
+    """skills/ の各スキルの前置き・行数・取得用のコード・名指ししたファイルを検査する。"""
+    out: list[Finding] = []
+    base = root / "skills"
+    if not base.is_dir():
+        return out
+    for skill_md in sorted(base.glob("*/SKILL.md")):
+        d = skill_md.parent
+        rel = _rel(root, skill_md)
+        text = skill_md.read_text(encoding="utf-8")
+        front = _skill_front(text)
+        if front is None:
+            out.append(Finding("error", rel, "", "YAML の前置き（--- で囲んだ name と description）がない"))
+        else:
+            name = front.get("name")
+            if not isinstance(name, str) or not (1 <= len(name) <= 64) or not SKILL_NAME.match(name):
+                out.append(Finding("error", rel, "name", "name は 1〜64 文字の小文字の英数字とハイフン（先頭・末尾・連続のハイフンは不可）"))
+            elif name != d.name:
+                out.append(Finding("error", rel, "name", f"name（{name}）がディレクトリ名（{d.name}）と違う"))
+            desc = front.get("description")
+            if not isinstance(desc, str) or not (1 <= len(desc.strip()) and len(desc) <= 1024):
+                out.append(Finding("error", rel, "description", "description は 1〜1024 文字"))
+        if len(text.splitlines()) > SKILL_MAX_LINES:
+            out.append(Finding("error", rel, "", f"SKILL.md は {SKILL_MAX_LINES} 行以下にする"))
+        for f in sorted(p for p in d.rglob("*") if p.is_file()):
+            frel = _rel(root, f)
+            try:
+                lines = f.read_text(encoding="utf-8").splitlines()
+            except UnicodeDecodeError:
+                continue
+            for i, line in enumerate(lines, 1):
+                hits = [m for m in SCRAPING_MARKERS if m in line]
+                if hits:
+                    out.append(Finding("error", frel, f"{i}行目", f"取得用のコードの印 {'・'.join(hits)} がある"))
+                for m in REPO_PATH.finditer(line):
+                    target = m.group(1).split("#")[0].rstrip(".,、。")
+                    if not (root / target).exists():
+                        out.append(Finding("error", frel, f"{i}行目", f"名指ししたファイル {target} がない"))
+    return out
+
+
 # ---------------- all ----------------
 
 
@@ -403,5 +465,6 @@ def check_all(root: Path, today: dt.date) -> list[Finding]:
         + check_default_policy(root)
         + check_rules(root)
         + check_packs(root, today)
+        + check_skills(root)
         + check_links(root)
     )
