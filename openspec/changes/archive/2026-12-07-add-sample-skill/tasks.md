@@ -24,7 +24,7 @@
 
 - [x] 5.1 `skills/yasubuy/SKILL.md` の手順だけに従って品物を 1 つ調べる（手元のスキルは読まない）。記録が `schema` を誤り 0 件で通り、報告に必須の 8 項目があることを確かめる。あいまいな所が見つかったらスキルを直す
 - [x] 5.2 pytest と CI が通る。PR を出してマージを頼む
-- [ ] 5.3 `oss-vet check-proposal . add-sample-skill --stage archive` が通る
+- [x] 5.3 `oss-vet check-proposal . add-sample-skill --stage archive` が通る
 
 ## 実地の確かめで分かったこと（2026-12-07、Canon EF 50mm F1.8 STM）
 
