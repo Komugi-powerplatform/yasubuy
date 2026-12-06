@@ -63,7 +63,9 @@
 - `status`: `proposed`（提案）/ `decided`（決定）/ `withdrawn`（取り下げ）
 - `decided_by`: `user` は人間（メンテナー）、`agent` は AI エージェントです。`decided` にできるのは `user` だけです。
 - `decided` には、誰がどこで決めたかがわかる `evidence` を必ず付けます。ここでの `evidence` は「決定の根拠」の意味で、[用語集](docs/glossary.md)の「証拠の記録」とは別のものです。
+- 承認や取り下げは、元の行を直さず、状態を変える行を足します。書式は `{"op":"status","id":"D-0001","ts":"…","status":"decided","decided_by":"user","evidence":"…"}` です。取り下げの行は `decided_by` のかわりに `reason` と `superseded_by`（置き換え先。なければ `null`）を持ちます。
 - 手で書いても、ツールで書いても、この書式を守れば受け付けます。
+- CI は、PR と `main` への push のたびに、台帳が追記だけで変わったか、足した行がこの書式に従うか、`decided` の行が `user` と根拠を持つかを確かめます（`tools/yasubuy_check.py ledger`）。
 
 ## メンテナーが不在のとき
 
