@@ -17,6 +17,7 @@ from jsonschema import Draft202012Validator
 from .tiers import RuleError, evaluate_tier
 
 STALE_DAYS = 90
+STALE_DAYS_PROHIBITED = 30  # 自動での閲覧を禁じるサイトは、規約の変化を早く拾う
 SCRAPING_MARKERS = ("querySelector", "fetch(", "DOMParser", "innerText", "document.")
 ACCESS_VALUES = ("allowed", "conditional", "prohibited", "unknown")
 
@@ -286,18 +287,24 @@ def check_packs(root: Path, today: dt.date) -> list[Finding]:
                         f"サイト {sid} の channel {channel} が、パックの channels に定義されていない",
                     )
                 )
-            checked = (s.get("tos") or {}).get("checked_at")
+            tos = s.get("tos") or {}
+            checked = tos.get("checked_at")
+            limit = (
+                STALE_DAYS_PROHIBITED
+                if tos.get("automated_access") == "prohibited"
+                else STALE_DAYS
+            )
             try:
                 age = (today - dt.date.fromisoformat(str(checked))).days
             except ValueError:
                 continue  # 日付の形の誤りはスキーマが報告する
-            if age > STALE_DAYS:
+            if age > limit:
                 out.append(
                     Finding(
                         "warning",
                         name,
                         f"sites/{sid}",
-                        f"サイト {sid} の規約の確認日 {checked} から {age} 日たっている（{STALE_DAYS} 日を過ぎたら未確認として扱う）",
+                        f"サイト {sid} の規約の確認日 {checked} から {age} 日たっている（{limit} 日を過ぎたら未確認として扱う）",
                     )
                 )
 

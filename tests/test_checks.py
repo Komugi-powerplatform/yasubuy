@@ -214,20 +214,56 @@ def test_tos_null_url_must_be_unknown(repo):
     assert any(site["id"] in e.message for e in errors(checks.check_packs(repo, TODAY)))
 
 
-def test_stale_checked_at_is_a_warning(repo):
+def _site_with(data, access):
+    return next(s for s in data["sites"] if s["tos"]["automated_access"] == access)
+
+
+def _age(repo, access, days):
     data = load(_sites(repo))
-    data["sites"][0]["tos"]["checked_at"] = TODAY - dt.timedelta(days=91)
+    site = _site_with(data, access)
+    site["tos"]["checked_at"] = TODAY - dt.timedelta(days=days)
     dump(_sites(repo), data)
-    findings = checks.check_packs(repo, TODAY)
+    return site["id"], checks.check_packs(repo, TODAY)
+
+
+def test_stale_checked_at_is_a_warning(repo):
+    sid, findings = _age(repo, "conditional", 91)
     assert errors(findings) == []
-    assert any(data["sites"][0]["id"] in w.message for w in warnings(findings))
+    assert any(sid in w.message and "90 日" in w.message for w in warnings(findings))
 
 
 def test_checked_at_90_days_is_not_stale(repo):
+    _, findings = _age(repo, "conditional", 90)
+    assert warnings(findings) == []
+
+
+def test_prohibited_site_is_stale_after_30_days(repo):
+    sid, findings = _age(repo, "prohibited", 31)
+    assert any(sid in w.message and "30 日" in w.message for w in warnings(findings))
+
+
+def test_prohibited_site_30_days_is_not_stale(repo):
+    _, findings = _age(repo, "prohibited", 30)
+    assert warnings(findings) == []
+
+
+def test_conditional_site_31_days_is_not_stale(repo):
+    _, findings = _age(repo, "conditional", 31)
+    assert warnings(findings) == []
+
+
+def test_tos_ota_requires_service(repo):
     data = load(_sites(repo))
-    data["sites"][0]["tos"]["checked_at"] = TODAY - dt.timedelta(days=90)
+    data["sites"][0]["tos"]["ota"] = {"collection": "contrib", "document": "Terms of Service"}
     dump(_sites(repo), data)
-    assert warnings(checks.check_packs(repo, TODAY)) == []
+    assert errors(checks.check_packs(repo, TODAY))
+
+
+def test_tos_ota_on_ebay_is_valid(repo):
+    data = load(_sites(repo))
+    ebay = next(s for s in data["sites"] if s["id"] == "ebay")
+    assert ebay["tos"]["ota"]["service"] == "eBay"
+    assert errors(checks.check_packs(repo, TODAY)) == []
 
 
 def test_scraping_code_in_pack(repo):
