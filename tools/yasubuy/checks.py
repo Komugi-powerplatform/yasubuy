@@ -66,6 +66,7 @@ def _schema_errors(validator, data, file: str, where: str, label=lambda path: ""
 
 def check_schema(root: Path, files: list[Path]) -> list[Finding]:
     policy = _validator(root, "spec/schema/policy.schema.json")
+    local = _validator(root, "spec/schema/policy.local.schema.json")
     evidence = _validator(root, "spec/schema/evidence.schema.json")
     out: list[Finding] = []
     for p in files:
@@ -80,12 +81,17 @@ def check_schema(root: Path, files: list[Path]) -> list[Finding]:
                     out.append(Finding("error", name, f"{i}行目", f"JSON として読めない: {e.msg}"))
                     continue
                 out += _schema_errors(evidence, row, name, f"{i}行目")
+        elif p.name.endswith((".local.yaml", ".local.yml")):
+            out += _schema_errors(local, _jsonable(_load_yaml(p) or {}), name, "")
         elif p.suffix in (".yaml", ".yml"):
             out += _schema_errors(policy, _jsonable(_load_yaml(p)), name, "")
         else:
             out.append(
                 Finding(
-                    "error", name, "", "検査できるのは .yaml（方針）と .jsonl（証拠の記録）だけ"
+                    "error",
+                    name,
+                    "",
+                    "検査できるのは .yaml（方針）・.local.yaml（利用者の差分）・.jsonl（証拠の記録）だけ",
                 )
             )
     return out
@@ -104,6 +110,17 @@ def check_spec_examples(root: Path) -> list[Finding]:
             "spec/policy.md",
             f"yaml の例 {i}",
         )
+    settings_md = root / "spec/settings.md"
+    if settings_md.exists():
+        for i, block in enumerate(
+            re.findall(r"```yaml\n(.*?)```", settings_md.read_text(encoding="utf-8"), re.S), 1
+        ):
+            out += _schema_errors(
+                _validator(root, "spec/schema/policy.local.schema.json"),
+                _jsonable(yaml.safe_load(block)),
+                "spec/settings.md",
+                f"yaml の例 {i}",
+            )
     evidence_md = root / "spec/evidence.md"
     validator = _validator(root, "spec/schema/evidence.schema.json")
     for i, block in enumerate(
@@ -247,6 +264,7 @@ def check_packs(root: Path, today: dt.date) -> list[Finding]:
 
         out += _schema_errors(validator, data, name, "", label)
 
+        channels = set((data.get("channels") or {}) if isinstance(data, dict) else {})
         seen: set[str] = set()
         for s in sites:
             sid = s.get("id")
@@ -255,6 +273,16 @@ def check_packs(root: Path, today: dt.date) -> list[Finding]:
                     Finding("error", name, f"sites/{sid}", f"サイトの id {sid} が重複している")
                 )
             seen.add(sid)
+            channel = s.get("channel")
+            if channel is not None and channel not in channels:
+                out.append(
+                    Finding(
+                        "error",
+                        name,
+                        f"sites/{sid}",
+                        f"サイト {sid} の channel {channel} が、パックの channels に定義されていない",
+                    )
+                )
             checked = (s.get("tos") or {}).get("checked_at")
             try:
                 age = (today - dt.date.fromisoformat(str(checked))).days
@@ -301,6 +329,32 @@ def check_packs(root: Path, today: dt.date) -> list[Finding]:
     return out
 
 
+# ---------------- default policy ----------------
+
+
+def check_default_policy(root: Path) -> list[Finding]:
+    """既定の方針を方針のスキーマで検査し、範囲がパックの売り場の種類とサイトを指すかを確かめる。"""
+    f = "spec/default-policy.yaml"
+    data = _jsonable(_load_yaml(root / f))
+    out = _schema_errors(_validator(root, "spec/schema/policy.schema.json"), data, f, "")
+    if out or not isinstance(data, dict):
+        return out
+    pack = _load_yaml(root / "packs" / data["pack"] / "sites.yaml") or {}
+    channels = set(pack.get("channels") or {})
+    sites = {s.get("id") for s in pack.get("sites", [])}
+    scope = data["scope"]
+    for key in ("required_channels", "genre_channels", "optional_channels", "exclude_channels"):
+        for c in scope.get(key, []):
+            if c not in channels:
+                out.append(
+                    Finding("error", f, f"scope/{key}", f"売り場の種類 {c} がパックに定義されていない")
+                )
+    for sid in scope.get("exclude_sites", []):
+        if sid not in sites:
+            out.append(Finding("error", f, "scope/exclude_sites", f"サイト {sid} がパックにない"))
+    return out
+
+
 # ---------------- links ----------------
 
 LINK = re.compile(r"\]\(([^)\s#]+)(#[^)\s]*)?\)")
@@ -335,5 +389,9 @@ def check_links(root: Path) -> list[Finding]:
 
 def check_all(root: Path, today: dt.date) -> list[Finding]:
     return (
-        check_spec_examples(root) + check_rules(root) + check_packs(root, today) + check_links(root)
+        check_spec_examples(root)
+        + check_default_policy(root)
+        + check_rules(root)
+        + check_packs(root, today)
+        + check_links(root)
     )

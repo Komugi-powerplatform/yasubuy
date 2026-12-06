@@ -14,12 +14,12 @@
 
 ## 3. 道具（TDD）
 
-- [ ] 3.1 重ね合わせのテストを書く（差分なし・一部の項目・配列の置き換え・出どころ）→ `tools/yasubuy/settings.py` に実装する
-- [ ] 3.2 `set` のテストを書く（変えてはいけない項目・値の誤り・パックにない種類やサイト・`--said` なし・履歴の追記・既定と同じ値は差分から消える）→ 実装する
-- [ ] 3.3 `undo` のテストを書く（打ち消しの追記・2 回続けた undo・打ち消すものがない）→ 実装する
-- [ ] 3.4 `tools/yasubuy_settings.py`（`show`・`show --changed`・`set`・`undo`、終了コード）のテストを書く → 実装する
-- [ ] 3.5 検査のテストを書く（`.local.yaml` を差分のスキーマで検査・`channel` がない／定義にない・既定の方針がパックにない種類を指す）→ `tools/yasubuy/checks.py` を直す
-- [ ] 3.6 `python3 tools/yasubuy_check.py all` と `pytest` がすべて通る
+- [x] 3.1 重ね合わせのテストを書く（差分なし・一部の項目・配列の置き換え・出どころ）→ `tools/yasubuy/settings.py` に実装する
+- [x] 3.2 `set` のテストを書く（変えてはいけない項目・値の誤り・パックにない種類やサイト・`--said` なし・履歴の追記・既定と同じ値は差分から消える）→ 実装する
+- [x] 3.3 `undo` のテストを書く（打ち消しの追記・2 回続けた undo・打ち消すものがない）→ 実装する
+- [x] 3.4 `tools/yasubuy_settings.py`（`show`・`show --changed`・`set`・`undo`、終了コード）のテストを書く → 実装する
+- [x] 3.5 検査のテストを書く（`.local.yaml` を差分のスキーマで検査・`channel` がない／定義にない・既定の方針がパックにない種類を指す）→ `tools/yasubuy/checks.py` を直す
+- [x] 3.6 `python3 tools/yasubuy_check.py all` と `pytest` がすべて通る
 
 ## 4. 文書
 

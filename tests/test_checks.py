@@ -304,3 +304,77 @@ def test_cli_schema_takes_files(repo):
     p = repo / "policy.yaml"
     dump(p, dict(POLICY_OK, receiver={"area": "東京"}))
     assert run_cli("--root", str(repo), "schema", str(p)).returncode == 1
+
+
+# ---------- 0.2.0: 利用者の差分・売り場の種類・既定の方針 ----------
+
+
+def test_local_file_is_checked_with_local_schema(repo):
+    p = repo / "policy.local.yaml"
+    dump(p, {"rules": "rules/tiers.yaml"})
+    assert errors(checks.check_schema(repo, [p]))
+
+
+def test_valid_local_file_passes(repo):
+    p = repo / "policy.local.yaml"
+    dump(
+        p,
+        {
+            "receiver": {"area": "東京"},
+            "trust": {"show_up_to": "L2"},
+            "history": [
+                {
+                    "at": "2026-12-06T16:10:00+09:00",
+                    "said": "怪しいのは出さないで",
+                    "changes": [{"key": "trust.show_up_to", "from": "L3", "to": "L2"}],
+                }
+            ],
+        },
+    )
+    assert checks.check_schema(repo, [p]) == []
+
+
+def test_site_without_channel(repo):
+    data = load(_sites(repo))
+    del data["sites"][0]["channel"]
+    dump(_sites(repo), data)
+    assert errors(checks.check_packs(repo, TODAY))
+
+
+def test_site_with_undefined_channel(repo):
+    data = load(_sites(repo))
+    data["sites"][0]["channel"] = "nowhere"
+    dump(_sites(repo), data)
+    errs = errors(checks.check_packs(repo, TODAY))
+    assert any(data["sites"][0]["id"] in e.message and "nowhere" in e.message for e in errs)
+
+
+def test_default_policy_is_valid(repo):
+    assert errors(checks.check_default_policy(repo)) == []
+
+
+def test_default_policy_with_unknown_channel(repo):
+    p = repo / "spec/default-policy.yaml"
+    data = load(p)
+    data["scope"]["optional_channels"] = ["moon"]
+    dump(p, data)
+    errs = errors(checks.check_default_policy(repo))
+    assert any("moon" in e.message for e in errs)
+    assert any("moon" in e.message for e in errors(checks.check_all(repo, TODAY)))
+
+
+def test_default_policy_schema_error(repo):
+    p = repo / "spec/default-policy.yaml"
+    data = load(p)
+    data["trust"]["show_up_to"] = "L9"
+    dump(p, data)
+    assert errors(checks.check_default_policy(repo))
+
+
+def test_settings_md_examples_are_checked(repo):
+    p = repo / "spec/settings.md"
+    p.write_text(
+        p.read_text(encoding="utf-8").replace("said: 怪しいのは出さないで", "sad: x"),
+        encoding="utf-8",
+    )
+    assert errors(checks.check_spec_examples(repo))
