@@ -17,13 +17,13 @@
 
 ## GitHub の設定（公開の直後）
 
-- [ ] `main` にルールセットを設定した: PR を通さない push の禁止、強制 push の禁止、レビューの必須。メンテナーが 1 人のあいだは、メンテナーをバイパスの対象に入れる（自分の PR を自分で承認できないため）
-- [ ] `.github/CODEOWNERS` を置き、コードオーナーのレビューを必須にした（`skills/` と `docs/principles.md` は必ずメンテナー）
+- [x] `main` にルールセットを設定した: PR を通さない push の禁止、強制 push の禁止、レビューの必須。メンテナーが 1 人のあいだは、メンテナーをバイパスの対象に入れる（自分の PR を自分で承認できないため）
+- [x] `.github/CODEOWNERS` を置き、コードオーナーのレビューを必須にした（`skills/` と `docs/principles.md` は必ずメンテナー）
 - [x] 非公開の脆弱性報告を有効にした
 - [ ] DCO の検査（DCO App）を入れた
-- [ ] `CODE_OF_CONDUCT.md` を置き、違反の報告の連絡先を決めた
-- [ ] issue のフォームを置いた（規則の変更・パックの追加・不具合）。空の issue は受け付けない設定にした
-- [ ] `CHANGELOG.md` を置いた
+- [ ] `CODE_OF_CONDUCT.md` を置き、違反の報告の連絡先を決めた（文書は置いた。連絡先は未定）
+- [x] issue のフォームを置いた（規則の変更・パックの追加・不具合）。空の issue は受け付けない設定にした
+- [x] `CHANGELOG.md` を置いた
 - [ ] `docs/decisions/decisions.jsonl` が追記だけで変わっていることを確かめる検査を、CI に入れた
 
 - [x] リポジトリの変数 `TOS_WATCH_USER_AGENT` に、プロジェクトの URL を含む名乗り（例: `yasubuy-tos-watch/0.1 (+プロジェクトの URL)`）を設定した。公開前は既定の `tos-watch/0.1` のまま
