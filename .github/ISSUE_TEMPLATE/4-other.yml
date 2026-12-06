@@ -1,0 +1,23 @@
+name: そのほかの提案
+description: 仕様・原則・統制の文書・評価用データ・スキルについての提案や質問
+body:
+  - type: dropdown
+    id: area
+    attributes:
+      label: どこについてか
+      options:
+        - 仕様（spec/）
+        - 原則（docs/principles.md）
+        - 統制の文書（README・GOVERNANCE・CONTRIBUTING など）
+        - 評価用データ（eval/）
+        - スキル（skills/）
+        - 質問
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: 内容
+      description: 結論を一文で書き、そのあとに理由を書く
+    validations:
+      required: true

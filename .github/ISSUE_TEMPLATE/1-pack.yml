@@ -1,0 +1,65 @@
+name: パックの追加・更新
+description: サイトの追加、規約の確認日・扱い・引用の更新、ジャンルの専門店の追加
+labels: ["pack"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        実在の店・サイトを、詐欺・危険と名指ししないでください。書き方は [CONTRIBUTING](https://github.com/Komugi-powerplatform/yasubuy/blob/main/CONTRIBUTING.md#パックの追加更新) にあります。
+  - type: input
+    id: site
+    attributes:
+      label: サイト
+      description: サイトの名前と、トップページの URL
+    validations:
+      required: true
+  - type: dropdown
+    id: kind
+    attributes:
+      label: 何をするか
+      options:
+        - サイトを足す
+        - 規約の確認日・扱い・引用を直す
+        - ジャンルの専門店を足す
+        - サイトを外す
+    validations:
+      required: true
+  - type: input
+    id: tos_url
+    attributes:
+      label: 利用規約の URL
+    validations:
+      required: true
+  - type: dropdown
+    id: automated_access
+    attributes:
+      label: 自動での閲覧の扱い（tos.automated_access）
+      description: AI エージェントがブラウザを操作することを含む
+      options:
+        - allowed
+        - conditional
+        - prohibited
+        - unknown
+    validations:
+      required: true
+  - type: textarea
+    id: clause
+    attributes:
+      label: 該当する条項
+      description: 条の番号と、自動での閲覧に関わる部分の原文。必要な部分だけを引いてください。
+    validations:
+      required: true
+  - type: input
+    id: checked_at
+    attributes:
+      label: 規約を読んだ日
+      placeholder: "2026-12-06"
+    validations:
+      required: true
+  - type: textarea
+    id: interest
+    attributes:
+      label: 利害の申告
+      description: このサイトの運営に関わっている、報酬を受けているなどがあれば書く。なければ「なし」
+    validations:
+      required: true

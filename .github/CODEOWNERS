@@ -1,0 +1,9 @@
+# 変更にはコードオーナーのレビューが要る（ルールセットで必須にしている）。
+# メンテナーが 1 人のあいだは、すべてメンテナーが見る。人が増えたら、下の行から分担を足す。
+*                    @Komugi-powerplatform
+
+# 次のものは、分担を足したあとも必ずメンテナーが見る
+/docs/principles.md  @Komugi-powerplatform
+/skills/             @Komugi-powerplatform
+/GOVERNANCE.md       @Komugi-powerplatform
+/.github/            @Komugi-powerplatform

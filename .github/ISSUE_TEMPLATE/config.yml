@@ -1,0 +1,5 @@
+blank_issues_enabled: false
+contact_links:
+  - name: 欠陥・悪用のおそれの報告（非公開）
+    url: https://github.com/Komugi-powerplatform/yasubuy/security/advisories/new
+    about: 公開の issue に書かず、こちらから非公開で知らせてください（SECURITY.md）。

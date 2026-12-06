@@ -1,0 +1,24 @@
+name: 不具合
+description: 検査の道具（tools/）・CI・規約の見張りの誤り、文書の食い違い
+labels: ["bug"]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: 何が起きたか
+      description: 期待したことと、実際に起きたこと
+    validations:
+      required: true
+  - type: textarea
+    id: repro
+    attributes:
+      label: 再現の手順
+      description: 実行したコマンドと出力。個人の情報（地域・メールアドレスなど）は消してください
+      render: text
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: 版またはコミット
+      placeholder: "例: a998858"

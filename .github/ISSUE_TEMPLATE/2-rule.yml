@@ -1,0 +1,36 @@
+name: 規則の変更
+description: 信頼の段（L1〜L4）の条件・信号・しきい値の追加や変更
+labels: ["rule"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        規則の変更には根拠が要ります（[CONTRIBUTING](https://github.com/Komugi-powerplatform/yasubuy/blob/main/CONTRIBUTING.md#根拠の付け方規則の変更)）。例には `example-shop.test` のような架空の名前を使ってください。
+  - type: textarea
+    id: what
+    attributes:
+      label: 何を、なぜ変えるか
+      description: 結論を一文で書き、そのあとに理由を書く
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: 根拠
+      description: 論文（題名・著者・年・掲載先）、公的機関の資料（URL と確認日）、評価の差分のいずれか
+    validations:
+      required: true
+  - type: textarea
+    id: cases
+    attributes:
+      label: 当たる例と当たらない例
+      description: 架空の名前で、規則に当たる例と当たらない例を 1 つずつ以上
+    validations:
+      required: true
+  - type: textarea
+    id: interest
+    attributes:
+      label: 利害の申告
+      description: なければ「なし」
+    validations:
+      required: true
