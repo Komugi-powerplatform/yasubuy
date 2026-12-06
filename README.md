@@ -4,7 +4,7 @@
 
 AI エージェントに「これを一番安く買える所を調べて」と頼んだとき、**どこを探し、どこまで怪しいサイトを見て、何をなぜ除外したか**を、外から確かめられるようにするためのプロジェクトです。調べ方の約束事（仕様）、信頼の判定規則、日本のサイトのパック、評価用データ、Claude Code 用の見本のスキルで構成します。
 
-> **状態:** 準備中（非公開）。作者が実際の買い物で使い込み、評価用データを貯めてから公開します。公開前にやることは [`docs/publish-checklist.md`](docs/publish-checklist.md) にまとめています。
+> **状態:** 初期の段階です。仕様・規則・日本のサイトのパック・検査の道具はありますが、評価用データ（`eval/`）と見本のスキル（`skills/`）はまだありません。パックの規約の引用は、多くがまだ人の目で原文と突き合わせていません（[`good first issue`](https://github.com/Komugi-powerplatform/yasubuy/labels/good%20first%20issue) で協力を募っています）。
 
 ## 解こうとしている問題
 
@@ -62,7 +62,7 @@ docs/      原則・用語集・決定の記録・公開前のチェックリス
 
 ## 参加するには
 
-まだ非公開ですが、参加の手順と決め方は先に決めています。
+手伝ってほしい作業は、ラベル [`good first issue`](https://github.com/Komugi-powerplatform/yasubuy/labels/good%20first%20issue) と [`help wanted`](https://github.com/Komugi-powerplatform/yasubuy/labels/help%20wanted) の issue にまとめています。参加の手順と決め方は次のとおりです。
 
 - 決め方と、変更の種類ごとに必要なもの: [`GOVERNANCE.md`](GOVERNANCE.md)
 - 参加の手順と禁止事項: [`CONTRIBUTING.md`](CONTRIBUTING.md)
