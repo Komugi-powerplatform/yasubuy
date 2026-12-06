@@ -35,7 +35,7 @@
 
 - 各項目に、そのサイトの利用規約の URL と、読んだ日（確認日）を書いてください。
 - 規約が自動での閲覧（AI エージェントがブラウザを操作することを含む）をどう扱っているかを `tos.automated_access`（`allowed` / `conditional` / `prohibited` / `unknown`）に書き、該当する条項を原文のまま引いてください。禁じているサイトも入れてかまいません（決定 D-0004）。その場合、スキルは報告でそのサイトを使ったことを利用者に知らせます。
-- 確認日から 90 日を過ぎた項目は「未確認」として扱われます。確認し直したら、確認日を更新してください。
+- 確認日から 90 日（自動での閲覧を禁じる `prohibited` の項目は 30 日）を過ぎた項目は「未確認」として扱われます。確認し直したら、確認日を更新してください。
 
 ## 評価用データ
 
@@ -71,7 +71,7 @@ python3 -m venv .venv && .venv/bin/pip install -r requirements-dev.txt
 .venv/bin/python -m pytest -q
 ```
 
-方針ファイル・利用者の差分（名前が `.local.yaml` で終わるファイル）・証拠の記録を書いたときは、`tools/yasubuy_check.py schema <ファイル>` で検査できます。`all` は既定の方針（`spec/default-policy.yaml`）も検査します。利用者の差分は手で書かず、`tools/yasubuy_settings.py` で書きます（[`spec/settings.md`](spec/settings.md)）。規約の確認日から 90 日を過ぎたパックの項目は警告として出ます（PR は止まりません）。
+方針ファイル・利用者の差分（名前が `.local.yaml` で終わるファイル）・証拠の記録を書いたときは、`tools/yasubuy_check.py schema <ファイル>` で検査できます。`all` は既定の方針（`spec/default-policy.yaml`）も検査します。利用者の差分は手で書かず、`tools/yasubuy_settings.py` で書きます（[`spec/settings.md`](spec/settings.md)）。規約の確認日から 90 日（`prohibited` は 30 日）を過ぎたパックの項目は警告として出ます（PR は止まりません）。
 
 ## PR のチェックリスト
 
