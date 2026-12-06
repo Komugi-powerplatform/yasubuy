@@ -37,7 +37,18 @@
               "checked_at": { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$" },
               "automated_access": { "enum": ["allowed", "conditional", "prohibited", "unknown"] },
               "clause": { "type": "string", "minLength": 1 },
-              "quote_verified": { "type": "boolean" }
+              "quote_verified": { "type": "boolean" },
+              "ota": {
+                "description": "Open Terms Archive がこの規約を同じ URL で追っているときの、版の記録の場所。指定したサイトは見張りが取得しない",
+                "type": "object",
+                "required": ["collection", "service", "document"],
+                "additionalProperties": false,
+                "properties": {
+                  "collection": { "type": "string", "pattern": "^[a-z0-9-]+$" },
+                  "service": { "type": "string", "minLength": 1 },
+                  "document": { "type": "string", "minLength": 1 }
+                }
+              }
             },
             "if": { "properties": { "url": { "type": "null" } } },
             "then": { "properties": { "automated_access": { "const": "unknown" } } }

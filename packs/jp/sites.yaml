@@ -11,7 +11,8 @@
 # - unknown のときは、clause に読めなかった理由か「該当する条項がない」ことを書く。
 # - escrow は場の仕組み。partial は取引の方法によって効くかが変わる（その取引で効くかどうかで、信号 escrow の true / false を決める）。
 # - 「当てはまりそうか」の判断は解釈であり、法的な助言ではない。
-# - tos.checked_at から 90 日を過ぎた項目は「未確認」として扱う（GOVERNANCE.md）。
+# - tos.checked_at から 90 日（prohibited は 30 日）を過ぎた項目は「未確認」として扱う（GOVERNANCE.md）。
+# - tos.ota は Open Terms Archive の版の記録の場所。指定したサイトは、規約の見張り（tools/yasubuy_tos_watch.py）が取得しない。
 
 spec_version: "0.2.0"
 region: jp
@@ -336,3 +337,5 @@ sites:
       automated_access: prohibited
       clause: "Section 3「use any robot, spider, scraper, data mining tools, data gathering and extraction tools, or other automated means (including, without limitation buy-for-me agents, LLM-driven bots, or any end-to-end flow that attempts to place orders without human review) to access our Services for any purpose, except with the prior express permission of eBay;」"
       quote_verified: true
+      # Open Terms Archive が同じ URL を追っている（2026-12-06 に宣言を確認）。見張りは取得せず、記録の更新日時を読む
+      ota: {collection: contrib, service: eBay, document: Terms of Service}
