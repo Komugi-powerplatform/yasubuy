@@ -1,16 +1,16 @@
 ## 1. 準備
 
-- [ ] 1.1 `oss-vet review-proposal . add-user-settings` と `oss-vet check-proposal . add-user-settings` が通ることを確かめる
-- [ ] 1.2 依存が増えないことを確かめる（`requirements*.txt` を変えない。PyYAML 6.0.4・jsonschema 4.26.0 を流用）
+- [x] 1.1 `oss-vet review-proposal . add-user-settings` と `oss-vet check-proposal . add-user-settings` が通ることを確かめる
+- [x] 1.2 依存が増えないことを確かめる（`requirements*.txt` を変えない。PyYAML 6.0.4・jsonschema 4.26.0 を流用）
 
 ## 2. 仕様とパック（書式 0.2.0）
 
-- [ ] 2.1 `packs/schema/sites.schema.json` に `channels` と各サイトの `channel`（必須）を足し、`group`・`groups` を消す。`packs/jp/sites.yaml` を design の表のとおりに書き換える
-- [ ] 2.2 `spec/default-policy.yaml` を作り、`spec/schema/policy.schema.json` を 0.2.0 の `scope`・`tos`・`composition_defaults` に合わせる
-- [ ] 2.3 `spec/schema/policy.local.schema.json` を作る（変えてよい項目・`receiver`・`history` だけ）
-- [ ] 2.4 `spec/schema/evidence.schema.json` の run の行に `user_overrides` を足す（`receiver` を拒む）
-- [ ] 2.5 `spec/policy.md` を 2 層の書式に書き直し、`spec/settings.md`（変えてよい項目・初回の質問・違和感の対応表・履歴）を新設し、`spec/report.md` に「今回効いた設定」、`spec/evidence.md` に `user_overrides` を足す
-- [ ] 2.6 `spec/README.md`・`rules/`・`packs/` の版の表記を 0.2.0 にし、変更の記録を書く
+- [x] 2.1 `packs/schema/sites.schema.json` に `channels` と各サイトの `channel`（必須）を足し、`group`・`groups` を消す。`packs/jp/sites.yaml` を design の表のとおりに書き換える
+- [x] 2.2 `spec/default-policy.yaml` を作り、`spec/schema/policy.schema.json` を 0.2.0 の `scope`・`tos`・`composition_defaults` に合わせる
+- [x] 2.3 `spec/schema/policy.local.schema.json` を作る（変えてよい項目・`receiver`・`history` だけ）
+- [x] 2.4 `spec/schema/evidence.schema.json` の run の行に `user_overrides` を足す（`receiver` を拒む）
+- [x] 2.5 `spec/policy.md` を 2 層の書式に書き直し、`spec/settings.md`（変えてよい項目・初回の質問・違和感の対応表・履歴）を新設し、`spec/report.md` に「今回効いた設定」、`spec/evidence.md` に `user_overrides` を足す
+- [x] 2.6 `spec/README.md`・`rules/`・`packs/` の版の表記を 0.2.0 にし、変更の記録を書く
 
 ## 3. 道具（TDD）
 
@@ -23,7 +23,7 @@
 
 ## 4. 文書
 
-- [ ] 4.1 `docs/glossary.md` に「売り場の種類」「既定の方針」「利用者の差分」を足す
+- [x] 4.1 `docs/glossary.md` に「売り場の種類」「既定の方針」「利用者の差分」を足す
 - [ ] 4.2 `CONTRIBUTING.md` の検査の節に、差分のファイルの検査と `yasubuy_settings.py` を書く
 
 ## 5. 手元のスキル
