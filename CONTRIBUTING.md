@@ -51,7 +51,13 @@ AI を使って書いた変更も受け付けます。ただし、**PR を出し
 
 ## DCO（Developer Certificate of Origin）
 
-公開したあとは、すべてのコミットに `Signed-off-by` の行を付けてもらいます（`git commit -s`）。これは、その変更を自分が書いた、またはこのプロジェクトのライセンスで出す権利がある、という宣言です（https://developercertificate.org/）。公開と同時に、自動の検査で確かめるようにします。それまでは任意です。
+PR のすべてのコミットに、`Signed-off-by` の行を付けてください（`git commit -s`）。これは、その変更を自分が書いた、またはこのプロジェクトのライセンスで出す権利がある、という宣言です（https://developercertificate.org/）。
+
+- 行の名前とメールアドレスは、コミットの作者と同じにします。`git commit -s` は、git に設定した名前とメールアドレスで行を付けます。
+- PR を出すと、CI の `dco` がすべてのコミット（マージのコミットを除く）を確かめます。1 つでも欠けていると、PR はマージできません。
+- GitHub の画面でファイルを直したときも、署名を求められます。
+- 付け忘れたら、最後のコミットだけなら `git commit --amend -s --no-edit`、複数なら `git rebase --signoff <PR の base>` で署名を付け、`git push --force-with-lease` で送り直してください。
+- 手元で確かめるには `python3 tools/yasubuy_check.py dco --base origin/main --head HEAD` を使います。
 
 ## 書き方
 

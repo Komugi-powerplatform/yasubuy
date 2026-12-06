@@ -22,14 +22,18 @@
 - **THEN** 誤りとして出し、終了コード 1 で終える
 
 ### Requirement: 足した行は書式に従う
-台帳の検査は、足した行のそれぞれが 1 行 1 件の JSON で、GOVERNANCE の書式に従うことを確かめなければならない (SHALL)。
-- `op` は `add` か `status` のどちらか
-- `add` の行は `id`・`ts`・`status`・`decided_by`・`decision`・`reason`・`evidence`・`supersedes`・`refs`・`tags` を持ち、`id` はそれより前の行で使われていない
-- `status` の行は `id`・`ts`・`status`・`decided_by`・`evidence` を持ち、`id` はそれより前に `add` された決定を指す
-- `status` の値は `proposed`・`decided`・`withdrawn` のどれか
-- `status` が `decided` の行は、`decided_by` が `user` で、`evidence` が空でない
+台帳の検査は、足した行のそれぞれが 1 行 1 件の JSON で、`op` が `add` か `status` であり、`status` の値が `proposed`・`decided`・`withdrawn` のどれかであることを確かめなければならない (SHALL)。`add` の行は GOVERNANCE の書式の項目をすべて持ち、`id` はそれより前の行で使われていてはならない (SHALL NOT)。`status` の行は `id`・`ts`・`status`・`evidence` を持ち、`id` はそれより前に `add` された決定を指さなければならない (SHALL)。誤りには行の番号と理由を示す。
 
-誤りには、行の番号と理由を示さなければならない (SHALL)。
+#### Scenario: ない決定の状態を変えた
+- **WHEN** 足した `status` の行の `id` が、それより前のどの `add` の行にもない
+- **THEN** 行の番号つきの誤りとして出す
+
+#### Scenario: JSON として読めない
+- **WHEN** 足した行が JSON として読めない
+- **THEN** 行の番号つきの誤りとして出す
+
+### Requirement: 決定にできるのは人だけ
+台帳の検査は、足した行のうち `status` が `decided` のものについて、`decided_by` が `user` で、`evidence` が空でないことを確かめなければならない (SHALL)。
 
 #### Scenario: AI が決定にした
 - **WHEN** 足した行が `"status": "decided"` で `"decided_by": "agent"`
@@ -37,10 +41,6 @@
 
 #### Scenario: 根拠のない決定
 - **WHEN** 足した行が `decided` で `evidence` が空
-- **THEN** 誤りとして出す
-
-#### Scenario: ない決定の状態を変えた
-- **WHEN** 足した `status` の行の `id` が、それより前のどの `add` の行にもない
 - **THEN** 誤りとして出す
 
 ### Requirement: PR のすべてのコミットに DCO の署名がある
