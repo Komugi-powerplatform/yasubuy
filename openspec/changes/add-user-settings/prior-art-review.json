@@ -1,0 +1,37 @@
+{
+  "proposal_sha256": "7b8f1f217118e229a07abca19e094b0e9e3f2ac5cfdd5f87c483f4af91ce919f",
+  "reviewed_at": "2026-12-06T16:04:14+09:00",
+  "model": "sonnet",
+  "budget_usd": 1.0,
+  "cost_usd": 0.06167180000000001,
+  "num_turns": 7,
+  "permission_denials": [],
+  "verdict": "pass",
+  "missed_candidates": [],
+  "false_claims": [],
+  "weak_reasons": [],
+  "criteria_violations": [],
+  "searches": [
+    {
+      "tool": "gh search repos",
+      "query": "deep merge dict python config layering defaults (language python)"
+    },
+    {
+      "tool": "gh search repos",
+      "query": "platformdirs"
+    },
+    {
+      "tool": "WebSearch",
+      "query": "python library merge default config with user overrides yaml deep merge"
+    },
+    {
+      "tool": "oss-vet",
+      "query": "pypi:pyyaml"
+    },
+    {
+      "tool": "gh search repos",
+      "query": "confuse beetbox"
+    }
+  ],
+  "summary": "見落としは見つからなかった。重ね合わせの候補（deepmerge、mergedeep、dynaconf、hydra-core、omegaconf、python-benedict、pydantic-settings）はすでに候補表にある。検索で出た他のライブラリ（confuse、hiyapyco、himl、cliconfig、merg）は、評価数の基準を満たす根拠を確認できなかった。pyyaml の 6.0.4・warn・MIT という記述は oss-vet と一致した。tox-dev/platformdirs はスター 1,014 で、設定の置き場所の決定には使える。ただし判断表に載る機能ではなく、置き場所は ~/.config に固定されている。そのため見落としには数えなかった。「自作」「応用」の理由は、必要な分が小さいという基準に合っている。deepmerge と mergedeep の fail は、理由つきで見送られている。"
+}
