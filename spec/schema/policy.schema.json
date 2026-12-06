@@ -1,10 +1,13 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://github.com/Komugi-powerplatform/yasubuy/spec/schema/policy.schema.json",
-  "title": "yasubuy policy.yaml (spec 0.1.0)",
+  "title": "yasubuy policy (spec 0.2.0): 既定の方針、または既定に利用者の差分を重ねたもの（receiver と history を除く）",
   "type": "object",
-  "required": ["spec_version", "policy_version", "pack", "rules", "scope", "trust", "cost", "evidence_dir"],
+  "required": ["spec_version", "policy_version", "pack", "rules", "scope", "trust", "tos", "cost", "evidence_dir"],
   "additionalProperties": false,
+  "$defs": {
+    "ids": { "type": "array", "items": { "type": "string", "pattern": "^[a-z0-9][a-z0-9_-]*$" }, "uniqueItems": true }
+  },
   "properties": {
     "spec_version": { "type": "string", "pattern": "^\\d+\\.\\d+\\.\\d+$" },
     "policy_version": { "type": "integer", "minimum": 1 },
@@ -12,12 +15,14 @@
     "rules": { "type": "string", "minLength": 1 },
     "scope": {
       "type": "object",
-      "required": ["required_groups", "genre_groups", "optional_groups", "stop_rule"],
+      "required": ["required_channels", "genre_channels", "optional_channels", "exclude_channels", "exclude_sites", "stop_rule"],
       "additionalProperties": false,
       "properties": {
-        "required_groups": { "type": "array", "items": { "type": "string" }, "minItems": 1 },
-        "genre_groups": { "type": "array", "items": { "type": "string" } },
-        "optional_groups": { "type": "array", "items": { "type": "string" } },
+        "required_channels": { "$ref": "#/$defs/ids", "minItems": 1 },
+        "genre_channels": { "$ref": "#/$defs/ids" },
+        "optional_channels": { "$ref": "#/$defs/ids" },
+        "exclude_channels": { "$ref": "#/$defs/ids" },
+        "exclude_sites": { "$ref": "#/$defs/ids" },
         "stop_rule": { "type": "string", "minLength": 1 }
       }
     },
@@ -25,9 +30,17 @@
       "type": "object",
       "required": ["show_up_to"],
       "additionalProperties": false,
-      "properties": {
-        "show_up_to": { "enum": ["L1", "L2", "L3"] }
-      }
+      "properties": { "show_up_to": { "enum": ["L1", "L2", "L3"] } }
+    },
+    "tos": {
+      "type": "object",
+      "required": ["use_prohibited_sites"],
+      "additionalProperties": false,
+      "properties": { "use_prohibited_sites": { "type": "boolean" } }
+    },
+    "composition_defaults": {
+      "type": "object",
+      "additionalProperties": { "type": "string", "minLength": 1 }
     },
     "cost": {
       "type": "object",

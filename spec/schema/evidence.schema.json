@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://github.com/Komugi-powerplatform/yasubuy/spec/schema/evidence.schema.json",
-  "title": "yasubuy evidence.jsonl line (spec 0.1.0)",
+  "title": "yasubuy evidence.jsonl line (spec 0.2.0)",
   "type": "object",
   "required": [
     "kind",
@@ -25,6 +25,23 @@
       "properties": {
         "kind": {
           "const": "run"
+        },
+        "user_overrides": {
+          "type": "object",
+          "not": {
+            "anyOf": [
+              {
+                "required": [
+                  "receiver"
+                ]
+              },
+              {
+                "required": [
+                  "history"
+                ]
+              }
+            ]
+          }
         }
       },
       "required": [
@@ -42,7 +59,7 @@
         "kind": {
           "const": "site"
         },
-        "group": {
+        "channel": {
           "type": "string"
         },
         "site": {
@@ -68,7 +85,7 @@
         }
       },
       "required": [
-        "group",
+        "channel",
         "site",
         "status"
       ],

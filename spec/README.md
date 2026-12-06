@@ -1,6 +1,6 @@
 # 仕様（spec）
 
-**版: 0.1.0**（`spec_version: "0.1.0"`）
+**版: 0.2.0**（`spec_version: "0.2.0"`）
 
 [`GOVERNANCE.md`](../GOVERNANCE.md#版の付け方) のとおり、仕様（`spec/`）・規則（`rules/`）・パック（`packs/`）は 1 つの版を共有します。`spec_version` はその共有の版を指し、各ファイルの先頭にも同じ値を書きます。
 
@@ -12,11 +12,13 @@
 
 | 文書 | 決めること |
 |---|---|
-| [`policy.md`](policy.md) | 方針ファイルの書式（範囲・段・総額の項目・止める条件・記録の置き場所） |
+| [`policy.md`](policy.md) | 方針の書式と 2 つの層（既定の方針・利用者の差分）、重ね方 |
+| [`settings.md`](settings.md) | 利用者が変えてよい項目・初回の質問・違和感からの直し方・変更の履歴 |
+| [`default-policy.yaml`](default-policy.yaml) | 既定の方針 |
 | [`tiers.md`](tiers.md) | 段（L1〜L4）の意味、強い信号と弱い信号、確かめられなかった信号の扱い |
 | [`evidence.md`](evidence.md) | 証拠の記録の書式（サイトの行・候補の行） |
 | [`report.md`](report.md) | 報告に必ず入れるもの |
-| [`schema/`](schema/) | 方針ファイルと証拠の記録の JSON Schema（機械で検査するため） |
+| [`schema/`](schema/) | 方針・利用者の差分・証拠の記録の JSON Schema（機械で検査するため） |
 
 段の具体的な条件（どの信号がそろえば L2 か、など）は仕様ではなく、[`rules/tiers.yaml`](../rules/tiers.yaml) に置きます。仕様は枠組みを、規則は中身を決めます。
 
@@ -37,3 +39,4 @@
 | 版 | 日付 | 内容 |
 |---|---|---|
 | 0.1.0 | 2026-12-05 | 最初の版。作者の手元のスキル（P0）の書式を一般化した |
+| 0.2.0 | 2026-12-06 | **互換性を壊す変更。** 方針を「既定の方針＋利用者の差分」の 2 層にした。範囲を区分（`A`〜`E`）から売り場の種類（`channel`）で書く形に変え、パックの `group`・`groups` を `channel`・`channels` に置き換えた。証拠の記録のサイトの行も `group` を `channel` にした。`settings.md`・`default-policy.yaml`・`policy.local.schema.json` を足し、報告に「今回効いた設定」、調査の行に `user_overrides` を足した（決定 D-0010〜D-0012） |

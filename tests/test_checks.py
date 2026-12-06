@@ -56,21 +56,7 @@ def test_real_content_has_no_errors(repo):
 
 # ---------- schema ----------
 
-POLICY_OK = {
-    "spec_version": "0.1.0",
-    "policy_version": 1,
-    "pack": "jp",
-    "rules": "rules/tiers.yaml",
-    "scope": {
-        "required_groups": ["A"],
-        "genre_groups": [],
-        "optional_groups": [],
-        "stop_rule": "s",
-    },
-    "trust": {"show_up_to": "L3"},
-    "cost": {"fields": ["本体"]},
-    "evidence_dir": "runs",
-}
+POLICY_OK = yaml.safe_load((ROOT / "spec/default-policy.yaml").read_text(encoding="utf-8"))
 
 
 def test_policy_with_personal_settings_is_an_error(repo):
@@ -89,7 +75,7 @@ def test_l4_not_excluded_reports_line_number(repo):
     good = {
         "kind": "site",
         "ts": "2026-12-05T17:41:00+09:00",
-        "group": "A",
+        "channel": "fleamarket",
         "site": "x",
         "status": "ok",
         "count": 1,

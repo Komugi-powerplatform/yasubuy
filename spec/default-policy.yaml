@@ -1,0 +1,33 @@
+# 既定の方針（spec 0.2.0）
+#
+# 利用者は何も書かなくても、この既定で調査できる。
+# 利用者が変えた項目は policy.local.yaml（差分）に入り、この既定に重ねて使う（spec/settings.md）。
+# この既定を変えるのは「仕様」の変更（GOVERNANCE.md）。
+
+spec_version: "0.2.0"
+policy_version: 2
+pack: jp
+rules: rules/tiers.yaml
+scope:
+  required_channels: [fleamarket, auction, local]
+  genre_channels: [reuse, mall, specialty]
+  optional_channels: [overseas]
+  exclude_channels: []
+  exclude_sites: []
+  stop_rule: 必ず回る種類をすべて回り、ジャンルに合う種類を回ったら止める。途中で止めたら理由を書く。
+trust:
+  show_up_to: L3
+tos:
+  use_prohibited_sites: true
+composition_defaults: {}
+cost:
+  fields: [本体, 送料, 手数料, 関税の概算]
+  separate_fields: [ポイント還元]
+evidence_dir: runs
+changelog:
+  - version: 1
+    date: 2026-12-05
+    note: 初版
+  - version: 2
+    date: 2026-12-06
+    note: 範囲を売り場の種類で書く形に変え、規約で禁じるサイトを使うかと、品目ごとの条件の既定を足した（spec 0.2.0）

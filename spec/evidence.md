@@ -13,20 +13,22 @@
 ## 1. 調査の行（最初に 1 行）
 
 ```json
-{"kind":"run","ts":"2026-12-05T17:40:00+09:00","spec_version":"0.1.0","policy_version":1,"pack":"jp","rules":"rules/tiers.yaml","query":"ゴルフ フルセット","required_composition":"アイアンとパターを含むフルセットで、アイアンがナイキ製"}
+{"kind":"run","ts":"2026-12-05T17:40:00+09:00","spec_version":"0.2.0","policy_version":2,"pack":"jp","rules":"rules/tiers.yaml","query":"ゴルフ フルセット","required_composition":"アイアンとパターを含むフルセットで、アイアンがナイキ製","user_overrides":{"trust":{"show_up_to":"L2"},"scope":{"exclude_channels":["overseas"]}}}
 ```
+
+`user_overrides` には、利用者の差分のうち、既定から変えた項目を書きます（[`settings.md`](settings.md)）。受け取りの地域（`receiver`）と履歴（`history`）は書きません（必須）。利用者が何も変えていなければ、`{}` にするか省きます。
 
 ## 2. サイトの行（見たサイトごとに 1 行）
 
 0 件だったサイト、取得できなかったサイト、回らなかったサイトも書きます（必須）。
 
 ```json
-{"kind":"site","ts":"2026-12-05T17:41:00+09:00","group":"A","site":"example-flea","query":"ナイキ ゴルフ セット","status":"ok","count":42,"note":""}
+{"kind":"site","ts":"2026-12-05T17:41:00+09:00","channel":"fleamarket","site":"example-flea","query":"ナイキ ゴルフ セット","status":"ok","count":42,"note":""}
 ```
 
 | 項目 | 意味 |
 |---|---|
-| `group` | パックが定義する区分（例: `A`） |
+| `channel` | サイトの売り場の種類（パックの `channels` の id。例: `fleamarket`） |
 | `site` | パックのサイトの `id` |
 | `status` | `ok` / `zero`（0 件）/ `failed`（取得できなかった）/ `skipped`（回らなかった） |
 | `count` | 一覧で見えた件数。`ok` と `zero` では必須、`failed` と `skipped` では省いてよい |

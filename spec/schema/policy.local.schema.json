@@ -1,0 +1,65 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/Komugi-powerplatform/yasubuy/spec/schema/policy.local.schema.json",
+  "title": "yasubuy policy.local.yaml (spec 0.2.0): 利用者の差分。変えてよい項目と履歴だけ",
+  "type": "object",
+  "additionalProperties": false,
+  "$defs": {
+    "ids": { "type": "array", "items": { "type": "string", "pattern": "^[a-z0-9][a-z0-9_-]*$" }, "uniqueItems": true }
+  },
+  "properties": {
+    "receiver": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "area": { "type": "string", "minLength": 1 },
+        "nearby_areas": { "type": "array", "items": { "type": "string", "minLength": 1 } }
+      }
+    },
+    "scope": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "exclude_channels": { "$ref": "#/$defs/ids" },
+        "exclude_sites": { "$ref": "#/$defs/ids" }
+      }
+    },
+    "trust": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": { "show_up_to": { "enum": ["L1", "L2", "L3"] } }
+    },
+    "tos": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": { "use_prohibited_sites": { "type": "boolean" } }
+    },
+    "composition_defaults": {
+      "type": "object",
+      "additionalProperties": { "type": "string", "minLength": 1 }
+    },
+    "history": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["at", "said", "changes"],
+        "additionalProperties": false,
+        "properties": {
+          "at": { "type": "string", "minLength": 1 },
+          "said": { "type": "string", "minLength": 1 },
+          "undo_of": { "type": "integer", "minimum": 0 },
+          "changes": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "object",
+              "required": ["key", "from", "to"],
+              "additionalProperties": false,
+              "properties": { "key": { "type": "string" }, "from": {}, "to": {} }
+            }
+          }
+        }
+      }
+    }
+  }
+}
