@@ -2,12 +2,12 @@
 
 ## 1. 着手の前に
 
-- [ ] 1.1 `oss-vet review-proposal . add-sample-skill` と `oss-vet check-proposal . add-sample-skill` が通ることを確かめる
+- [x] 1.1 `oss-vet review-proposal . add-sample-skill` と `oss-vet check-proposal . add-sample-skill` が通ることを確かめる
 
 ## 2. スキルの検査（TDD）
 
-- [ ] 2.1 `check_skills` のテストを書く（正しいスキル・`skills/` がない・前置きがない・`name` の文字と長さ・ディレクトリ名との違い・`description` の長さ・501 行・取得用のコードの印・名指ししたファイルがない・`{q}` などの型は見ない）→ `tools/yasubuy/checks.py` に実装する
-- [ ] 2.2 `all` に含め、サブコマンド `skills` を足す（入口のテスト）
+- [x] 2.1 `check_skills` のテストを書く（正しいスキル・`skills/` がない・前置きがない・`name` の文字と長さ・ディレクトリ名との違い・`description` の長さ・501 行・取得用のコードの印・名指ししたファイルがない・`{q}` などの型は見ない）→ `tools/yasubuy/checks.py` に実装する
+- [x] 2.2 `all` に含め、サブコマンド `skills` を足す（入口のテスト）
 
 ## 3. スキル本体
 
