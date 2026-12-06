@@ -3,7 +3,7 @@
 ## Context
 
 - 検査の道具は `tools/yasubuy/checks.py`（判定の関数が `Finding` のリストを返す）と、`tools/yasubuy_check.py`（サブコマンドの CLI。誤りがあれば終了コード 1）に分かれている。新しい検査もこの形に合わせる。
-- 台帳の行は 2 種類ある。`add`（新しい決定・提案）と、`status`（承認・取り下げ。`id`・`ts`・`status`・`decided_by`・`evidence` だけを持つ）。いまの GOVERNANCE は `add` の書式しか書いていない。
+- 台帳の行は 2 種類ある。`add`（新しい決定・提案）と、`status`（承認・取り下げ。`id`・`ts`・`status`・`evidence` を持ち、承認の行は `decided_by`、取り下げの行は `reason`・`superseded_by` も持つ）。いまの GOVERNANCE は `add` の書式しか書いていない。
 - CI（`check.yml`）は `push`（main）と `pull_request` で 1 つのジョブ `check` を走らせ、ルールセットはそれを必須にしている。checkout は既定の浅い取得（深さ 1）。
 - 公開前の 41 コミットには `Signed-off-by` がない。メンテナーはルールセットをバイパスして `main` に直接 push できる。
 
