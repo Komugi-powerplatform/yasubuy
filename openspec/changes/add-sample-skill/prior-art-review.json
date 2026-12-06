@@ -1,0 +1,37 @@
+{
+  "proposal_sha256": "587d5a8bab7648a91515c22695724f4357459a67b136f4ea7a9ffc5d60f8274e",
+  "reviewed_at": "2026-12-07T00:06:24+09:00",
+  "model": "sonnet",
+  "budget_usd": 1.0,
+  "cost_usd": 0.0827589,
+  "num_turns": 7,
+  "permission_denials": [],
+  "verdict": "pass",
+  "missed_candidates": [],
+  "false_claims": [],
+  "weak_reasons": [],
+  "criteria_violations": [],
+  "searches": [
+    {
+      "tool": "gh search repos",
+      "query": "agent skills validator SKILL.md"
+    },
+    {
+      "tool": "gh search repos",
+      "query": "price comparison agent"
+    },
+    {
+      "tool": "WebSearch",
+      "query": "used goods price comparison tool Japan Mercari Yahoo Auctions open source"
+    },
+    {
+      "tool": "oss-vet",
+      "query": "pypi:skills-ref"
+    },
+    {
+      "tool": "gh api",
+      "query": "repos/Asanovichoff/skill-lint, fxia0018/furima-mcp, ucloud/orderwise-agent (stars/license)"
+    }
+  ],
+  "summary": "見落としは見つかりませんでした。skill-lint はスター 0、furima-mcp はスター 2 で、どちらも基準の 1,000 に届きません。Apify の Mercari 用スクレイパーは取得用のコードを配らない方針に合わず、yasubuy の用途とも違います。skills-ref の oss-vet 結果は提案の記述と一致しました（Apache-2.0、週間ダウンロード約 12.8 万、最終リリース 2026-01-10、warn）。orderwise-agent のスター 46 と Apache-2.0 も一致しました。自作の理由は、小さい検査である点と、合う候補がない点で妥当です。基準違反もありません。"
+}
