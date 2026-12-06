@@ -21,10 +21,10 @@
 
 - [x] 5.1 `.github/workflows/check.yml` を直す: checkout を `fetch-depth: 0` に、ジョブ `check` に台帳の検査（PR は base の SHA、push は `before`、全部 0 なら `HEAD^`）、PR だけで走るジョブ `dco` を足す
 - [x] 5.2 `CONTRIBUTING.md` の DCO の節を、いまの形（すべての PR で必須・付け忘れたときの直し方）に書き直す。`GOVERNANCE.md` の決定の記録の節に、`status` の行の書式と CI での検査を書き足す。`docs/publish-checklist.md` の 2 項目を済みにする
-- [ ] 5.3 ルールセット「main を守る」の必須の検査に `dco` を足し、リポジトリの設定 `web_commit_signoff_required` を有効にする
+- [x] 5.3 ルールセット「main を守る」の必須の検査に `dco` を足し、リポジトリの設定 `web_commit_signoff_required` を有効にする
 
 ## 6. 確かめる
 
-- [ ] 6.1 `yasubuy_check.py all` と pytest が通る
-- [ ] 6.2 ブランチから PR を出し、`check` と `dco` が通ることを確かめる。同じ PR に署名のないコミットを足して `dco` が失敗し、マージできない表示になることを確かめてから、そのコミットを直す
-- [ ] 6.3 `oss-vet check-proposal . add-repo-guards --stage archive` が通る
+- [x] 6.1 `yasubuy_check.py all` と pytest が通る
+- [x] 6.2 ブランチから PR を出し、`check` と `dco` が通ることを確かめる。同じ PR に署名のないコミットを足して `dco` が失敗し、マージできない表示になることを確かめてから、そのコミットを直す
+- [x] 6.3 `oss-vet check-proposal . add-repo-guards --stage archive` が通る
