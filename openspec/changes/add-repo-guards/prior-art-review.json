@@ -1,0 +1,41 @@
+{
+  "proposal_sha256": "0879fc176f92d59bdf6c02998cf777570e67db7d245740b8833d0729074b37cf",
+  "reviewed_at": "2026-12-06T22:46:25+09:00",
+  "model": "sonnet",
+  "budget_usd": 1.0,
+  "cost_usd": 0.08103890000000001,
+  "num_turns": 8,
+  "permission_denials": [],
+  "verdict": "pass",
+  "missed_candidates": [],
+  "false_claims": [],
+  "weak_reasons": [],
+  "criteria_violations": [],
+  "searches": [
+    {
+      "tool": "gh search repos",
+      "query": "DCO signed-off-by check (stars 順)"
+    },
+    {
+      "tool": "gh search repos",
+      "query": "append-only jsonl ledger check"
+    },
+    {
+      "tool": "WebSearch",
+      "query": "GitHub Action DCO sign-off check pull request commits"
+    },
+    {
+      "tool": "gh api",
+      "query": "repos/KineticCafe/actions-dco, christophebedard/dco-check, tim-actions/dco, cncf/dco2, probot/dco"
+    },
+    {
+      "tool": "oss-vet",
+      "query": "github:dcoapp/app"
+    },
+    {
+      "tool": "oss-vet",
+      "query": "pypi:dco-check"
+    }
+  ],
+  "summary": "DCO の検査で見つかった候補は、どれも評価数の基準（スター 1,000 以上、または週間ダウンロード 10,000 以上）に届きません。確かめた結果は次のとおりです。dcoapp/app（probot/dco と同じリポジトリ）はスター 351 です。KineticCafe/actions-dco はスター 4 です。christophebedard/dco-check（pypi:dco-check）はスター 15、週間ダウンロード 2,133、scorecard 3.8 で、oss-vet は fail でした。tim-actions/dco はスター 3、ライセンスの表示なし、最終 push が 2023-07 です。cncf/dco2 はスター 22 です。proposal の数字・ライセンス・保守状況は、確かめた範囲で実際と合っています。台帳の追記だけの検査にそのまま使える有名な OSS は見つかりませんでした。自作の理由（必要な分が小さい・候補がすべて fail）も基準に合っています。"
+}
