@@ -1,4 +1,4 @@
-# 段の規則（版 0.1.0。GOVERNANCE.md のとおり、仕様・規則・パックで 1 つの版を共有する）
+# 段の規則（版 0.2.0。GOVERNANCE.md のとおり、仕様・規則・パックで 1 つの版を共有する）
 #
 # - 段の意味と、確かめられなかった信号の扱いは spec/tiers.md のとおり。
 # - 判定は order の順に条件を当て、最初に当たった段に決める。どれにも当たらなければ最後の段。
@@ -11,7 +11,7 @@
 #   0.1.0 は作者の手元のスキル（P0）からの移行で、原則 9 の根拠がそろっていない信号・しきい値がある。
 #   それらは provisional として扱い、根拠を付けるまで確定しない。
 
-spec_version: "0.1.0"
+spec_version: "0.2.0"
 
 sources:
   beyond_phish: "Bitaab et al. (2023) Beyond Phish: Toward Detecting Fraudulent e-Commerce Websites at Scale. IEEE S&P."
