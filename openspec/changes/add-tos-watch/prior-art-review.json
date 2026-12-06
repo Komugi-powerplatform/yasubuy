@@ -1,0 +1,45 @@
+{
+  "proposal_sha256": "f593c46b696c15d6a47ef918a747426a22ed474157064791db7449974eb3c27a",
+  "reviewed_at": "2026-12-06T17:38:02+09:00",
+  "model": "sonnet",
+  "budget_usd": 1.0,
+  "cost_usd": 0.06523190000000001,
+  "num_turns": 9,
+  "permission_denials": [],
+  "verdict": "pass",
+  "missed_candidates": [],
+  "false_claims": [],
+  "weak_reasons": [],
+  "criteria_violations": [],
+  "searches": [
+    {
+      "tool": "gh search repos",
+      "query": "terms of service change monitor"
+    },
+    {
+      "tool": "gh search repos",
+      "query": "website change detection github actions"
+    },
+    {
+      "tool": "WebSearch",
+      "query": "monitor terms of service changes open source tool ToS;DR tosback"
+    },
+    {
+      "tool": "gh search repos",
+      "query": "urlwatch"
+    },
+    {
+      "tool": "gh search repos",
+      "query": "web page monitor diff"
+    },
+    {
+      "tool": "gh search repos",
+      "query": "git scraping"
+    },
+    {
+      "tool": "gh api",
+      "query": "repos/tosdr/tosdr-declarations, repos/tosdr/edit.tosdr.org, repos/opentermsarchive/engine"
+    }
+  ],
+  "summary": "見落としは見つかりませんでした。ToS;DR と ToSBack はスターが基準に届かず、ToS;DR の宣言リポジトリはスター 0 です。urlwatch はスター約 3,100 で、proposal が検討して見送った候補です。changedetection.io も proposal に載っています。proposal が挙げた Open Terms Archive のエンジンの数字（スター 139、EUPL-1.2）は一致しました。urlwatch のスター数を確認し、changedetection.io のスター約 3.6 万は確認していません。そのほかの判定、ライセンス、保守状況の記述も、個別には確認していません。gh search repos は 3 件の検索が空でした。理由・基準の面でも、指摘すべき点は見当たりませんでした。"
+}
