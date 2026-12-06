@@ -24,15 +24,15 @@
 ## 4. 文書
 
 - [x] 4.1 `docs/glossary.md` に「売り場の種類」「既定の方針」「利用者の差分」を足す
-- [ ] 4.2 `CONTRIBUTING.md` の検査の節に、差分のファイルの検査と `yasubuy_settings.py` を書く
+- [x] 4.2 `CONTRIBUTING.md` の検査の節に、差分のファイルの検査と `yasubuy_settings.py` を書く
 
 ## 5. 手元のスキル
 
-- [ ] 5.1 `~/.claude/skills/used-cheapest-finder/SKILL.md`（手順 0・5・7）と `templates/report.md` を design の 9 のとおりに直す
-- [ ] 5.2 スキルの `policy.yaml` を `trash/` に移し、`references/` の中の `policy.yaml` への参照を直す
+- [x] 5.1 `~/.claude/skills/used-cheapest-finder/SKILL.md`（手順 0・5・7）と `templates/report.md` を design の 9 のとおりに直す
+- [x] 5.2 スキルの `policy.yaml` を `trash/` に移し、`references/` の中の `policy.yaml` への参照を直す
 
 ## 6. 確かめる
 
-- [ ] 6.1 一時ディレクトリの差分のファイルで、初回の 3 問の答えを `set` → `show --changed` → 違和感からの `set` → `undo` の流れを通し、履歴と差分の中身を確かめる
+- [x] 6.1 一時ディレクトリの差分のファイルで、初回の 3 問の答えを `set` → `show --changed` → 違和感からの `set` → `undo` の流れを通し、履歴と差分の中身を確かめる
 - [ ] 6.2 CI（GitHub Actions）が通ることを確かめる
 - [ ] 6.3 `oss-vet check-proposal . add-user-settings --stage archive` が通る

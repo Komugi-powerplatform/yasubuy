@@ -378,3 +378,8 @@ def test_settings_md_examples_are_checked(repo):
         encoding="utf-8",
     )
     assert errors(checks.check_spec_examples(repo))
+
+
+def test_missing_file_is_an_error_not_a_crash(repo):
+    errs = errors(checks.check_schema(repo, [repo / "none.local.yaml", repo / "none.jsonl"]))
+    assert len(errs) == 2 and all("ない" in e.message for e in errs)

@@ -71,6 +71,9 @@ def check_schema(root: Path, files: list[Path]) -> list[Finding]:
     out: list[Finding] = []
     for p in files:
         name = _rel(root, p)
+        if not p.is_file():
+            out.append(Finding("error", name, "", "ファイルがない"))
+            continue
         if p.suffix == ".jsonl":
             for i, line in enumerate(p.read_text(encoding="utf-8").splitlines(), 1):
                 if not line.strip():
