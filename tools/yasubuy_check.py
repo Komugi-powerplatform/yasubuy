@@ -5,6 +5,8 @@
     python3 tools/yasubuy_check.py schema policy.yaml runs/xxx/evidence.jsonl
     python3 tools/yasubuy_check.py rules
     python3 tools/yasubuy_check.py packs [--today 2026-12-06]
+    python3 tools/yasubuy_check.py ledger --base <コミット>
+    python3 tools/yasubuy_check.py dco --base <コミット> --head <コミット>
 
 終了コード: 誤りがあれば 1、警告だけなら 0、使い方の誤りは 2。
 """
@@ -13,12 +15,48 @@ from __future__ import annotations
 
 import argparse
 import datetime as dt
+import subprocess
 import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
-from yasubuy import checks  # noqa: E402
+from yasubuy import checks, guards  # noqa: E402
+
+DCO_HINT = """直し方: 最後のコミットだけなら `git commit --amend -s --no-edit`、
+複数なら `git rebase --signoff <PR の base>` で署名を付け、`git push --force-with-lease` で送り直す。
+詳しくは CONTRIBUTING.md の「DCO」。"""
+
+
+class GitError(Exception):
+    pass
+
+
+def _git(root: Path, *args: str) -> str:
+    r = subprocess.run(["git", "-C", str(root), *args], capture_output=True, text=True)
+    if r.returncode != 0:
+        raise GitError(r.stderr.strip() or f"git {' '.join(args)} が失敗した")
+    return r.stdout
+
+
+def _ledger_at(root: Path, ref: str) -> str | None:
+    _git(root, "rev-parse", "--verify", "--quiet", f"{ref}^{{commit}}")  # 無い ref は使い方の誤り
+    try:
+        return _git(root, "show", f"{ref}:{guards.LEDGER}")
+    except GitError:
+        return None  # その時点では台帳がない
+
+
+def _commits(root: Path, base: str, head: str) -> list[guards.Commit]:
+    out = _git(root, "log", "--no-merges", "--format=%H%x00%an%x00%ae%x00%s%x00%B%x1e", f"{base}..{head}")
+    commits = []
+    for chunk in out.split("\x1e"):
+        chunk = chunk.strip("\n")
+        if not chunk:
+            continue
+        sha, name, email, subject, body = chunk.split("\x00", 4)
+        commits.append(guards.Commit(sha, name, email, subject, body))
+    return commits
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -40,6 +78,11 @@ def main(argv: list[str] | None = None) -> int:
     sub.add_parser("rules", help="段の規則の参照と、例の照合")
     sub.add_parser("packs", help="パックの必須項目・参照・期限・取得用コード")
     sub.add_parser("all", help="spec の例・rules・packs・リンク切れをまとめて検査する")
+    lg = sub.add_parser("ledger", help="台帳が base から追記だけで変わり、足した行が書式に従うか")
+    lg.add_argument("--base", required=True, help="比べる元のコミット")
+    dc = sub.add_parser("dco", help="base..head のコミット（マージを除く）に DCO の署名があるか")
+    dc.add_argument("--base", required=True)
+    dc.add_argument("--head", required=True)
     args = ap.parse_args(argv)  # 使い方の誤りは argparse が終了コード 2 で終える
 
     root = args.root
@@ -49,6 +92,16 @@ def main(argv: list[str] | None = None) -> int:
         findings = checks.check_rules(root)
     elif args.cmd == "packs":
         findings = checks.check_packs(root, args.today)
+    elif args.cmd in ("ledger", "dco"):
+        try:
+            if args.cmd == "ledger":
+                head = (root / guards.LEDGER).read_text(encoding="utf-8")
+                findings = guards.check_ledger(_ledger_at(root, args.base), head)
+            else:
+                findings = guards.check_dco(_commits(root, args.base, args.head))
+        except (GitError, OSError) as e:
+            print(f"使い方の誤り: {e}", file=sys.stderr)
+            return 2
     else:
         findings = checks.check_all(root, args.today)
 
@@ -59,6 +112,8 @@ def main(argv: list[str] | None = None) -> int:
         where = f" {f.where}" if f.where else ""
         print(f"[{tag}] {f.file}{where}: {f.message}")
     print(f"誤り {len(errors)} 件・警告 {len(warnings)} 件")
+    if args.cmd == "dco" and errors:
+        print(DCO_HINT)
     return 1 if errors else 0
 
 
