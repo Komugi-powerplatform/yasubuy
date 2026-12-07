@@ -22,3 +22,17 @@
 #### Scenario: all に含まれる
 - **WHEN** `all` を実行する
 - **THEN** `areas` の検査も実行し、その誤りも数える
+
+### Requirement: 証拠の記録の総額を確かめる
+`schema` は、証拠の記録の候補の行について、次に当たれば行番号を示して誤りとして報告しなければならない (SHALL)。
+- `total` が `cost` の数値の項目の合計と合わない
+- `total_has_unknown` が、`cost` に `"不明"` があるかと合わない
+- `cost_basis` の出どころが値と食い違う（`unknown` なのに数値、`shown`・`estimated` なのに `"不明"`、`estimated` なのに `source` がない）
+
+#### Scenario: 合計の誤り
+- **WHEN** `cost` が本体 9800・送料 1200 で、`total` が 10800 の行を検査する
+- **THEN** その行番号を示して誤りと報告する
+
+#### Scenario: 出どころのない記録
+- **WHEN** `cost_basis` を持たず、合計の合う行を検査する
+- **THEN** 誤りにならない

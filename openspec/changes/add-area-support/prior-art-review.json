@@ -1,10 +1,10 @@
 {
-  "proposal_sha256": "77152d3647c77d4fcdf5b345e25054711b395c9343480773b16906759eaccdae",
-  "reviewed_at": "2026-12-07T19:28:21+09:00",
+  "proposal_sha256": "507a37f50b4f49c0fbf9e9c4799045d2a40cd5991fc4dc4513502db1637c371c",
+  "reviewed_at": "2026-12-07T19:32:04+09:00",
   "model": "sonnet",
   "budget_usd": 1.0,
-  "cost_usd": 0.06905359999999999,
-  "num_turns": 8,
+  "cost_usd": 0.06862299999999999,
+  "num_turns": 7,
   "permission_denials": [],
   "verdict": "pass",
   "missed_candidates": [],
@@ -14,24 +14,24 @@
   "searches": [
     {
       "tool": "gh search repos",
-      "query": "japan prefectures adjacent neighbors"
+      "query": "japan prefectures adjacent neighbors --sort stars"
     },
     {
       "tool": "gh search repos",
-      "query": "ISO 3166-2 subdivisions"
+      "query": "ISO 3166-2 subdivisions --sort stars"
     },
     {
       "tool": "WebSearch",
-      "query": "Japan prefectures romaji ISO 3166-2 JP-13 library json github"
-    },
-    {
-      "tool": "gh api",
-      "query": "stars: piuccio/open-data-jp-prefectures(6), olahol/iso-3166-2.json(63), amckenna41/iso3166-2(35), code4fukui/localgovjp(34)"
+      "query": "Japan prefecture list romaji ISO 3166-2 JP-13 python library or JSON dataset"
     },
     {
       "tool": "oss-vet",
-      "query": "pypi:pycountry / github:google/libaddressinput / pypi:shapely"
+      "query": "pypi:pycountry"
+    },
+    {
+      "tool": "oss-vet",
+      "query": "github:piuccio/open-data-jp-prefectures"
     }
   ],
-  "summary": "見落としも事実の誤りも基準違反も見つからなかった。日本の都道府県やISO 3166-2のデータを持つOSSは、見つかったものがどれもスター数が基準に遠く届かなかった（6〜63）。pycountry（総合fail、スター981のみが原因、DL週930万）、libaddressinput（スター634）、shapely（warn、BSD-3-Clause）の判定と数字は oss-vet の結果と一致した。ただし pycountry が日本語名を持たないという点は、自分では確かめていない。"
+  "summary": "見落としは見つからなかった。都道府県のコード・ローマ字を持つ open-data-jp-prefectures はスター 6 でライセンスなし（oss-vet は fail）で、基準を満たさない。ISO 3166-2 の一般的なデータ集（iso3166-2 系）は隣接も日本語名も持たず、台帳の用途に合わない。pycountry の「スター 981 で fail、週間ダウンロード約 930 万」は oss-vet と一致する。見送りの理由（日本語名も隣接もない）も妥当。送料の推定や総額の計算に使える有名な OSS は見つからず、自作や料金表を読む方針で問題ない。"
 }

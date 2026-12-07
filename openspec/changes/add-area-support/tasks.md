@@ -25,14 +25,20 @@
 - [ ] 5.2 `receiver.remote_island` を変えてよい項目と差分のスキーマに足す
 - [ ] 5.3 `yasubuy_settings.py areas [--json] [--suggest 地域]` と `show --redact-receiver` のテストを書き、作る
 
-## 6. 文書と見本のスキル
+## 6. 費用の出どころと総額（TDD）
 
-- [ ] 6.1 `spec/settings.md`（変えてよい項目・初回の質問・違和感の表・道具の使い方）、`spec/policy.md` の関わるところ、`CONTRIBUTING.md`（パックに地域の台帳を足すこと）を直す
-- [ ] 6.2 `skills/yasubuy/SKILL.md` を直す。初回の質問で候補を示す、`{area}` は `areas --json` から取る、報告は `--redact-receiver` を写す、離島の送料
-- [ ] 6.3 `CHANGELOG.md` の「未リリース」に足す
-- [ ] 6.4 `pytest` と `tools/yasubuy_check.py all` が通ることを確かめる
+- [ ] 6.1 証拠のスキーマに `cost_basis` を足す（書かなくてもよい項目）
+- [ ] 6.2 `check schema` の総額と出どころの食い違いの検査のテストを書き、作る。今ある記録 2 件が通ることを確かめる
+- [ ] 6.3 `tools/yasubuy/cost.py` と `tools/yasubuy_cost.py`（JSON を受けて合計を出す）のテストを書き、作る
 
-## 7. 仕上げ
+## 7. 文書と見本のスキル
 
-- [ ] 7.1 PR を出し、CI（check・dco）が通ることを確かめる
-- [ ] 7.2 `oss-vet check-proposal . add-area-support --stage archive` が通る
+- [ ] 7.1 `spec/settings.md`（変えてよい項目・初回の質問・違和感の表・道具の使い方）、`spec/policy.md` の関わるところ、`CONTRIBUTING.md`（パックに地域の台帳を足すこと）、`spec/evidence.md`（`cost_basis`）、`spec/report.md`（推定の印）を直す
+- [ ] 7.2 `skills/yasubuy/SKILL.md` を直す。初回の質問で候補を示す、`{area}` は `areas --json` から取る、報告は `--redact-receiver` を写す、離島の送料、送料の調べ方の順と `yasubuy_cost.py` での合計
+- [ ] 7.3 `CHANGELOG.md` の「未リリース」に足す
+- [ ] 7.4 `pytest` と `tools/yasubuy_check.py all` が通ることを確かめる
+
+## 8. 仕上げ
+
+- [ ] 8.1 PR を出し、CI（check・dco）が通ることを確かめる
+- [ ] 8.2 `oss-vet check-proposal . add-area-support --stage archive` が通る
