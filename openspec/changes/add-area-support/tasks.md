@@ -41,4 +41,4 @@
 ## 8. 仕上げ
 
 - [ ] 8.1 PR を出し、CI（check・dco）が通ることを確かめる
-- [ ] 8.2 `oss-vet check-proposal . add-area-support --stage archive` が通る
+- [x] 8.2 `oss-vet check-proposal . add-area-support --stage archive` が通る
