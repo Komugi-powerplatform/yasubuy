@@ -164,6 +164,32 @@
             ]
           }
         },
+        "cost_basis": {
+          "description": "費用の項目ごとの出どころ（任意）。shown は確認、estimated は推定（source が要る）、unknown は不明",
+          "type": "object",
+          "additionalProperties": {
+            "type": "object",
+            "required": [
+              "basis"
+            ],
+            "properties": {
+              "basis": {
+                "enum": [
+                  "shown",
+                  "estimated",
+                  "unknown"
+                ]
+              },
+              "source": {
+                "type": "string"
+              },
+              "note": {
+                "type": "string"
+              }
+            },
+            "additionalProperties": false
+          }
+        },
         "total": {
           "type": "number"
         },

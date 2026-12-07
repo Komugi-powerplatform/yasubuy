@@ -14,6 +14,8 @@ from pathlib import Path
 import yaml
 from jsonschema import Draft202012Validator
 
+from . import cost
+
 from .tiers import RuleError, evaluate_tier
 
 STALE_DAYS = 90
@@ -85,6 +87,8 @@ def check_schema(root: Path, files: list[Path]) -> list[Finding]:
                     out.append(Finding("error", name, f"{i}行目", f"JSON として読めない: {e.msg}"))
                     continue
                 out += _schema_errors(evidence, row, name, f"{i}行目")
+                if isinstance(row, dict) and row.get("kind") == "candidate":
+                    out += [Finding("error", name, f"{i}行目", m) for m in cost.row_errors(row)]
         elif p.name.endswith((".local.yaml", ".local.yml")):
             out += _schema_errors(local, _jsonable(_load_yaml(p) or {}), name, "")
         elif p.suffix in (".yaml", ".yml"):
