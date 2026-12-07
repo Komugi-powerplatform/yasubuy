@@ -58,7 +58,7 @@ signals:
     strength: strong
     values: [registry_verified, certificate_verified, none]
     label: ドメインの持ち主を、書類で確かめた第三者が確認している（属性型の JP ドメインの登録者／組織名の入った TLS 証明書／どちらでもない）
-    how: "属性型の JP ドメイン（co.jp・or.jp など）は `whois -h whois.jprs.jp \"{domain}/e\"` の [組織名] で確かめる（registry_verified）。それ以外は `openssl s_client -connect {host}:443 -servername {host}` の証明書の subject に O=（組織名）があるかで確かめる（certificate_verified）。どちらもなければ none。特定商取引法の表記の会社名は写せるので、ここには数えない（弱い信号）"
+    how: "属性型の JP ドメイン（co.jp・or.jp など）は `whois -h whois.jprs.jp \"{domain}/e\"` の [Organization] と [Organization Type] で確かめる（registry_verified）。それ以外は `openssl s_client -connect {host}:443 -servername {host}` の証明書の subject に O=（組織名）があるかで確かめる（certificate_verified）。どちらもなければ none。特定商取引法の表記の会社名は写せるので、ここには数えない（弱い信号）"
     evidence: [jprs_rule, cabf_baseline, npa_fake_shop]
   external_verdict:
     target: store
