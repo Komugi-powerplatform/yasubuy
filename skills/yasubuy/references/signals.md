@@ -17,10 +17,12 @@
 |---|---|
 | `domain_age_years` | ドメインの登録日から数えた年数。`.jp` は `whois -h whois.jprs.jp "<ドメイン>/e"` の `[Created on]`（`.co.jp` などの属性型は `[Registered Date]`）、それ以外は `whois <ドメイン>` の `Creation Date` |
 | `domain_owner_verified` | 属性型の JP ドメイン（`co.jp`・`or.jp` など）は `whois -h whois.jprs.jp "<ドメイン>/e"` の `[Organization]` があれば `registry_verified`。それ以外は `echo \| openssl s_client -connect <ホスト>:443 -servername <ホスト> 2>/dev/null \| openssl x509 -noout -subject` に `O=`（組織名）があれば `certificate_verified`。どちらもなければ `none`。特定商取引法の表記の会社名では確かめたことにしない |
-| `external_verdict` | 外部の判定サービス（`rules/tiers.yaml` の `how` にあるもの）に URL を入れた結果 |
+| `external_verdict` | SAGICHECK に**ホスト名だけ**を入れた結果（`https://sagicheck.jp/check/<ホスト名>`）。パスや検索語を付けると「サイトのデータが見つかりませんでした」になる。「正規のものであるように思われます」は `no_warning`、危険や詐欺の疑いを示す結果は `dangerous`。「サイトのデータが見つかりませんでした」やそのほかの結果は値を入れず `unverified` に入れる |
 | `mall_buyer_protection` | モールの出店なら、モールの購入保護の規約と、注文画面の表示 |
 | `payee_type` | 購入手続きの中で、決済の画面に出る支払先の名義。**購入を確定しない。** ログインや個人の情報の入力が要るところまでは進まず、その場合は `unverified` に入れる |
 | `payment_methods` | 購入手続きの中で、実際に選べる支払方法。案内のページの記載だけでは確かめたことにしない |
+
+モールの運営以外の事業者の出店（例: 楽天市場の出店）では、`domain_age_years`・`domain_owner_verified`・`external_verdict` を記録しない。モールのドメインの値になり、出店者の信頼を表さないため。段は `mall_buyer_protection` などで決める。モールの運営自身の販売（例: Amazon が販売する商品）では使ってよい。
 
 `payee_type` と `payment_methods` は決済の画面まで進まないと見えず、ログインが要ることがほとんどなので、通常は確かめられない（`unverified` に入れる）。そのため、自前のサイトの店が L1・L2 になるのは、多くの場合 `domain_owner_verified` による。
 
