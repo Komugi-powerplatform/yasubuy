@@ -456,6 +456,74 @@ def check_skills(root: Path) -> list[Finding]:
     return out
 
 
+# ---------------- areas ----------------
+
+
+def check_areas(root: Path) -> list[Finding]:
+    """各パックの地域の台帳と、{area} を使うサイトの area_key を確かめる。"""
+    out: list[Finding] = []
+    validator = _validator(root, "packs/schema/areas.schema.json")
+    for sites_file in sorted((root / "packs").glob("*/sites.yaml")):
+        pack = sites_file.parent
+        sites_data = _load_yaml(sites_file) or {}
+        region = str(sites_data.get("region", pack.name))
+        area_sites = [
+            s for s in sites_data.get("sites") or [] if "{area}" in (s.get("search_url") or "")
+        ]
+        areas_file = pack / "areas.yaml"
+        name = _rel(root, areas_file)
+        if not areas_file.exists():
+            if area_sites:
+                out.append(
+                    Finding("error", _rel(root, sites_file), "", f"{{area}} を使うサイトがあるのに {name} がない")
+                )
+            continue
+        data = _jsonable(_load_yaml(areas_file))
+        errs = _schema_errors(validator, data, name, "")
+        if errs:
+            out += errs
+            continue
+        items = data["areas"]
+        codes = {a["code"] for a in items}
+        prefix = region.upper() + "-"
+        names: dict[str, str] = {}
+        for a in items:
+            code = a["code"]
+            if not code.startswith(prefix):
+                out.append(Finding("error", name, f"areas/{code}", f"{code} の頭がパックの国（{region}）と合わない"))
+            for n in (code, a["name"], a["short"], a["romaji"]):
+                k = str(n).casefold()
+                if k in names and names[k] != code:
+                    out.append(
+                        Finding("error", name, f"areas/{code}", f"名前 {n} が {names[k]} と重なっている")
+                    )
+                names.setdefault(k, code)
+        by_code = {a["code"]: a for a in items}
+        for a in items:
+            for n in a["neighbors"]:
+                if n not in codes:
+                    out.append(Finding("error", name, f"areas/{a['code']}", f"{a['code']} の隣 {n} が台帳にない"))
+                elif a["code"] not in by_code[n]["neighbors"]:
+                    out.append(
+                        Finding("error", name, f"areas/{a['code']}", f"{a['code']} の隣に {n} があるが、{n} の隣に {a['code']} がない（片方向）")
+                    )
+        for x in data.get("no_road") or []:
+            p, q = x["pair"]
+            if p not in by_code or q not in by_code or q not in by_code[p]["neighbors"]:
+                out.append(Finding("error", name, "no_road", f"no_road の組 {p}・{q} が隣の組でない"))
+        for s in area_sites:
+            key = s.get("area_key")
+            if not key:
+                out.append(
+                    Finding("error", _rel(root, sites_file), f"sites/{s.get('id')}", f"サイト {s.get('id')} は {{area}} を使うのに area_key がない")
+                )
+            elif not all(key in a for a in items):
+                out.append(
+                    Finding("error", _rel(root, sites_file), f"sites/{s.get('id')}", f"サイト {s.get('id')} の area_key {key} が地域の台帳の項目にない")
+                )
+    return out
+
+
 # ---------------- all ----------------
 
 
@@ -466,5 +534,6 @@ def check_all(root: Path, today: dt.date) -> list[Finding]:
         + check_rules(root)
         + check_packs(root, today)
         + check_skills(root)
+        + check_areas(root)
         + check_links(root)
     )

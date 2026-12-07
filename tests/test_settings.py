@@ -84,7 +84,7 @@ def test_set_several_keys_at_once():
         "東京。禁止のところは見ないで",
         NOW,
     )
-    assert local["receiver"] == {"area": "東京"}
+    assert local["receiver"] == {"area": "JP-13"}  # 名前は台帳のコードに直して書く
     assert local["tos"] == {"use_prohibited_sites": False}
     assert len(local["history"]) == 1 and len(local["history"][0]["changes"]) == 2
 
