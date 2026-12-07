@@ -94,12 +94,20 @@ def test_row_with_good_basis(tmp_path):
     assert check_rows(tmp_path, row(cost_basis=b)) == []
 
 
+def _runs(pattern):
+    # runs/ は git で追跡しない（実際の調査の記録）。手元に記録があるときだけ確かめる。
+    files = sorted(ROOT.glob(pattern))
+    if not files:
+        pytest.skip("runs/ に記録がない（CI など）")
+    return files
+
+
 def test_existing_runs_totals_ok():
     # 2026-12-06 の SSD の記録は spec 0.2.0 より前の書式でスキーマに通らない（この変更の前から）。
     # ここでは、新しい総額の検査が今ある記録の候補の行を誤りにしないことだけを確かめる。
     rows = [
         json.loads(line)
-        for p in sorted(ROOT.glob("runs/*/evidence.jsonl"))
+        for p in _runs("runs/*/evidence.jsonl")
         for line in p.read_text(encoding="utf-8").splitlines()
         if line.strip()
     ]
@@ -108,8 +116,7 @@ def test_existing_runs_totals_ok():
 
 
 def test_canon_run_passes_schema():
-    files = sorted(ROOT.glob("runs/20261207-*/evidence.jsonl"))
-    assert files and checks.check_schema(ROOT, files) == []
+    assert checks.check_schema(ROOT, _runs("runs/20261207-*/evidence.jsonl")) == []
 
 
 # ---------- 道具 ----------
