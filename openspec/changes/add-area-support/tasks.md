@@ -4,7 +4,7 @@
 
 ## 2. 地域の台帳と書式
 
-- [ ] 2.1 `packs/schema/areas.schema.json`（パックのスキーマと同じ場所） と `spec/areas.md`（書式・出どころの書き方・ほかの国の足し方）を書く
+- [x] 2.1 `packs/schema/areas.schema.json`（パックのスキーマと同じ場所） と `spec/areas.md`（書式・出どころの書き方・ほかの国の足し方）を書く
 - [x] 2.2 Wikidata の問い合わせの結果から `packs/jp/areas.yaml`（47 件・`no_road`・出どころ）を作る。ローマ字を足す
 - [x] 2.3 ジモティーの地域の一覧のページを 1 回だけ開き、47 件のローマ字を突き合わせる（投稿は集めない）
 - [x] 2.4 `packs/jp/sites.yaml` のジモティーに `area_key: romaji` を足し、`notes` の書き方の説明を台帳への参照に直す。パックのスキーマに `area_key` を足す
@@ -33,10 +33,10 @@
 
 ## 7. 文書と見本のスキル
 
-- [ ] 7.1 `spec/settings.md`（変えてよい項目・初回の質問・違和感の表・道具の使い方）、`spec/policy.md` の関わるところ、`CONTRIBUTING.md`（パックに地域の台帳を足すこと）、`spec/evidence.md`（`cost_basis`）、`spec/report.md`（推定の印）を直す
-- [ ] 7.2 `skills/yasubuy/SKILL.md` を直す。初回の質問で候補を示す、`{area}` は `areas --json` から取る、報告は `--redact-receiver` を写す、離島の送料、送料の調べ方の順と `yasubuy_cost.py` での合計
-- [ ] 7.3 `CHANGELOG.md` の「未リリース」に足す
-- [ ] 7.4 `pytest` と `tools/yasubuy_check.py all` が通ることを確かめる
+- [x] 7.1 `spec/settings.md`（変えてよい項目・初回の質問・違和感の表・道具の使い方）、`spec/policy.md` の関わるところ、`CONTRIBUTING.md`（パックに地域の台帳を足すこと）、`spec/evidence.md`（`cost_basis`）、`spec/report.md`（推定の印）を直す
+- [x] 7.2 `skills/yasubuy/SKILL.md` を直す。初回の質問で候補を示す、`{area}` は `areas --json` から取る、報告は `--redact-receiver` を写す、離島の送料、送料の調べ方の順と `yasubuy_cost.py` での合計
+- [x] 7.3 `CHANGELOG.md` の「未リリース」に足す
+- [x] 7.4 `pytest` と `tools/yasubuy_check.py all` が通ることを確かめる
 
 ## 8. 仕上げ
 

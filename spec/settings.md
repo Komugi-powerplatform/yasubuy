@@ -15,8 +15,9 @@
 
 | 項目 | 値 | 例 |
 |---|---|---|
-| `receiver.area` | 文字列 | `東京` |
-| `receiver.nearby_areas` | 文字列の配列 | `[神奈川, 埼玉, 千葉]` |
+| `receiver.area` | 地域の台帳にある地域（[`areas.md`](areas.md)）。名前でも書け、コードで保存される | `東京` → `JP-13` |
+| `receiver.nearby_areas` | 地域の台帳にある地域の配列 | `[神奈川, 埼玉, 千葉]` → `[JP-14, JP-11, JP-12]` |
+| `receiver.remote_island` | 真偽値。離島に住むなら `true`（「送料込み」を離島に当て込まない） | `true` |
 | `scope.exclude_channels` | 売り場の種類の配列（パックの `channels` にあるもの） | `[fleamarket]` |
 | `scope.exclude_sites` | サイトの id の配列（パックにあるもの） | `[jimoty]` |
 | `trust.show_up_to` | `L1`〜`L3` | `L2` |
@@ -32,10 +33,14 @@ python3 tools/yasubuy_settings.py show                 # 実際の設定（項�
 python3 tools/yasubuy_settings.py show --changed       # 利用者が変えた項目だけ
 python3 tools/yasubuy_settings.py set trust.show_up_to=L2 --said "怪しいのは出さないで"
 python3 tools/yasubuy_settings.py undo --said "やっぱり元に戻して"
+python3 tools/yasubuy_settings.py show --changed --redact-receiver   # 地域を伏せる（報告に写す）
+python3 tools/yasubuy_settings.py areas --json                       # 回る地域とサイトごとの {area} の値
+python3 tools/yasubuy_settings.py areas --suggest 大阪               # 手渡しの範囲の候補
 ```
 
 - `set` の値は YAML として読みます（`L2`・`true`・`[fleamarket]`）。
-- `set` は、変えてよい項目かどうか、値の形が正しいか、売り場の種類とサイトがパックにあるかを確かめます。通らなければ、何も書かずに誤りを返します。
+- `set` は、変えてよい項目かどうか、値の形が正しいか、売り場の種類とサイトがパックにあるか、地域が台帳にあるかを確かめます。通らなければ、何も書かずに誤りを返します。
+- 地域は台帳でコードに読み替えて書きます。前の書き方（`東京` などの名前）の差分も、そのまま読めます。
 - `--said` には、利用者の発言の原文を入れます（必須）。発言のない変更は書きません。
 - 値が既定と同じになった項目は、差分から消えます。`KEY=null` と書くと、その項目を差分から消して既定に戻します（`composition_defaults.<品目>` を消すときに使います）。
 
@@ -48,6 +53,8 @@ python3 tools/yasubuy_settings.py undo --said "やっぱり元に戻して"
 | 受け取りの地域と、手渡しで受け取りに行ける範囲は？ | `receiver.area`・`receiver.nearby_areas` |
 | 規約で自動での閲覧を禁じるサイト（例: ジモティー）も見ますか？ | `tos.use_prohibited_sites` |
 | 信頼の信号が足りない候補（L3）も表に出しますか？ | `trust.show_up_to`（出す: `L3`、出さない: `L2`） |
+
+受け取りの地域を聞いたら、`areas --suggest <地域>` の候補（隣の地域から、道でつながらない組を除いたもの）を示して、手渡しで行ける範囲を聞きます。
 
 答えは 1 回の `set` でまとめて書きます。`--said` には、3 つの答えの原文をつなげて入れます。答えが既定と同じ項目は、差分に残りません。そのため、差分のファイルができたことで「初回の質問は済んだ」とみなします。
 
@@ -71,6 +78,7 @@ python3 tools/yasubuy_settings.py undo --said "やっぱり元に戻して"
 | 「規約で禁じているところは使わないで」 | `tos.use_prohibited_sites` | `false` にする |
 | 「やっぱり使っていい」 | `tos.use_prohibited_sites` | `true` にする |
 | 品目の仮定への訂正（「外付けでもいい」「ジャンクは要らない」） | `composition_defaults.<品目>` | 品目の条件を保存する |
+| 「送料が違った」「離島なので送料込みにならない」 | `receiver.remote_island` | `true` にする |
 | 「元に戻して」 | （直前の変更） | `undo` |
 | 段の判定への違和感（「これが L1 なのはおかしい」） | （個人の設定ではない） | 規則への issue の文案を出す |
 
@@ -100,5 +108,5 @@ history:
 
 ## 報告と証拠の記録
 
-- 報告には、利用者が変えた項目と、それによって回らなかった売り場の種類とサイトを「今回効いた設定」として書きます（[`report.md`](report.md)）。
+- 報告には、利用者が変えた項目と、それによって回らなかった売り場の種類とサイトを「今回効いた設定」として書きます（[`report.md`](report.md)）。`show --changed --redact-receiver` の出力を写し、受け取りの地域は「（設定あり）」とだけ書きます。
 - 証拠の記録の調査の行には、利用者が変えた項目を `user_overrides` として残します。受け取りの地域（`receiver`）と履歴は残しません（[`evidence.md`](evidence.md)）。
