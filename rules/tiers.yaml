@@ -65,7 +65,7 @@ signals:
     strength: strong
     values: [no_warning, dangerous]
     label: 外部の判定サービスの結果（危険の判定なし／危険）
-    how: SAGICHECK に URL を入れて確かめる
+    how: "SAGICHECK にホスト名だけを入れて確かめる（`https://sagicheck.jp/check/{host}`。パスや検索語を付けると「サイトのデータが見つかりませんでした」になる）。「正規のものであるように思われます」は no_warning、危険や詐欺の疑いを示す結果は dangerous。データが見つからない結果やそのほかの結果は値を入れない（確かめられなかった信号）。モールの運営以外の事業者の出店では、モールのドメインの値になるので記録しない"
     evidence: [sagicheck]
   cheap_tld:
     target: store

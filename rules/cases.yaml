@@ -99,6 +99,20 @@ cases:
     signals: {domain_age_years: 20, domain_owner_verified: registry_verified}
     expect: L3
 
+  - id: store-mall-seller-no-protection
+    target: store
+    about: モールの出店で購入保護が効かない。モールのドメインの信号は記録しない（spec/tiers.md）ので、ドメインの信号なしで → L3
+    site: shop-b.example-mall.test
+    signals: {mall_buyer_protection: false}
+    expect: L3
+
+  - id: store-mall-seller-protected
+    target: store
+    about: モールの出店で購入保護が効く。ドメインの信号がなくても → L1
+    site: shop-c.example-mall.test
+    signals: {mall_buyer_protection: true}
+    expect: L1
+
   - id: store-weak-signals-only
     target: store
     about: 弱い信号（特定商取引法の表記・デザイン・レビュー・大きな値引き）だけでは段は上がらない → L3
