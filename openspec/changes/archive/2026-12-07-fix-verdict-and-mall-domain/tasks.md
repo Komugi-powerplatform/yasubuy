@@ -16,5 +16,5 @@
 
 ## 4. 仕上げ
 
-- [ ] 4.1 PR を出し、CI（check・dco）が通ることを確かめる
-- [ ] 4.2 `oss-vet check-proposal . fix-verdict-and-mall-domain --stage archive` が通る
+- [x] 4.1 PR を出し、CI（check・dco）が通ることを確かめる
+- [x] 4.2 `oss-vet check-proposal . fix-verdict-and-mall-domain --stage archive` が通る
