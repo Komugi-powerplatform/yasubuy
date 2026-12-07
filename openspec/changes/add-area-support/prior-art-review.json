@@ -1,0 +1,37 @@
+{
+  "proposal_sha256": "77152d3647c77d4fcdf5b345e25054711b395c9343480773b16906759eaccdae",
+  "reviewed_at": "2026-12-07T19:28:21+09:00",
+  "model": "sonnet",
+  "budget_usd": 1.0,
+  "cost_usd": 0.06905359999999999,
+  "num_turns": 8,
+  "permission_denials": [],
+  "verdict": "pass",
+  "missed_candidates": [],
+  "false_claims": [],
+  "weak_reasons": [],
+  "criteria_violations": [],
+  "searches": [
+    {
+      "tool": "gh search repos",
+      "query": "japan prefectures adjacent neighbors"
+    },
+    {
+      "tool": "gh search repos",
+      "query": "ISO 3166-2 subdivisions"
+    },
+    {
+      "tool": "WebSearch",
+      "query": "Japan prefectures romaji ISO 3166-2 JP-13 library json github"
+    },
+    {
+      "tool": "gh api",
+      "query": "stars: piuccio/open-data-jp-prefectures(6), olahol/iso-3166-2.json(63), amckenna41/iso3166-2(35), code4fukui/localgovjp(34)"
+    },
+    {
+      "tool": "oss-vet",
+      "query": "pypi:pycountry / github:google/libaddressinput / pypi:shapely"
+    }
+  ],
+  "summary": "見落としも事実の誤りも基準違反も見つからなかった。日本の都道府県やISO 3166-2のデータを持つOSSは、見つかったものがどれもスター数が基準に遠く届かなかった（6〜63）。pycountry（総合fail、スター981のみが原因、DL週930万）、libaddressinput（スター634）、shapely（warn、BSD-3-Clause）の判定と数字は oss-vet の結果と一致した。ただし pycountry が日本語名を持たないという点は、自分では確かめていない。"
+}
