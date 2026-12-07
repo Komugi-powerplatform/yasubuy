@@ -1,0 +1,38 @@
+{
+  "proposal_sha256": "01b189d8b1e8cbc23085af1696d3cdafe6e685f78c1f6f8bccae0d15ede1873f",
+  "reviewed_at": "2026-12-07T22:15:23+09:00",
+  "model": "sonnet",
+  "budget_usd": 1.0,
+  "cost_usd": 0.0781563,
+  "num_turns": 6,
+  "permission_denials": [],
+  "verdict": "pass",
+  "missed_candidates": [],
+  "false_claims": [],
+  "weak_reasons": [
+    {
+      "row": "外部の判定（採用: SAGICHECK）",
+      "why": "Google Web Risk や URLhaus など API のある代替サービスと比べていない。ただし提案は「結果をコードで取りに行かない」と決めていて、手順を直すだけの変更なので、致命的ではない。"
+    }
+  ],
+  "criteria_violations": [],
+  "searches": [
+    {
+      "tool": "gh search repos",
+      "query": "website scam checker url reputation (sort stars)"
+    },
+    {
+      "tool": "WebSearch",
+      "query": "URL reputation phishing malicious site check API free Google Safe Browsing alternative"
+    },
+    {
+      "tool": "gh search repos",
+      "query": "safe browsing (sort stars)"
+    },
+    {
+      "tool": "oss-vet",
+      "query": "pypi:tldextract"
+    }
+  ],
+  "summary": "gh の検索は 2 回行い、1 回目は結果が空だった。2 回目では google/safebrowsing（502 スター）など、スター 1,000 に届かないものしか出なかった。WebSearch では Google Web Risk・URLhaus・APIVoid・IPQS が見つかったが、どれも API を呼ぶコードが要る。提案はコードを書かないと決めているので、見落としには数えない。tldextract は oss-vet で warn、BSD-3-Clause、スター 2,033 と出て、提案の記述と合う。評価数の基準を満たし、そのまま使える見落としの候補は見つからなかった。事実の誤りと基準の違反も見つからなかったため、pass とする。"
+}
