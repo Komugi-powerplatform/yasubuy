@@ -18,6 +18,8 @@ sources:
   scammagnifier: "Bitaab et al. (2025) SCAMMAGNIFIER: Piercing the Veil of Fraudulent Shopping Website Campaigns. NDSS."
   npa_fake_shop: "警察庁「偽ショッピングサイト・詐欺サイト対策」 https://www.npa.go.jp/bureau/cyber/countermeasures/fake-shop.html （2026-12-05 確認）"
   sagicheck: "SAGICHECK（JC3 の情報をもとにした判定サービス） https://sagicheck.jp/"
+  jprs_rule: "JPRS「属性型（組織種別型）・地域型 JP ドメイン名登録等に関する規則」（CO.JP などは登記で登録資格を確かめ、確かめられなければ登録が終わる。第 10 条の 3） https://jprs.jp/doc/rule/rule.html （2026-12-07 確認）"
+  cabf_baseline: "CA/Browser Forum「Baseline Requirements」（組織名を証明書に入れるときは、認証局が組織の実在を確かめる。OV・EV） https://cabforum.org/working-groups/server/baseline-requirements/ （2026-12-07 確認）"
 
 signals:
   # ---- 店（store）の信号 ----
@@ -51,6 +53,13 @@ signals:
     label: 使える支払方法（カード・代引き・後払いのどれかが使える／銀行振込のみ）
     how: 購入手続きの中で、実際に選べる支払方法で確かめる。案内のページに書かれているだけでは確かめたことにしない
     evidence: [npa_fake_shop]
+  domain_owner_verified:
+    target: store
+    strength: strong
+    values: [registry_verified, certificate_verified, none]
+    label: ドメインの持ち主を、書類で確かめた第三者が確認している（属性型の JP ドメインの登録者／組織名の入った TLS 証明書／どちらでもない）
+    how: "属性型の JP ドメイン（co.jp・or.jp など）は `whois -h whois.jprs.jp \"{domain}/e\"` の [Organization] と [Organization Type] で確かめる（registry_verified）。それ以外は `openssl s_client -connect {host}:443 -servername {host}` の証明書の subject に O=（組織名）があるかで確かめる（certificate_verified）。どちらもなければ none。特定商取引法の表記の会社名は写せるので、ここには数えない（弱い信号）"
+    evidence: [jprs_rule, cabf_baseline, npa_fake_shop]
   external_verdict:
     target: store
     strength: strong
@@ -146,10 +155,16 @@ tiers:
             - {signal: payee_type, eq: corporate}
             - {signal: payment_methods, eq: card_or_cod_or_postpay}
             - {signal: external_verdict, eq: no_warning}
+        - all:
+            - {signal: domain_age_years, gte: store_l1_domain_age_years}
+            - {signal: domain_owner_verified, in: [registry_verified, certificate_verified]}
+            - {signal: external_verdict, eq: no_warning}
     L2:
       all:
         - {signal: domain_age_years, gte: store_l2_domain_age_years}
-        - {signal: payee_type, eq: corporate}
+        - any:
+            - {signal: payee_type, eq: corporate}
+            - {signal: domain_owner_verified, in: [registry_verified, certificate_verified]}
         - {signal: external_verdict, eq: no_warning}
     L3:
       otherwise: true

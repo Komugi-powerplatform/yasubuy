@@ -17,3 +17,8 @@
 - 見本のスキル（`skills/yasubuy/`、試用）と、スキルの書式・禁止事項の検査（`tools/yasubuy_check.py skills`）。
 - 地域の台帳（`packs/jp/areas.yaml`、47 都道府県・ISO 3166-2・隣接）と検査（`tools/yasubuy_check.py areas`）。受け取りの地域は名前で受けてコードで書き、`areas` で手渡しの範囲の候補とサイトごとの `{area}` の値を、`show --redact-receiver` で地域を伏せた設定を出す。離島に住むかの設定（`receiver.remote_island`）。
 - 費用の出どころ（証拠の記録の `cost_basis`: 確認・推定・不明）と、総額を計算する道具（`tools/yasubuy_cost.py`）。`check schema` が総額と費用の食い違いを見つける。
+
+### 変更
+
+- 店の段: 強い信号 `domain_owner_verified`（属性型の JP ドメインの登録者・組織名の入った TLS 証明書）を足した。L1 に「登録から 10 年以上・持ち主が確認済み・外部の判定で危険なし」を足し、L2 の支払先の条件を「法人名か持ち主が確認済み」にした。ログインしないと確かめられない支払先のせいで、老舗の店が必ず L3 になっていたため。
+- 店と出品の分け方を「代金を誰が預かるか」に決めた（運営が預かるメルカリ Shops は出品、楽天市場の出店は店）。

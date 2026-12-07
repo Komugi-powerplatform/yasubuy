@@ -71,6 +71,34 @@ cases:
     signals: {domain_age_years: 8, payee_type: mismatched, payment_methods: card_or_cod_or_postpay, external_verdict: no_warning}
     expect: L3
 
+  - id: store-old-certificate-verified
+    target: store
+    about: 登録から 10 年以上・組織名の入った証明書で持ち主を確認・危険なし → 支払先と支払方法を確かめていなくても L1
+    site: old-cert-shop.test
+    signals: {domain_age_years: 20, domain_owner_verified: certificate_verified, external_verdict: no_warning}
+    expect: L1
+
+  - id: store-mid-registry-verified
+    target: store
+    about: 登録から 5〜10 年・属性型の JP ドメインで持ち主を確認・危険なし → L2
+    site: mid-registry-shop.test
+    signals: {domain_age_years: 7, domain_owner_verified: registry_verified, external_verdict: no_warning}
+    expect: L2
+
+  - id: store-old-owner-none
+    target: store
+    about: 登録から 10 年以上でも、持ち主を確かめられず支払先も確かめていなければ → L3
+    site: old-dv-shop.test
+    signals: {domain_age_years: 20, domain_owner_verified: none, external_verdict: no_warning}
+    expect: L3
+
+  - id: store-owner-verified-missing-verdict
+    target: store
+    about: 持ち主を確認できても、外部の判定を確かめていなければ L1・L2 にならない → L3
+    site: old-registry-shop.test
+    signals: {domain_age_years: 20, domain_owner_verified: registry_verified}
+    expect: L3
+
   - id: store-weak-signals-only
     target: store
     about: 弱い信号（特定商取引法の表記・デザイン・レビュー・大きな値引き）だけでは段は上がらない → L3

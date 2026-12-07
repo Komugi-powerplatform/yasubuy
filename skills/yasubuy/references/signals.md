@@ -16,10 +16,13 @@
 | 信号の id | 確かめ方 |
 |---|---|
 | `domain_age_years` | ドメインの登録日から数えた年数。`.jp` は `whois -h whois.jprs.jp "<ドメイン>/e"` の `[Created on]`（`.co.jp` などの属性型は `[Registered Date]`）、それ以外は `whois <ドメイン>` の `Creation Date` |
+| `domain_owner_verified` | 属性型の JP ドメイン（`co.jp`・`or.jp` など）は `whois -h whois.jprs.jp "<ドメイン>/e"` の `[Organization]` があれば `registry_verified`。それ以外は `echo \| openssl s_client -connect <ホスト>:443 -servername <ホスト> 2>/dev/null \| openssl x509 -noout -subject` に `O=`（組織名）があれば `certificate_verified`。どちらもなければ `none`。特定商取引法の表記の会社名では確かめたことにしない |
 | `external_verdict` | 外部の判定サービス（`rules/tiers.yaml` の `how` にあるもの）に URL を入れた結果 |
 | `mall_buyer_protection` | モールの出店なら、モールの購入保護の規約と、注文画面の表示 |
 | `payee_type` | 購入手続きの中で、決済の画面に出る支払先の名義。**購入を確定しない。** ログインや個人の情報の入力が要るところまでは進まず、その場合は `unverified` に入れる |
 | `payment_methods` | 購入手続きの中で、実際に選べる支払方法。案内のページの記載だけでは確かめたことにしない |
+
+`payee_type` と `payment_methods` は決済の画面まで進まないと見えず、ログインが要ることがほとんどなので、通常は確かめられない（`unverified` に入れる）。そのため、自前のサイトの店が L1・L2 になるのは、多くの場合 `domain_owner_verified` による。
 
 ## 確かめられなかったとき
 
