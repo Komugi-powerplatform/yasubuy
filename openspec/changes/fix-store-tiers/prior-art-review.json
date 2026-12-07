@@ -1,0 +1,41 @@
+{
+  "proposal_sha256": "e7dc767fb74690c46bf3783b00d033d96ea837354c464b36ccca6254c83d4319",
+  "reviewed_at": "2026-12-07T20:00:27+09:00",
+  "model": "sonnet",
+  "budget_usd": 1.0,
+  "cost_usd": 0.0677446,
+  "num_turns": 8,
+  "permission_denials": [],
+  "verdict": "pass",
+  "missed_candidates": [],
+  "false_claims": [],
+  "weak_reasons": [],
+  "criteria_violations": [],
+  "searches": [
+    {
+      "tool": "gh search repos",
+      "query": "whois domain parser"
+    },
+    {
+      "tool": "WebSearch",
+      "query": "online shop trust check domain age whois SSL organization validation open source tool"
+    },
+    {
+      "tool": "gh search repos",
+      "query": "rdap client"
+    },
+    {
+      "tool": "gh search repos",
+      "query": "ssl certificate checker"
+    },
+    {
+      "tool": "oss-vet",
+      "query": "pypi:python-whois"
+    },
+    {
+      "tool": "oss-vet",
+      "query": "pypi:tldextract"
+    }
+  ],
+  "summary": "見落としは見つからなかった。RDAP クライアントと証明書チェッカーは、スター 165 以下で基準に届かない。python-whois（スター 456、週間 671,686 件）と tldextract（warn）の判定は oss-vet と一致した。python-whois を見送る理由は原則 8（取得のコードを配らない）で、弱くはない。JPRS の規則と CA/B の基準の中身、および openssl での確認結果は、この審査では確かめていない。"
+}
