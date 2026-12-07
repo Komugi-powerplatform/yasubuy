@@ -14,6 +14,7 @@
 |---|---|
 | [`policy.md`](policy.md) | 方針の書式と 2 つの層（既定の方針・利用者の差分）、重ね方 |
 | [`settings.md`](settings.md) | 利用者が変えてよい項目・初回の質問・違和感からの直し方・変更の履歴 |
+| [`areas.md`](areas.md) | 地域の台帳（パックごと）・名前の読み替え・手渡しの範囲の候補・サイトでの地域の書き方・ほかの国の足し方 |
 | [`default-policy.yaml`](default-policy.yaml) | 既定の方針 |
 | [`tiers.md`](tiers.md) | 段（L1〜L4）の意味、強い信号と弱い信号、確かめられなかった信号の扱い |
 | [`evidence.md`](evidence.md) | 証拠の記録の書式（サイトの行・候補の行） |

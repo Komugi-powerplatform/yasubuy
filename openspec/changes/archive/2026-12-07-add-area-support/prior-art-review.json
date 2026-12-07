@@ -1,0 +1,37 @@
+{
+  "proposal_sha256": "507a37f50b4f49c0fbf9e9c4799045d2a40cd5991fc4dc4513502db1637c371c",
+  "reviewed_at": "2026-12-07T19:32:04+09:00",
+  "model": "sonnet",
+  "budget_usd": 1.0,
+  "cost_usd": 0.06862299999999999,
+  "num_turns": 7,
+  "permission_denials": [],
+  "verdict": "pass",
+  "missed_candidates": [],
+  "false_claims": [],
+  "weak_reasons": [],
+  "criteria_violations": [],
+  "searches": [
+    {
+      "tool": "gh search repos",
+      "query": "japan prefectures adjacent neighbors --sort stars"
+    },
+    {
+      "tool": "gh search repos",
+      "query": "ISO 3166-2 subdivisions --sort stars"
+    },
+    {
+      "tool": "WebSearch",
+      "query": "Japan prefecture list romaji ISO 3166-2 JP-13 python library or JSON dataset"
+    },
+    {
+      "tool": "oss-vet",
+      "query": "pypi:pycountry"
+    },
+    {
+      "tool": "oss-vet",
+      "query": "github:piuccio/open-data-jp-prefectures"
+    }
+  ],
+  "summary": "見落としは見つからなかった。都道府県のコード・ローマ字を持つ open-data-jp-prefectures はスター 6 でライセンスなし（oss-vet は fail）で、基準を満たさない。ISO 3166-2 の一般的なデータ集（iso3166-2 系）は隣接も日本語名も持たず、台帳の用途に合わない。pycountry の「スター 981 で fail、週間ダウンロード約 930 万」は oss-vet と一致する。見送りの理由（日本語名も隣接もない）も妥当。送料の推定や総額の計算に使える有名な OSS は見つからず、自作や料金表を読む方針で問題ない。"
+}

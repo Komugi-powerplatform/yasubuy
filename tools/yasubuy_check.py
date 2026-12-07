@@ -6,6 +6,7 @@
     python3 tools/yasubuy_check.py rules
     python3 tools/yasubuy_check.py packs [--today 2026-12-06]
     python3 tools/yasubuy_check.py skills
+    python3 tools/yasubuy_check.py areas
     python3 tools/yasubuy_check.py ledger --base <コミット>
     python3 tools/yasubuy_check.py dco --base <コミット> --head <コミット>
 
@@ -79,7 +80,8 @@ def main(argv: list[str] | None = None) -> int:
     sub.add_parser("rules", help="段の規則の参照と、例の照合")
     sub.add_parser("packs", help="パックの必須項目・参照・期限・取得用コード")
     sub.add_parser("skills", help="skills/ の前置き・行数・取得用のコード・名指ししたファイル")
-    sub.add_parser("all", help="spec の例・rules・packs・リンク切れをまとめて検査する")
+    sub.add_parser("areas", help="パックの地域の台帳と、{area} を使うサイトの area_key")
+    sub.add_parser("all", help="spec の例・rules・packs・skills・areas・リンク切れをまとめて検査する")
     lg = sub.add_parser("ledger", help="台帳が base から追記だけで変わり、足した行が書式に従うか")
     lg.add_argument("--base", required=True, help="比べる元のコミット")
     dc = sub.add_parser("dco", help="base..head のコミット（マージを除く）に DCO の署名があるか")
@@ -96,6 +98,8 @@ def main(argv: list[str] | None = None) -> int:
         findings = checks.check_packs(root, args.today)
     elif args.cmd == "skills":
         findings = checks.check_skills(root)
+    elif args.cmd == "areas":
+        findings = checks.check_areas(root)
     elif args.cmd in ("ledger", "dco"):
         try:
             if args.cmd == "ledger":

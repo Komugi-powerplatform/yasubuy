@@ -1,0 +1,71 @@
+# 日本の地域の台帳（spec/areas.md）。都道府県ごとに ISO 3166-2 のコード・名前・ローマ字・隣の地域を持つ。
+# 隣の地域は、下の source の問い合わせで Wikidata から取り出して固定したもの。取り直すときは差分を PR で見る。
+# romaji はヘボン式。ジモティーの地域の一覧（https://jmty.jp/ 、2026-12-07 に 1 回だけ確認）と 47 件一致した。
+
+spec_version: "0.2.0"
+region: jp
+source:
+  name: Wikidata（CC0）
+  url: https://query.wikidata.org/
+  retrieved_at: 2026-12-07
+  query: |
+    SELECT ?code ?ja ?ncode WHERE {
+      ?p wdt:P31 wd:Q50337; wdt:P300 ?code; rdfs:label ?ja. FILTER(LANG(?ja)="ja")
+      OPTIONAL { ?p wdt:P47 ?n. ?n wdt:P31 wd:Q50337; wdt:P300 ?ncode. }
+    } ORDER BY ?code ?ncode
+
+# 隣の組のうち、道でつながらないもの。手渡しの範囲の候補から外す。
+no_road:
+  - pair: [JP-01, JP-02]
+    reason: 津軽海峡を挟む。青函トンネルは鉄道だけで、車では渡れない
+  - pair: [JP-46, JP-47]
+    reason: 海を挟み、道でつながらない
+
+areas:
+  - {code: JP-01, name: 北海道, short: 北海道, romaji: hokkaido, neighbors: [JP-02]}
+  - {code: JP-02, name: 青森県, short: 青森, romaji: aomori, neighbors: [JP-01, JP-03, JP-05]}
+  - {code: JP-03, name: 岩手県, short: 岩手, romaji: iwate, neighbors: [JP-02, JP-04, JP-05]}
+  - {code: JP-04, name: 宮城県, short: 宮城, romaji: miyagi, neighbors: [JP-03, JP-05, JP-06, JP-07]}
+  - {code: JP-05, name: 秋田県, short: 秋田, romaji: akita, neighbors: [JP-02, JP-03, JP-04, JP-06]}
+  - {code: JP-06, name: 山形県, short: 山形, romaji: yamagata, neighbors: [JP-04, JP-05, JP-07, JP-15]}
+  - {code: JP-07, name: 福島県, short: 福島, romaji: fukushima, neighbors: [JP-04, JP-06, JP-08, JP-09, JP-10, JP-15]}
+  - {code: JP-08, name: 茨城県, short: 茨城, romaji: ibaraki, neighbors: [JP-07, JP-09, JP-11, JP-12]}
+  - {code: JP-09, name: 栃木県, short: 栃木, romaji: tochigi, neighbors: [JP-07, JP-08, JP-10, JP-11]}
+  - {code: JP-10, name: 群馬県, short: 群馬, romaji: gunma, neighbors: [JP-07, JP-09, JP-11, JP-15, JP-20]}
+  - {code: JP-11, name: 埼玉県, short: 埼玉, romaji: saitama, neighbors: [JP-08, JP-09, JP-10, JP-12, JP-13, JP-19, JP-20]}
+  - {code: JP-12, name: 千葉県, short: 千葉, romaji: chiba, neighbors: [JP-08, JP-11, JP-13]}
+  - {code: JP-13, name: 東京都, short: 東京, romaji: tokyo, neighbors: [JP-11, JP-12, JP-14, JP-19]}
+  - {code: JP-14, name: 神奈川県, short: 神奈川, romaji: kanagawa, neighbors: [JP-13, JP-19, JP-22]}
+  - {code: JP-15, name: 新潟県, short: 新潟, romaji: niigata, neighbors: [JP-06, JP-07, JP-10, JP-16, JP-20]}
+  - {code: JP-16, name: 富山県, short: 富山, romaji: toyama, neighbors: [JP-15, JP-17, JP-20, JP-21]}
+  - {code: JP-17, name: 石川県, short: 石川, romaji: ishikawa, neighbors: [JP-16, JP-18, JP-21]}
+  - {code: JP-18, name: 福井県, short: 福井, romaji: fukui, neighbors: [JP-17, JP-21, JP-25, JP-26]}
+  - {code: JP-19, name: 山梨県, short: 山梨, romaji: yamanashi, neighbors: [JP-11, JP-13, JP-14, JP-20, JP-22]}
+  - {code: JP-20, name: 長野県, short: 長野, romaji: nagano, neighbors: [JP-10, JP-11, JP-15, JP-16, JP-19, JP-21, JP-22, JP-23]}
+  - {code: JP-21, name: 岐阜県, short: 岐阜, romaji: gifu, neighbors: [JP-16, JP-17, JP-18, JP-20, JP-23, JP-24, JP-25]}
+  - {code: JP-22, name: 静岡県, short: 静岡, romaji: shizuoka, neighbors: [JP-14, JP-19, JP-20, JP-23]}
+  - {code: JP-23, name: 愛知県, short: 愛知, romaji: aichi, neighbors: [JP-20, JP-21, JP-22, JP-24]}
+  - {code: JP-24, name: 三重県, short: 三重, romaji: mie, neighbors: [JP-21, JP-23, JP-25, JP-26, JP-29, JP-30]}
+  - {code: JP-25, name: 滋賀県, short: 滋賀, romaji: shiga, neighbors: [JP-18, JP-21, JP-24, JP-26]}
+  - {code: JP-26, name: 京都府, short: 京都, romaji: kyoto, neighbors: [JP-18, JP-24, JP-25, JP-27, JP-28, JP-29]}
+  - {code: JP-27, name: 大阪府, short: 大阪, romaji: osaka, neighbors: [JP-26, JP-28, JP-29, JP-30]}
+  - {code: JP-28, name: 兵庫県, short: 兵庫, romaji: hyogo, neighbors: [JP-26, JP-27, JP-31, JP-33, JP-36]}
+  - {code: JP-29, name: 奈良県, short: 奈良, romaji: nara, neighbors: [JP-24, JP-26, JP-27, JP-30]}
+  - {code: JP-30, name: 和歌山県, short: 和歌山, romaji: wakayama, neighbors: [JP-24, JP-27, JP-29]}
+  - {code: JP-31, name: 鳥取県, short: 鳥取, romaji: tottori, neighbors: [JP-28, JP-32, JP-33, JP-34]}
+  - {code: JP-32, name: 島根県, short: 島根, romaji: shimane, neighbors: [JP-31, JP-34, JP-35]}
+  - {code: JP-33, name: 岡山県, short: 岡山, romaji: okayama, neighbors: [JP-28, JP-31, JP-34, JP-37]}
+  - {code: JP-34, name: 広島県, short: 広島, romaji: hiroshima, neighbors: [JP-31, JP-32, JP-33, JP-35, JP-38]}
+  - {code: JP-35, name: 山口県, short: 山口, romaji: yamaguchi, neighbors: [JP-32, JP-34, JP-40]}
+  - {code: JP-36, name: 徳島県, short: 徳島, romaji: tokushima, neighbors: [JP-28, JP-37, JP-38, JP-39]}
+  - {code: JP-37, name: 香川県, short: 香川, romaji: kagawa, neighbors: [JP-33, JP-36, JP-38]}
+  - {code: JP-38, name: 愛媛県, short: 愛媛, romaji: ehime, neighbors: [JP-34, JP-36, JP-37, JP-39]}
+  - {code: JP-39, name: 高知県, short: 高知, romaji: kochi, neighbors: [JP-36, JP-38]}
+  - {code: JP-40, name: 福岡県, short: 福岡, romaji: fukuoka, neighbors: [JP-35, JP-41, JP-43, JP-44]}
+  - {code: JP-41, name: 佐賀県, short: 佐賀, romaji: saga, neighbors: [JP-40, JP-42]}
+  - {code: JP-42, name: 長崎県, short: 長崎, romaji: nagasaki, neighbors: [JP-41]}
+  - {code: JP-43, name: 熊本県, short: 熊本, romaji: kumamoto, neighbors: [JP-40, JP-44, JP-45, JP-46]}
+  - {code: JP-44, name: 大分県, short: 大分, romaji: oita, neighbors: [JP-40, JP-43, JP-45]}
+  - {code: JP-45, name: 宮崎県, short: 宮崎, romaji: miyazaki, neighbors: [JP-43, JP-44, JP-46]}
+  - {code: JP-46, name: 鹿児島県, short: 鹿児島, romaji: kagoshima, neighbors: [JP-43, JP-45, JP-47]}
+  - {code: JP-47, name: 沖縄県, short: 沖縄, romaji: okinawa, neighbors: [JP-46]}

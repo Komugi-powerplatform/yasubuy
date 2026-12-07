@@ -14,9 +14,12 @@ from pathlib import Path
 import yaml
 from jsonschema import Draft202012Validator
 
+from . import areas as ar
+
 ADJUSTABLE = (
     "receiver.area",
     "receiver.nearby_areas",
+    "receiver.remote_island",
     "scope.exclude_channels",
     "scope.exclude_sites",
     "trust.show_up_to",
@@ -166,6 +169,7 @@ def validate(root: Path, default: dict, local: dict) -> None:
         e = errs[0]
         path = ".".join(str(x) for x in e.absolute_path) or "(全体)"
         raise SettingsError(f"{path}: {e.message}")
+    receiver_codes(root, default, local)
     pack = _pack(root, default)
     channels = set(pack.get("channels") or {})
     sites = {s["id"] for s in pack.get("sites", [])}
@@ -176,6 +180,47 @@ def validate(root: Path, default: dict, local: dict) -> None:
     for s in scope.get("exclude_sites", []):
         if s not in sites:
             raise SettingsError(f"サイト {s} はパックにない")
+
+
+# ---------------- 受け取りの地域 ----------------
+
+
+def _areas(root: Path, default: dict) -> ar.Areas:
+    try:
+        return ar.load(root, default["pack"])
+    except ar.AreaError as e:
+        raise SettingsError(str(e)) from e
+
+
+def receiver_codes(root: Path, default: dict, local: dict) -> tuple[str | None, list[str]]:
+    """差分の受け取りの地域と手渡しの範囲を、台帳のコードに読み替える（前の書き方の名前も読む）。"""
+    rec = local.get("receiver") or {}
+    if "area" not in rec and "nearby_areas" not in rec:
+        return None, []
+    table = _areas(root, default)
+    try:
+        area = table.resolve(rec["area"]) if "area" in rec else None
+        nearby = [table.resolve(n) for n in rec.get("nearby_areas") or []]
+    except ar.AreaError as e:
+        raise SettingsError(f"受け取りの地域: {e}") from e
+    return area, nearby
+
+
+def _normalize_areas(root: Path, assignments: dict) -> dict:
+    """receiver.area と receiver.nearby_areas の値を、台帳のコードに直す。"""
+    out = dict(assignments)
+    keys = [k for k in ("receiver.area", "receiver.nearby_areas") if out.get(k) is not None]
+    if not keys:
+        return out
+    table = _areas(root, load_default(root))
+    try:
+        if out.get("receiver.area") is not None:
+            out["receiver.area"] = table.resolve(out["receiver.area"])
+        if isinstance(out.get("receiver.nearby_areas"), list):
+            out["receiver.nearby_areas"] = [table.resolve(n) for n in out["receiver.nearby_areas"]]
+    except ar.AreaError as e:
+        raise SettingsError(f"受け取りの地域: {e}") from e
+    return out
 
 
 # ---------------- 変更 ----------------
@@ -210,7 +255,7 @@ def apply_set(root: Path, local: dict, assignments: dict, said: str, now: str) -
         raise SettingsError("変える項目がない")
     for key in assignments:
         _check_key(key)
-    return _apply(root, local, assignments, said, now)
+    return _apply(root, local, _normalize_areas(root, assignments), said, now)
 
 
 def apply_undo(root: Path, local: dict, said: str, now: str) -> dict:

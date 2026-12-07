@@ -98,9 +98,10 @@ sites:
     target: listing
     escrow: partial
     search_url: "https://jmty.jp/{area}/sale?keyword={q}"
+    area_key: romaji
     shipping: 手渡しなら 0 円
     notes:
-      - "{area} は都道府県のローマ字（tokyo・kanagawa など）。全国の検索の 1 ページ目だけでは、地元の出品を見落とす"
+      - "{area} の値は地域の台帳（areas.yaml）の romaji。tools/yasubuy_settings.py areas --json が地域ごとに出す。全国の検索の 1 ページ目だけでは、地元の出品を見落とす"
       - 一覧に受付終了・取引中が混ざる
       - エスクローはオンライン決済を選んだ取引だけに効く
     tos:

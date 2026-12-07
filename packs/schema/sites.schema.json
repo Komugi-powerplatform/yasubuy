@@ -27,6 +27,7 @@
           "target": { "enum": ["store", "listing"] },
           "escrow": { "oneOf": [ { "type": "boolean" }, { "const": "partial" } ] },
           "search_url": { "type": ["string", "null"] },
+          "area_key": { "description": "search_url の {area} に入れる、地域の台帳（areas.yaml）の項目の名前", "type": "string", "minLength": 1 },
           "shipping": { "type": "string" },
           "notes": { "type": "array", "items": { "type": "string" } },
           "tos": {

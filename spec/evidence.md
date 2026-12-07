@@ -46,9 +46,12 @@
 |---|---|
 | `target` | `store`（店）か `listing`（出品）。[段](tiers.md#店と出品で物差しを分ける)の物差しを決める |
 | `cost` | 方針の `cost.fields` の項目ごとの金額。分からない項目は `"不明"`（必須。0 にしない） |
-| `total` | 分かっている項目の合計 |
+| `cost_basis` | 任意。費用の項目ごとの出どころ。`shown`（確認: サイトで届け先を選んで出た値、ページに書かれた値）・`estimated`（推定: 運送会社などの公開の料金表から求めた値。根拠の URL を `source` に書く。必須）・`unknown`（不明。値は `"不明"`） |
+| `total` | 分かっている項目の合計。暗算せず `tools/yasubuy_cost.py` で出す |
 | `total_has_unknown` | `cost` に `"不明"` が 1 つでもあれば `true` |
 | `separate` | 方針の `cost.separate_fields` の項目。総額に含めない |
+
+`tools/yasubuy_check.py schema` は、`total` が `cost` の数値の合計と合うか、`total_has_unknown` が `"不明"` の有無と合うか、`cost_basis` が値と食い違わないかも確かめます。送料は表を持たず、調査のたびに利用者の届け先での値を調べます（決定 D-0033）。
 | `match.result` | `一致` / `不一致` / `要確認`。必須の構成に照らした判定 |
 | `trust.tier` | `L1`〜`L4` |
 | `trust.l4_rule` | L4 のとき、当たった除外の条件の `id`（[`rules/tiers.yaml`](../rules/tiers.yaml)） |

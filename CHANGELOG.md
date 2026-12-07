@@ -15,3 +15,5 @@
 - 統制の文書、行動規範、issue のフォーム、CODEOWNERS。
 - CI の検査: 決定の台帳が追記だけで変わること、PR のすべてのコミットに DCO の署名があること（`tools/yasubuy_check.py ledger`・`dco`）。
 - 見本のスキル（`skills/yasubuy/`、試用）と、スキルの書式・禁止事項の検査（`tools/yasubuy_check.py skills`）。
+- 地域の台帳（`packs/jp/areas.yaml`、47 都道府県・ISO 3166-2・隣接）と検査（`tools/yasubuy_check.py areas`）。受け取りの地域は名前で受けてコードで書き、`areas` で手渡しの範囲の候補とサイトごとの `{area}` の値を、`show --redact-receiver` で地域を伏せた設定を出す。離島に住むかの設定（`receiver.remote_island`）。
+- 費用の出どころ（証拠の記録の `cost_basis`: 確認・推定・不明）と、総額を計算する道具（`tools/yasubuy_cost.py`）。`check schema` が総額と費用の食い違いを見つける。
