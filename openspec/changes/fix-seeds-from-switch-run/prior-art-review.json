@@ -1,0 +1,33 @@
+{
+  "proposal_sha256": "2591c34a793a7e69f1a0397dcf09d30ed8aaa81702f71dc61b2866863263bca8",
+  "reviewed_at": "2026-12-09T07:44:17+09:00",
+  "model": "sonnet",
+  "budget_usd": 1.0,
+  "cost_usd": 0.09427200000000001,
+  "num_turns": 6,
+  "permission_denials": [],
+  "verdict": "pass",
+  "missed_candidates": [],
+  "false_claims": [],
+  "weak_reasons": [],
+  "criteria_violations": [],
+  "searches": [
+    {
+      "tool": "gh search repos",
+      "query": "mercari yahoo auction price comparison (stars順)"
+    },
+    {
+      "tool": "WebSearch",
+      "query": "seller rating score library Bayesian average good review ratio python package"
+    },
+    {
+      "tool": "gh search repos",
+      "query": "mercari scraper (stars順)"
+    },
+    {
+      "tool": "WebSearch",
+      "query": "Wilson score interval python library positive negative ratings"
+    }
+  ],
+  "summary": "見落としは見つからなかった。メルカリのスクレイパーは最大でスター 7 件で、基準に届かない。評価の割合の取り方に使える Python の有名な OSS も見つからず、`bayesian-average` は月 387 ダウンロードで基準に届かない。この変更のしきい値や条件は変えないので、Wilson 下限の npm パッケージも使う場面がない。判断表の自作・応用・既存の採用と、その理由に事実との違いは見つからなかった。ただし、メルカリのヘルプ・お知らせの URL の記述と、ヤフオクの件数の意味は、確かめていない。pyyaml と jsonschema の判定は、機械の検査で照合済みとして受け取った。基準違反も見当たらない。"
+}
