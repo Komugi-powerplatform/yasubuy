@@ -192,6 +192,33 @@ def test_genre_refers_to_missing_site(repo):
     assert any("no-such-site" in e.message for e in errors(checks.check_packs(repo, TODAY)))
 
 
+@pytest.mark.parametrize("value", [0, 51, 2.5, "10", True])
+def test_genre_detail_limit_out_of_range(repo, value):
+    p = repo / "packs/jp/genres.yaml"
+    data = load(p)
+    data["genres"]["golf"]["detail_limit"] = value
+    dump(p, data)
+    errs = errors(checks.check_packs(repo, TODAY))
+    assert any(e.where == "genres/golf" and "detail_limit" in e.message for e in errs)
+
+
+@pytest.mark.parametrize("value", [1, 20, 50])
+def test_genre_detail_limit_in_range(repo, value):
+    p = repo / "packs/jp/genres.yaml"
+    data = load(p)
+    data["genres"]["golf"]["detail_limit"] = value
+    dump(p, data)
+    assert errors(checks.check_packs(repo, TODAY)) == []
+
+
+def test_genre_without_detail_limit_is_ok(repo):
+    p = repo / "packs/jp/genres.yaml"
+    data = load(p)
+    data["genres"]["golf"].pop("detail_limit", None)
+    dump(p, data)
+    assert errors(checks.check_packs(repo, TODAY)) == []
+
+
 def test_tos_missing_clause(repo):
     data = load(_sites(repo))
     del data["sites"][0]["tos"]["clause"]
