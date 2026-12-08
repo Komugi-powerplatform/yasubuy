@@ -24,5 +24,5 @@
 
 ## 5. 仕上げ
 
-- [ ] 5.1 PR を出し、CI（check・dco）が通ることを確かめる
-- [ ] 5.2 `oss-vet check-proposal . fix-evidence-and-rating --stage archive` が通る
+- [x] 5.1 PR を出し、CI（check・dco）が通ることを確かめる
+- [x] 5.2 `oss-vet check-proposal . fix-evidence-and-rating --stage archive` が通る
