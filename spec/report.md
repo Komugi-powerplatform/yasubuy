@@ -11,7 +11,7 @@
 5. **規約で自動での閲覧を禁じるサイトを使ったこと:** パックで `tos.automated_access` が `prohibited` のサイトを開いた場合は、そのサイトの名前と、規約がそう定めていることを書く（決定 D-0004）。
 6. **確かめていないこと:** 例「写真での傷の確認」「売り切れの可能性」。総額に「不明」が含まれる候補には、そのことを書く。推定の費用（`cost_basis` が `estimated`）を含む総額には、表と段ごとの最安で「（推定）」の印を付ける。
 7. **版と記録の場所:** `spec_version`、`policy_version`、証拠の記録のディレクトリ。
-8. **今回効いた設定:** 利用者が既定から変えた項目（`yasubuy_settings.py show --changed` の中身）と、その設定で回らなかった売り場の種類とサイト。規約で自動での閲覧を禁じるサイトを、設定で回らなかったときもここに書く。利用者が何も変えていなければ「既定のまま」と書く。`yasubuy_settings.py show --changed --redact-receiver` の出力を写し、受け取りの地域は「（設定あり）」とだけ書く（[`settings.md`](settings.md)・[`areas.md`](areas.md)）。
+8. **今回効いた設定:** 利用者が既定から変えた項目（`yasubuy_settings.py show --changed` の中身）と、その設定で回らなかった売り場の種類とサイト。規約で自動での閲覧を禁じるサイトを、設定で回らなかったときもここに書く。利用者が何も変えていなければ「既定のまま」と書く。`yasubuy_settings.py show --changed --redact-receiver` の出力を写し、受け取りの地域は「（設定あり）」とだけ書く（[`settings.md`](settings.md)・[`areas.md`](areas.md)）。報告の本文でも、候補の URL や題名の地名は [`evidence.md`](evidence.md#地域の伏せ方必須) のとおりに伏せ、投稿はサイトの名前と ID で示す。
 
 ## 書いてはいけないもの（必須）
 
