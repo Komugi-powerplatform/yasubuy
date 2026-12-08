@@ -1,0 +1,38 @@
+{
+  "proposal_sha256": "2f0e695d201398ef9ce4e8fc62dc6a622021e0377dd5f4642c3e8e9cae346bfe",
+  "reviewed_at": "2026-12-08T23:42:43+09:00",
+  "model": "sonnet",
+  "budget_usd": 1.0,
+  "cost_usd": 0.0774176,
+  "num_turns": 6,
+  "permission_denials": [],
+  "verdict": "pass",
+  "missed_candidates": [],
+  "false_claims": [],
+  "weak_reasons": [
+    {
+      "row": "しきい値 0.95",
+      "why": "メルカリ Shops の優良ショップの条件（高評価95%以上）は確認できた。ただし、Resnick & Zeckhauser の論文の数字（99.1% と 0.6%）は読んでいない。仮の値としているので、致命的ではない。"
+    }
+  ],
+  "criteria_violations": [],
+  "searches": [
+    {
+      "tool": "gh search repos",
+      "query": "seller reputation score marketplace"
+    },
+    {
+      "tool": "gh search repos",
+      "query": "json schema validator python"
+    },
+    {
+      "tool": "WebSearch",
+      "query": "Yahoo auction mercari price tracker open source github 現在価格 即決 入札"
+    },
+    {
+      "tool": "WebFetch",
+      "query": "https://help.jp.mercari.com/guide/articles/1432/（高評価95%以上の定義の確認）"
+    }
+  ],
+  "summary": "評価数の基準を満たし、この変更の機能にそのまま使える見落とした候補は見つからなかった。メルカリのヘルプで、優良ショップの条件が「高評価95%以上」であり、「良かった」の割合で定義されていることは確認できた。提案の記述と一致する。yambot などの出品追跡ツールは、証拠の記録の書式や出品者評価の判定とは用途が違う。jsonschema と pyyaml は既存の依存のままで、新しい依存はない。oss-vet は実行しておらず、候補表の判定は機械の照合済みの結果に任せた。Resnick & Zeckhauser の論文の数字は直接読んでいない。"
+}
