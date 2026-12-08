@@ -1,10 +1,10 @@
 {
-  "proposal_sha256": "2591c34a793a7e69f1a0397dcf09d30ed8aaa81702f71dc61b2866863263bca8",
-  "reviewed_at": "2026-12-09T07:44:17+09:00",
+  "proposal_sha256": "43f82482ec9c683964a0f59315de37d00dc52ed1e0a908e0277870e79c691407",
+  "reviewed_at": "2026-12-09T07:45:08+09:00",
   "model": "sonnet",
   "budget_usd": 1.0,
-  "cost_usd": 0.09427200000000001,
-  "num_turns": 6,
+  "cost_usd": 0.0501543,
+  "num_turns": 5,
   "permission_denials": [],
   "verdict": "pass",
   "missed_candidates": [],
@@ -14,20 +14,16 @@
   "searches": [
     {
       "tool": "gh search repos",
-      "query": "mercari yahoo auction price comparison (stars順)"
-    },
-    {
-      "tool": "WebSearch",
-      "query": "seller rating score library Bayesian average good review ratio python package"
+      "query": "mercari scraper --sort stars"
     },
     {
       "tool": "gh search repos",
-      "query": "mercari scraper (stars順)"
+      "query": "japanese marketplace price comparison yahoo auctions --sort stars"
     },
     {
       "tool": "WebSearch",
-      "query": "Wilson score interval python library positive negative ratings"
+      "query": "メルカリ 評価 直近100件 表示 ヘルプ"
     }
   ],
-  "summary": "見落としは見つからなかった。メルカリのスクレイパーは最大でスター 7 件で、基準に届かない。評価の割合の取り方に使える Python の有名な OSS も見つからず、`bayesian-average` は月 387 ダウンロードで基準に届かない。この変更のしきい値や条件は変えないので、Wilson 下限の npm パッケージも使う場面がない。判断表の自作・応用・既存の採用と、その理由に事実との違いは見つからなかった。ただし、メルカリのヘルプ・お知らせの URL の記述と、ヤフオクの件数の意味は、確かめていない。pyyaml と jsonschema の判定は、機械の検査で照合済みとして受け取った。基準違反も見当たらない。"
+  "summary": "見落としは見つからなかった。Mercari のスクレイパーは古いか、スターが基準未満だった。ヤフオク・マーケットプレイスの比較ツールは検索に出なかった。メルカリが過去の評価を直近 100 件だけ表示するという点は、検索結果で確認できた(ヘルプ articles/56 とお知らせ info/7824 がどちらも出た)。割合の取り方と cost.py の型の確かめは小さな自作・既存の修正で足り、200 行の基準には当たらない。新しい依存はなく、既存の jsonschema と pyyaml のまま。基準違反や事実の誤りは見つからなかった。ただし、ファイルの記述や oss-vet の再確認、ヤフオクの件数の定義、各サイトの URL の動作確認はしていない。"
 }
