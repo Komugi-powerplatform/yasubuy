@@ -7,6 +7,7 @@
     python3 tools/yasubuy_check.py packs [--today 2026-12-06]
     python3 tools/yasubuy_check.py skills
     python3 tools/yasubuy_check.py areas
+    python3 tools/yasubuy_check.py privacy [--local 差分] runs/xxx/evidence.jsonl runs/xxx/report.md
     python3 tools/yasubuy_check.py ledger --base <コミット>
     python3 tools/yasubuy_check.py dco --base <コミット> --head <コミット>
 
@@ -17,13 +18,15 @@ from __future__ import annotations
 
 import argparse
 import datetime as dt
+import os
 import subprocess
 import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
-from yasubuy import checks, guards  # noqa: E402
+from yasubuy import checks, guards, privacy  # noqa: E402
+from yasubuy import settings as st  # noqa: E402
 
 DCO_HINT = """直し方: 最後のコミットだけなら `git commit --amend -s --no-edit`、
 複数なら `git rebase --signoff <PR の base>` で署名を付け、`git push --force-with-lease` で送り直す。
@@ -82,6 +85,11 @@ def main(argv: list[str] | None = None) -> int:
     sub.add_parser("skills", help="skills/ の前置き・行数・取得用のコード・名指ししたファイル")
     sub.add_parser("areas", help="パックの地域の台帳と、{area} を使うサイトの area_key")
     sub.add_parser("all", help="spec の例・rules・packs・skills・areas・リンク切れをまとめて検査する")
+    pv = sub.add_parser(
+        "privacy", help="記録と報告に、受け取りの地域と手渡しの範囲の地名が残っていないか（手元で使う）"
+    )
+    pv.add_argument("--local", type=Path, help="差分のファイル（既定: 環境変数 YASUBUY_LOCAL → ~/.config/yasubuy/policy.local.yaml）")
+    pv.add_argument("files", nargs="+", type=Path)
     lg = sub.add_parser("ledger", help="台帳が base から追記だけで変わり、足した行が書式に従うか")
     lg.add_argument("--base", required=True, help="比べる元のコミット")
     dc = sub.add_parser("dco", help="base..head のコミット（マージを除く）に DCO の署名があるか")
@@ -100,6 +108,16 @@ def main(argv: list[str] | None = None) -> int:
         findings = checks.check_skills(root)
     elif args.cmd == "areas":
         findings = checks.check_areas(root)
+    elif args.cmd == "privacy":
+        local_path = args.local or Path(
+            os.environ.get("YASUBUY_LOCAL") or "~/.config/yasubuy/policy.local.yaml"
+        )
+        try:
+            local = st.load_local(local_path.expanduser())
+            findings = privacy.check_privacy(root, args.files, local)
+        except st.SettingsError as e:
+            print(f"使い方の誤り: {e}", file=sys.stderr)
+            return 2
     elif args.cmd in ("ledger", "dco"):
         try:
             if args.cmd == "ledger":
