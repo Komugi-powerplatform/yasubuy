@@ -3,6 +3,8 @@
 # - sites はすべて sites.yaml の id。専門店（channel: specialty）を、どのジャンルで回るかを決める。
 # - required_composition_examples は、調査の最初に「何を同じ商品と認めるか」を一文で書くときの例。
 # - common_misses は、タイトルだけでは見抜けない外れのよくある型。
+# - detail_limit は、1 サイトで開く詳細のページの上限（1〜50 の整数）。書かなければ 10。
+#   外れの多いジャンルで上げる（skills/yasubuy/references/browsing.md）。
 
 genres:
   golf:
@@ -30,11 +32,30 @@ genres:
   pc-phone:
     label: PC・スマホ
     sites: [janpara, iosys]
+    detail_limit: 20
     required_composition_examples:
-      - 指定のモデルと容量で、ネットワーク利用制限が「◯」
+      - 指定のモデルと容量で、ネットワーク利用制限が「◯」。記載のないものは「要確認」として残す
+      - バッテリーの最大容量は、指定がなければ条件にせず、分かった値を報告に書く
     common_misses:
       - 容量・色・SIM の制限の違い
       - 部品取り用・ジャンク
+      - 一覧の「機能不良なし」と、説明文の不具合の記述（カメラ・Face ID・画面）が食い違う
+      - 似た名前の別のモデル（mini・Pro など）
+    notes:
+      - 安い帯はジャンクが多く、10 件では一致が 1 件も出ないことがあるので、上限を 20 にする（2026-12-08 の調査）
+
+  furniture:
+    label: 家具
+    sites: []
+    required_composition_examples:
+      - 4 人掛けのダイニングテーブルで、天板の幅が指定の範囲（椅子の有無は品目の条件で決める）
+    common_misses:
+      - 2 人用・屋外用・こたつ・ローテーブル
+      - 天板だけ・脚だけ
+      - 新品の転売（中古を探すときは、品目の条件で含めるかを決める）
+    notes:
+      - 専門店はない。大型なので、ジモティー（手渡し）と、送料を含めたリユース店を比べる
+      - 大型の送料は数千円から 1 万円を超えることがあり、一覧に出ないことが多い。分からなければ「不明」とする
 
   instrument:
     label: 楽器
