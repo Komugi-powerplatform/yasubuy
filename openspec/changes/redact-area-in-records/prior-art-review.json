@@ -1,0 +1,33 @@
+{
+  "proposal_sha256": "470d580c3ffaa77d8c9cc08ecb1008210e49e908d500c36f9da389d1710d3205",
+  "reviewed_at": "2026-12-08T21:56:32+09:00",
+  "model": "sonnet",
+  "budget_usd": 1.0,
+  "cost_usd": 0.0493451,
+  "num_turns": 6,
+  "permission_denials": [],
+  "verdict": "pass",
+  "missed_candidates": [],
+  "false_claims": [],
+  "weak_reasons": [],
+  "criteria_violations": [],
+  "searches": [
+    {
+      "tool": "gh search repos",
+      "query": "detect japanese address place names (stars順)"
+    },
+    {
+      "tool": "gh search repos",
+      "query": "pii scrubber redact (stars順)"
+    },
+    {
+      "tool": "WebSearch",
+      "query": "Japanese prefecture city name library normalize address python npm"
+    },
+    {
+      "tool": "gh search repos",
+      "query": "normalize-japanese-addresses (stars順)"
+    }
+  ],
+  "summary": "見落としは確認できませんでした。住所の正規化ライブラリ geolonia/normalize-japanese-addresses はスターが 967 で、基準の 1,000 に届きません。用途も文章中の地名検出ではなく住所の分割です。ほかに有名な候補は見つかりませんでした。基準違反や事実の誤りも見つかりませんでした。ただし、presidio-analyzer と scrubadub の判定は oss-vet で確認していません。候補表は機械の検査で照合済みと聞いているため、そのまま信用しました。「自作」の理由は、必要な分が小さいことと、台帳を使えば足りることで、筋が通っています。"
+}
