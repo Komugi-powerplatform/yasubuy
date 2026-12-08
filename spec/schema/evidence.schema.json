@@ -253,6 +253,43 @@
         },
         "exclude_reason": {
           "type": "string"
+        },
+        "receipt": {
+          "description": "受け取り方（任意）。delivery は配送、handoff は手渡し・引き取り（総額に交通費は入らない）",
+          "enum": [
+            "delivery",
+            "handoff"
+          ]
+        },
+        "price_kind": {
+          "description": "本体の価格の種類（任意）。fixed はその値で買える（定額・即決）、current_bid はオークションの現在価格（落札額はこれより上がる）",
+          "enum": [
+            "fixed",
+            "current_bid"
+          ]
+        },
+        "auction": {
+          "description": "price_kind が current_bid のときのオークションの状態（任意）",
+          "type": "object",
+          "properties": {
+            "buy_now": {
+              "description": "即決の価格。なければ省く",
+              "type": "number",
+              "minimum": 0
+            },
+            "bids": {
+              "description": "入札の数",
+              "type": "integer",
+              "minimum": 0
+            },
+            "ends_at": {
+              "description": "終了の予定の日時（ISO 8601、時差つき）",
+              "type": "string",
+              "format": "date-time",
+              "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}(:\\d{2})?([+-]\\d{2}:\\d{2}|Z)$"
+            }
+          },
+          "additionalProperties": false
         }
       },
       "required": [
