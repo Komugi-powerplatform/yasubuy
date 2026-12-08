@@ -93,6 +93,7 @@ license: MIT
 - 勧める候補は、勧める前に支払方法と支払先をもう一度確かめ、報告に書く。
 - 報告は、調査のディレクトリの `report.md` にも保存する。
 - 記録を検査する: `PY tools/yasubuy_check.py --root ROOT schema <調査のディレクトリ>/evidence.jsonl`。誤りがあれば直してから報告を出す。
+- 地域が残っていないかを検査する: `PY tools/yasubuy_check.py --root ROOT privacy <調査のディレクトリ>/evidence.jsonl <調査のディレクトリ>/report.md`。URL の地域の部分は `{area}`、文章の地名は「（地域名を省略）」に置き換える（`spec/evidence.md`）。
 
 ## 8. 次の行動を提案する
 

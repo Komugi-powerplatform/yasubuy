@@ -54,4 +54,4 @@ python3 tools/yasubuy_settings.py areas --json
 
 ## 地域を残さない
 
-受け取りの地域（`receiver` の下の項目）は、証拠の記録にも報告にも残しません（[`evidence.md`](evidence.md)・[`report.md`](report.md)）。報告の「今回効いた設定」は、`show --changed --redact-receiver` の出力を写します。この出力では、地域の値が「（設定あり）」になります。
+受け取りの地域（`receiver` の下の項目）は、証拠の記録にも報告にも残しません（[`evidence.md`](evidence.md)・[`report.md`](report.md)）。報告の「今回効いた設定」は、`show --changed --redact-receiver` の出力を写します。この出力では、地域の値が「（設定あり）」になります。候補の URL や題名に入る地名の伏せ方と、漏れを見つける検査（`yasubuy_check.py privacy`）は [`evidence.md`](evidence.md#地域の伏せ方必須) にあります。
