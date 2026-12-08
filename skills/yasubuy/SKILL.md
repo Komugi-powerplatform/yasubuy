@@ -89,6 +89,7 @@ license: MIT
   - 確かめていないこと
   - 版と記録の場所
   - 今回効いた設定（`PY tools/yasubuy_settings.py show --changed --redact-receiver` の出力をそのまま写す。地域は「（設定あり）」と出る。何も変えていなければ「既定のまま」）
+- オークションの現在価格の候補には「落札額はこれより上がる」と即決の価格・入札の数・終了の予定を、手渡しの候補には「受け取りに行く交通費は入らない」を書く。記録には `receipt`（`delivery`／`handoff`）・`price_kind`（`fixed`／`current_bid`）・`auction` を書く（`spec/evidence.md`）。
 - 店や出品者を、詐欺・危険と断定する言葉で書かない。L4 は条件の名前で書く。
 - 勧める候補は、勧める前に支払方法と支払先をもう一度確かめ、報告に書く。
 - 報告は、調査のディレクトリの `report.md` にも保存する。
