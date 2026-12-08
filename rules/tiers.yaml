@@ -19,6 +19,8 @@ sources:
   npa_fake_shop: "警察庁「偽ショッピングサイト・詐欺サイト対策」 https://www.npa.go.jp/bureau/cyber/countermeasures/fake-shop.html （2026-12-05 確認）"
   sagicheck: "SAGICHECK（JC3 の情報をもとにした判定サービス） https://sagicheck.jp/"
   jprs_rule: "JPRS「属性型（組織種別型）・地域型 JP ドメイン名登録等に関する規則」（CO.JP などは登記で登録資格を確かめ、確かめられなければ登録が終わる。第 10 条の 3） https://jprs.jp/doc/rule/rule.html （2026-12-07 確認）"
+  mercari_shops_badge: "メルカリ「優良ショップバッジの仕様（メルカリShops）」（条件の 1 つが高評価 95% 以上。購入・評価された商品のうち、購入者の評価が「良かった」の割合） https://help.jp.mercari.com/guide/articles/1432/ （2026-12-08 確認）"
+  resnick_zeckhauser: "Resnick & Zeckhauser (2001, 2002) Trust Among Strangers in Internet Transactions: Empirical Analysis of eBay's Reputation System.（1999 年の eBay のデータで、買い手の評価の 99.1% が良い・0.6% が悪い） https://presnick.people.si.umich.edu/papers/ebayNBER/RZNBERBodegaBay.pdf"
   cabf_baseline: "CA/Browser Forum「Baseline Requirements」（組織名を証明書に入れるときは、認証局が組織の実在を確かめる。OV・EV） https://cabforum.org/working-groups/server/baseline-requirements/ （2026-12-07 確認）"
 
 signals:
@@ -92,9 +94,17 @@ signals:
     provisional: true   # 外部の根拠が未付与
     values: number
     label: 出品者の評価の件数
-    how: 出品者のページで確かめる
+    how: 出品者のページで確かめる。メルカリ Shops は、ショップ全体の評価（購入者の「良かった」「残念だった」）の件数を使い、商品ごとの評価の欄は使わない（D-0054）
     rationale: [escrow_note]
     evidence: []   # 外部の根拠は未付与
+  seller_good_review_rate:
+    target: listing
+    strength: strong
+    values: number
+    label: 出品者の良い評価の割合（0〜1）
+    how: 出品者のページの評価の内訳で、良い評価の件数を評価の総数で割る。「普通」は分母に入れる。メルカリ Shops は、ショップ全体の評価の「良かった」の割合を使う（D-0054）。評価が 0 件なら記録しない
+    rationale: [review_rate_note]
+    evidence: [mercari_shops_badge, resnick_zeckhauser]
   handoff_in_person:
     target: listing
     strength: strong
@@ -127,10 +137,12 @@ signals:
 notes:  # rationale から参照する仕組みの説明
   mall_protection_note: モールの購入保護は、モールが代金や返金を保証する仕組みで、店ごとのサイトの信頼とは独立に効く。保護の範囲（金額・条件）はモールごとに違うので、報告に書く
   escrow_note: エスクローや手渡しは、出品者がだましても代金を失わずに済む仕組み。出品者の評価の件数は、場の中での取引の実績を表す
+  review_rate_note: 良い評価がほとんどを占めるので、悪い評価が混ざると割合に表れる。件数だけでは、悪い評価の混ざる出品者を見分けられない
 
 thresholds:
   store_l1_domain_age_years: {value: 10, provisional: true, why: "Beyond Phish では、詐欺サイトの登録からの年数は平均約 2 年、正規のサイトは約 13 年。その間に置いた仮の値"}
   store_l2_domain_age_years: {value: 5, provisional: true, why: "同上。L1 より緩めた仮の値"}
+  listing_l1_min_good_review_rate: {value: 0.95, provisional: true, evidence: [mercari_shops_badge, resnick_zeckhauser], why: "メルカリ Shops の優良ショップの条件と同じ値。悪い評価はまれ（eBay では 0.6%）。日本のフリマ全体で妥当かは、評価用データで確かめてから決め直す"}
   listing_l1_min_reviews: {value: 1, provisional: true, evidence: [], why: "評価が 1 件以上あれば、場の中での取引の実績がある。件数の目安は、日本のフリマの実態を調べてから決め直す"}
 
 tiers:
@@ -182,6 +194,7 @@ tiers:
         - {signal: off_platform_request, eq: false}
         - {signal: escrow, eq: true}
         - {signal: seller_review_count, gte: listing_l1_min_reviews}
+        - {signal: seller_good_review_rate, gte: listing_l1_min_good_review_rate}
     L2:
       all:
         - {signal: off_platform_request, eq: false}

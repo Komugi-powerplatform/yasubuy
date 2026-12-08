@@ -123,9 +123,21 @@ cases:
   # ---- 出品 ----
   - id: listing-escrow-reviewed
     target: listing
-    about: エスクローがあり、出品者に評価がある → L1
-    signals: {escrow: true, seller_review_count: 152, off_platform_request: false}
+    about: エスクローがあり、出品者に評価があり、良い評価の割合が 0.95 以上 → L1
+    signals: {escrow: true, seller_review_count: 152, seller_good_review_rate: 0.99, off_platform_request: false}
     expect: L1
+
+  - id: listing-escrow-low-good-rate
+    target: listing
+    about: エスクローと評価はあるが、良い評価の割合が 0.95 未満（3 件のうち 1 件が悪い） → L2
+    signals: {escrow: true, seller_review_count: 3, seller_good_review_rate: 0.67, off_platform_request: false}
+    expect: L2
+
+  - id: listing-escrow-rate-unverified
+    target: listing
+    about: 良い評価の割合を確かめていなければ、件数があっても L1 にならない → L2
+    signals: {escrow: true, seller_review_count: 152, off_platform_request: false}
+    expect: L2
 
   - id: listing-escrow-no-reviews
     target: listing
