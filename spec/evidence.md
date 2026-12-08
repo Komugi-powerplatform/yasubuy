@@ -39,7 +39,7 @@
 除外した候補も書きます（必須）。
 
 ```json
-{"kind":"candidate","ts":"2026-12-05T17:45:00+09:00","site":"example-flea","url":"https://example-flea.test/item/123","target":"listing","title":"ゴルフクラブ フルセット","cost":{"本体":18000,"送料":"不明","手数料":0,"関税の概算":0},"total":18000,"total_has_unknown":true,"separate":{"ポイント還元":0},"match":{"result":"一致","reason":"説明文で、アイアンとパターがナイキ製と確認"},"trust":{"tier":"L1","signals":{"escrow":true,"seller_review_count":152},"unverified":[]},"excluded":false,"exclude_reason":""}
+{"kind":"candidate","ts":"2026-12-05T17:45:00+09:00","site":"example-flea","url":"https://example-flea.test/item/123","target":"listing","title":"ゴルフクラブ フルセット","receipt":"delivery","price_kind":"fixed","cost":{"本体":18000,"送料":"不明","手数料":0,"関税の概算":0},"total":18000,"total_has_unknown":true,"separate":{"ポイント還元":0},"match":{"result":"一致","reason":"説明文で、アイアンとパターがナイキ製と確認"},"trust":{"tier":"L1","signals":{"escrow":true,"seller_review_count":152,"seller_good_review_rate":0.99,"off_platform_request":false},"unverified":[]},"excluded":false,"exclude_reason":""}
 ```
 
 | 項目 | 意味 |
@@ -50,6 +50,9 @@
 | `total` | 分かっている項目の合計。暗算せず `tools/yasubuy_cost.py` で出す |
 | `total_has_unknown` | `cost` に `"不明"` が 1 つでもあれば `true` |
 | `separate` | 方針の `cost.separate_fields` の項目。総額に含めない |
+| `receipt` | 推奨。受け取り方。`delivery`（配送）／`handoff`（手渡し・引き取り）。手渡しの総額には、受け取りに行く交通費が入らない（決定 D-0052） |
+| `price_kind` | 推奨。本体の価格の種類。`fixed`（その値で買える。定額・即決）／`current_bid`（オークションの現在価格。落札額はこれより上がる） |
+| `auction` | `price_kind` が `current_bid` のとき推奨。`buy_now`（即決の価格。なければ省く）・`bids`（入札の数）・`ends_at`（終了の予定の日時。ISO 8601、時差つき）。ほかの項目は書かない |
 
 `tools/yasubuy_check.py schema` は、`total` が `cost` の数値の合計と合うか、`total_has_unknown` が `"不明"` の有無と合うか、`cost_basis` が値と食い違わないかも確かめます。送料は表を持たず、調査のたびに利用者の届け先での値を調べます（決定 D-0033）。
 | `match.result` | `一致` / `不一致` / `要確認`。必須の構成に照らした判定 |

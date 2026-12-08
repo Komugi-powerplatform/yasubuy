@@ -99,3 +99,10 @@ def test_unknown_target_is_an_error():
 @pytest.mark.parametrize("case", CASES, ids=[c["id"] for c in CASES])
 def test_repository_cases_match_rules(case):
     assert evaluate_tier(RULES, case["target"], case["signals"]).tier == case["expect"]
+
+
+def test_listing_l1_needs_good_review_rate():
+    base = {"escrow": True, "seller_review_count": 152, "off_platform_request": False}
+    assert evaluate_tier(RULES, "listing", {**base, "seller_good_review_rate": 0.95}).tier == "L1"
+    assert evaluate_tier(RULES, "listing", {**base, "seller_good_review_rate": 0.94}).tier == "L2"
+    assert evaluate_tier(RULES, "listing", base).tier == "L2"

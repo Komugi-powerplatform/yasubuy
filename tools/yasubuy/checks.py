@@ -15,11 +15,11 @@ import yaml
 from jsonschema import Draft202012Validator
 
 from . import cost
-
 from .tiers import RuleError, evaluate_tier
 
 STALE_DAYS = 90
 STALE_DAYS_PROHIBITED = 30  # 自動での閲覧を禁じるサイトは、規約の変化を早く拾う
+DETAIL_LIMIT_MIN, DETAIL_LIMIT_MAX = 1, 50  # ジャンルの詳細のページの上限（D-0051）
 SCRAPING_MARKERS = ("querySelector", "fetch(", "DOMParser", "innerText", "document.")
 ACCESS_VALUES = ("allowed", "conditional", "prohibited", "unknown")
 
@@ -294,9 +294,7 @@ def check_packs(root: Path, today: dt.date) -> list[Finding]:
             tos = s.get("tos") or {}
             checked = tos.get("checked_at")
             limit = (
-                STALE_DAYS_PROHIBITED
-                if tos.get("automated_access") == "prohibited"
-                else STALE_DAYS
+                STALE_DAYS_PROHIBITED if tos.get("automated_access") == "prohibited" else STALE_DAYS
             )
             try:
                 age = (today - dt.date.fromisoformat(str(checked))).days
@@ -315,6 +313,18 @@ def check_packs(root: Path, today: dt.date) -> list[Finding]:
         genres_file = sites_file.with_name("genres.yaml")
         if genres_file.exists():
             for g, v in (_load_yaml(genres_file).get("genres") or {}).items():
+                limit = v.get("detail_limit")
+                if limit is not None and (
+                    type(limit) is not int or not DETAIL_LIMIT_MIN <= limit <= DETAIL_LIMIT_MAX
+                ):
+                    out.append(
+                        Finding(
+                            "error",
+                            _rel(root, genres_file),
+                            f"genres/{g}",
+                            f"ジャンル {g} の detail_limit {limit!r} は {DETAIL_LIMIT_MIN}〜{DETAIL_LIMIT_MAX} の整数でない",
+                        )
+                    )
                 for sid in v.get("sites", []):
                     if sid not in seen:
                         out.append(
@@ -361,7 +371,9 @@ def check_default_policy(root: Path) -> list[Finding]:
         for c in scope.get(key, []):
             if c not in channels:
                 out.append(
-                    Finding("error", f, f"scope/{key}", f"売り場の種類 {c} がパックに定義されていない")
+                    Finding(
+                        "error", f, f"scope/{key}", f"売り場の種類 {c} がパックに定義されていない"
+                    )
                 )
     for sid in scope.get("exclude_sites", []):
         if sid not in sites:
@@ -431,13 +443,30 @@ def check_skills(root: Path) -> list[Finding]:
         text = skill_md.read_text(encoding="utf-8")
         front = _skill_front(text)
         if front is None:
-            out.append(Finding("error", rel, "", "YAML の前置き（--- で囲んだ name と description）がない"))
+            out.append(
+                Finding("error", rel, "", "YAML の前置き（--- で囲んだ name と description）がない")
+            )
         else:
             name = front.get("name")
-            if not isinstance(name, str) or not (1 <= len(name) <= 64) or not SKILL_NAME.match(name):
-                out.append(Finding("error", rel, "name", "name は 1〜64 文字の小文字の英数字とハイフン（先頭・末尾・連続のハイフンは不可）"))
+            if (
+                not isinstance(name, str)
+                or not (1 <= len(name) <= 64)
+                or not SKILL_NAME.match(name)
+            ):
+                out.append(
+                    Finding(
+                        "error",
+                        rel,
+                        "name",
+                        "name は 1〜64 文字の小文字の英数字とハイフン（先頭・末尾・連続のハイフンは不可）",
+                    )
+                )
             elif name != d.name:
-                out.append(Finding("error", rel, "name", f"name（{name}）がディレクトリ名（{d.name}）と違う"))
+                out.append(
+                    Finding(
+                        "error", rel, "name", f"name（{name}）がディレクトリ名（{d.name}）と違う"
+                    )
+                )
             desc = front.get("description")
             if not isinstance(desc, str) or not (1 <= len(desc.strip()) and len(desc) <= 1024):
                 out.append(Finding("error", rel, "description", "description は 1〜1024 文字"))
@@ -452,11 +481,22 @@ def check_skills(root: Path) -> list[Finding]:
             for i, line in enumerate(lines, 1):
                 hits = [m for m in SCRAPING_MARKERS if m in line]
                 if hits:
-                    out.append(Finding("error", frel, f"{i}行目", f"取得用のコードの印 {'・'.join(hits)} がある"))
+                    out.append(
+                        Finding(
+                            "error",
+                            frel,
+                            f"{i}行目",
+                            f"取得用のコードの印 {'・'.join(hits)} がある",
+                        )
+                    )
                 for m in REPO_PATH.finditer(line):
                     target = m.group(1).split("#")[0].rstrip(".,、。")
                     if not (root / target).exists():
-                        out.append(Finding("error", frel, f"{i}行目", f"名指ししたファイル {target} がない"))
+                        out.append(
+                            Finding(
+                                "error", frel, f"{i}行目", f"名指ししたファイル {target} がない"
+                            )
+                        )
     return out
 
 
@@ -479,7 +519,12 @@ def check_areas(root: Path) -> list[Finding]:
         if not areas_file.exists():
             if area_sites:
                 out.append(
-                    Finding("error", _rel(root, sites_file), "", f"{{area}} を使うサイトがあるのに {name} がない")
+                    Finding(
+                        "error",
+                        _rel(root, sites_file),
+                        "",
+                        f"{{area}} を使うサイトがあるのに {name} がない",
+                    )
                 )
             continue
         data = _jsonable(_load_yaml(areas_file))
@@ -494,36 +539,69 @@ def check_areas(root: Path) -> list[Finding]:
         for a in items:
             code = a["code"]
             if not code.startswith(prefix):
-                out.append(Finding("error", name, f"areas/{code}", f"{code} の頭がパックの国（{region}）と合わない"))
+                out.append(
+                    Finding(
+                        "error",
+                        name,
+                        f"areas/{code}",
+                        f"{code} の頭がパックの国（{region}）と合わない",
+                    )
+                )
             for n in (code, a["name"], a["short"], a["romaji"]):
                 k = str(n).casefold()
                 if k in names and names[k] != code:
                     out.append(
-                        Finding("error", name, f"areas/{code}", f"名前 {n} が {names[k]} と重なっている")
+                        Finding(
+                            "error", name, f"areas/{code}", f"名前 {n} が {names[k]} と重なっている"
+                        )
                     )
                 names.setdefault(k, code)
         by_code = {a["code"]: a for a in items}
         for a in items:
             for n in a["neighbors"]:
                 if n not in codes:
-                    out.append(Finding("error", name, f"areas/{a['code']}", f"{a['code']} の隣 {n} が台帳にない"))
+                    out.append(
+                        Finding(
+                            "error",
+                            name,
+                            f"areas/{a['code']}",
+                            f"{a['code']} の隣 {n} が台帳にない",
+                        )
+                    )
                 elif a["code"] not in by_code[n]["neighbors"]:
                     out.append(
-                        Finding("error", name, f"areas/{a['code']}", f"{a['code']} の隣に {n} があるが、{n} の隣に {a['code']} がない（片方向）")
+                        Finding(
+                            "error",
+                            name,
+                            f"areas/{a['code']}",
+                            f"{a['code']} の隣に {n} があるが、{n} の隣に {a['code']} がない（片方向）",
+                        )
                     )
         for x in data.get("no_road") or []:
             p, q = x["pair"]
             if p not in by_code or q not in by_code or q not in by_code[p]["neighbors"]:
-                out.append(Finding("error", name, "no_road", f"no_road の組 {p}・{q} が隣の組でない"))
+                out.append(
+                    Finding("error", name, "no_road", f"no_road の組 {p}・{q} が隣の組でない")
+                )
         for s in area_sites:
             key = s.get("area_key")
             if not key:
                 out.append(
-                    Finding("error", _rel(root, sites_file), f"sites/{s.get('id')}", f"サイト {s.get('id')} は {{area}} を使うのに area_key がない")
+                    Finding(
+                        "error",
+                        _rel(root, sites_file),
+                        f"sites/{s.get('id')}",
+                        f"サイト {s.get('id')} は {{area}} を使うのに area_key がない",
+                    )
                 )
             elif not all(key in a for a in items):
                 out.append(
-                    Finding("error", _rel(root, sites_file), f"sites/{s.get('id')}", f"サイト {s.get('id')} の area_key {key} が地域の台帳の項目にない")
+                    Finding(
+                        "error",
+                        _rel(root, sites_file),
+                        f"sites/{s.get('id')}",
+                        f"サイト {s.get('id')} の area_key {key} が地域の台帳の項目にない",
+                    )
                 )
     return out
 

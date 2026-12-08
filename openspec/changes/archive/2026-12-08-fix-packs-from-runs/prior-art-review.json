@@ -1,0 +1,34 @@
+{
+  "proposal_sha256": "04f3b84489adbfeb857633a85d9452d5ec52efefdce01abddb938dd60cd428cd",
+  "reviewed_at": "2026-12-08T22:06:26+09:00",
+  "model": "sonnet",
+  "budget_usd": 1.0,
+  "cost_usd": 0.0650201,
+  "num_turns": 5,
+  "permission_denials": [],
+  "verdict": "pass",
+  "missed_candidates": [],
+  "false_claims": [],
+  "weak_reasons": [
+    {
+      "row": "ストアの取引の扱い",
+      "why": "ヘルプ 3 件の URL は私の検索では直接確認できませんでした。ただし、ストアの出品はストア決済で、かんたん決済とは別という検索結果の記述とは矛盾しません。"
+    }
+  ],
+  "criteria_violations": [],
+  "searches": [
+    {
+      "tool": "Bash",
+      "query": "gh search repos \"yaml schema validation\" --sort stars --limit 5"
+    },
+    {
+      "tool": "WebSearch",
+      "query": "Yahoo!オークション ストア 出品 かんたん決済 対象外 ヘルプ"
+    },
+    {
+      "tool": "WebSearch",
+      "query": "Yahoo!かんたん決済 ストア 商品 対象外 代金 すぐにストアへ 支払い"
+    }
+  ],
+  "summary": "見落としの候補は見つかりませんでした。YAML のスキーマ検査の OSS は、項目 1 つの検査には大きすぎます。jsonschema を見送った理由は妥当です。ストアの扱いは、検索結果の内容と矛盾しません。ただしヘルプ 3 件の URL は私の検索では直接確認できていません。基準違反もありません。"
+}

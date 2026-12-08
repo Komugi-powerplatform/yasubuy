@@ -37,6 +37,8 @@ sites:
     shipping: ほぼ送料込み
     notes:
       - メルカリ Shops の出品は、Yahoo!フリマ・ラクマにも同時に出ていることが多い（重複を除く）
+      - 一覧の先頭に広告の枠が混ざり、安い順の並びと除外の語が広告には効かない。広告の枠は数えずに読む（2026-12-08 の調査）
+      - "絞り込みの指定: price_min・price_max（価格の範囲）、category_id（カテゴリ。値は画面で選んで得る）、shipping_payer_id=2（送料込み）。品目ごとに値が変わるので search_url には入れない（2026-12-08 の調査で画面の操作から確かめた）"
     tos:
       url: https://static.jp.mercari.com/tos
       checked_at: 2026-12-05
@@ -48,11 +50,13 @@ sites:
     name: Yahoo!オークション
     channel: auction
     target: listing
-    escrow: true
+    escrow: partial
     search_url: "https://auctions.yahoo.co.jp/search/search?p={q}&s1=cbids&o1=a&n=100"
     shipping: 一覧に受け取りの地域への送料が出る
     notes:
       - 当て推量のカテゴリ ID を入れると 0 件になる
+      - "個人の出品は Yahoo!かんたん決済で運営が代金を預かる（出品として判定する）。ストアの出品は対象外で、支払いの手続きのあとすぐにストアへ代金が渡り、返金の申請と商品満足サポートも効かない。ストアの出品は店（store）として判定し、mall_buyer_protection: false とする。モールの出店なのでドメインの信号は記録しない（spec/tiers.md）。根拠: https://auctions.yahoo.co.jp/special/html/shiharaikanri/ 、https://support.yahoo-net.jp/PccAuctions/s/article/H000005222 、https://support.yahoo-net.jp/PccAuctions/s/article/H000013198 （2026-12-08 確認）"
+      - "絞り込みの指定: min（現在価格の下限）。小物や付属品を除くのに使う（2026-12-08 の調査で画面の操作から確かめた）"
     tos:
       url: https://www.lycorp.co.jp/ja/company/terms/
       checked_at: 2026-12-05
@@ -83,7 +87,8 @@ sites:
     escrow: true
     search_url: "https://fril.jp/s?query={q}&order=asc&sort=sell_price&transaction=selling"
     shipping: 詳細ページの「配送料の負担」を見る（着払いがある）
-    notes: []
+    notes:
+      - "絞り込みの指定: min・max（価格の範囲）、excluded_query（除外の語）。品目ごとに値が変わるので search_url には入れない（2026-12-08 の調査で画面の操作から確かめた）"
     tos:
       url: https://fril.jp/info/policy
       checked_at: 2026-12-05
@@ -132,9 +137,11 @@ sites:
     name: 2nd STREET
     channel: reuse
     target: store
-    search_url: "https://www.2ndstreet.jp/search?keyword={q}&sortBy=price&sortOrder=asc"
+    search_url: "https://www.2ndstreet.jp/search?keyword={q}&sortBy=cost-low"
     notes:
       - 店舗からの取り寄せができる
+      - 安い順は sortBy=cost-low（2026-12-08 に画面で選んで確かめた。以前の sortBy=price&sortOrder=asc はおすすめ順のままだった）
+      - "絞り込みの指定: minPrice・maxPrice（価格の範囲）"
     tos:
       url: https://www.2ndstreet.jp/guide/contract
       checked_at: 2026-12-05
@@ -146,9 +153,10 @@ sites:
     name: オフモール（ハードオフ）
     channel: reuse
     target: store
-    search_url: "https://netmall.hardoff.co.jp/search/?q={q}"
+    search_url: "https://netmall.hardoff.co.jp/search/?q={q}&s=3"
     notes:
       - 楽器・オーディオ・PC・ゴルフに強い
+      - 安い順は s=3（2026-12-07 の調査で画面の操作から確かめた）
     tos:
       url: https://netmall.hardoff.co.jp/member/CMmMemberEntry.jsp
       checked_at: 2026-12-05
@@ -162,7 +170,7 @@ sites:
     target: store
     search_url: null
     notes:
-      - 本・ゲーム・ホビー
+      - 本・ゲーム・ホビー。スマホなども扱う（2026-12-08 の調査）
     tos:
       url: https://www.suruga-ya.jp/text/tuhan.html
       checked_at: 2026-12-05
@@ -187,9 +195,10 @@ sites:
     name: トレジャーファクトリー（トレファク）
     channel: reuse
     target: store
-    search_url: null
+    search_url: "https://ec.treasure-f.com/search?q={q}&searchbox=1"
     notes:
       - 家具・家電
+      - 検索 URL は 2026-12-08 の調査で、トップページの検索窓から検索して得た形
     tos:
       url: https://www.treasurefactory.co.jp/others/terms.html
       checked_at: 2026-12-05
@@ -201,9 +210,10 @@ sites:
     name: 楽天市場
     channel: mall
     target: store
-    search_url: null
+    search_url: "https://search.rakuten.co.jp/search/mall/{q}/?s=11"
     notes:
       - モールの中の出店として扱う（spec/tiers.md）。購入保護の範囲は確かめていない
+      - s=11 は「価格＋送料の安い順」（2026-12-07 の調査で画面の操作から確かめた）
     tos:
       url: https://www.rakuten.co.jp/doc/info/rule/ichiba_shopping.html
       checked_at: 2026-12-05
