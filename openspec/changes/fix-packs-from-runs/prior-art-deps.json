@@ -1,0 +1,12 @@
+{
+  "taken_at": "2026-12-08T22:06:43+09:00",
+  "deps": {
+    "pypi:attrs": "==26.1.0",
+    "pypi:jsonschema": "==4.26.0",
+    "pypi:jsonschema-specifications": "==2025.9.1",
+    "pypi:pyyaml": "==6.0.4",
+    "pypi:referencing": "==0.37.0",
+    "pypi:rpds-py": "==2026.9.1",
+    "pypi:pytest": "==9.2.0"
+  }
+}
