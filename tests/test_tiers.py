@@ -113,3 +113,11 @@ def test_listing_l1_with_recent_100_rate():
     sig = {"escrow": True, "seller_review_count": 476, "seller_good_review_rate": 1.0,
            "off_platform_request": False}
     assert evaluate_tier(RULES, "listing", sig).tier == "L1"
+
+
+@pytest.mark.parametrize("count, rate", [(3175, 1.0), (115, 0.98)])
+def test_listing_l1_with_count_denominator(count, rate):
+    """ヤフオクの件数（D-0064）・Yahoo!フリマの「すべて」（D-0066）を分母にした割合でも L1。"""
+    sig = {"escrow": True, "seller_review_count": count, "seller_good_review_rate": rate,
+           "off_platform_request": False}
+    assert evaluate_tier(RULES, "listing", sig).tier == "L1"

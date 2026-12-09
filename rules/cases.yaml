@@ -133,6 +133,18 @@ cases:
     signals: {escrow: true, seller_review_count: 476, seller_good_review_rate: 1.0, off_platform_request: false}
     expect: L1
 
+  - id: listing-escrow-count-of-ratings
+    target: listing
+    about: 総合評価と件数が並ぶサイト（ヤフオク）で、件数 3,175（良い 3,160）を件数と分母に使う → L1（D-0064）
+    signals: {escrow: true, seller_review_count: 3175, seller_good_review_rate: 1.0, off_platform_request: false}
+    expect: L1
+
+  - id: listing-escrow-all-tab-rate
+    target: listing
+    about: 「すべて・良い・悪い」の件数が出るサイト（Yahoo!フリマ）で、すべて 115・良い 113 → 割合 0.98 で L1（D-0066）
+    signals: {escrow: true, seller_review_count: 115, seller_good_review_rate: 0.98, off_platform_request: false}
+    expect: L1
+
   - id: listing-escrow-low-good-rate
     target: listing
     about: エスクローと評価はあるが、良い評価の割合が 0.95 未満（3 件のうち 1 件が悪い） → L2
