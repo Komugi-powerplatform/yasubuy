@@ -1,0 +1,25 @@
+{
+  "proposal_sha256": "259eae6d99c3d6072506034779abed678319b7068e9ae2a95f2b0eae06a72158",
+  "reviewed_at": "2026-12-10T00:29:59+09:00",
+  "model": "sonnet",
+  "budget_usd": 1.0,
+  "cost_usd": 0.07361119999999999,
+  "num_turns": 4,
+  "permission_denials": [],
+  "verdict": "pass",
+  "missed_candidates": [],
+  "false_claims": [],
+  "weak_reasons": [],
+  "criteria_violations": [],
+  "searches": [
+    {
+      "tool": "gh search repos",
+      "query": "mercari scraper --sort stars"
+    },
+    {
+      "tool": "WebSearch",
+      "query": "Japanese marketplace search aggregator open source Mercari Yahoo Auctions API"
+    }
+  ],
+  "summary": "変更の中身は、評価の割合の取り方の規則、総額の道具の型検査、報告の書き方、パックの URL です。どれも本リポジトリ固有の規則や設定で、そのまま使える有名な OSS はありませんでした。gh と WebSearch の検索で出たのは、メルカリ向けの小さなスクレイパーと有料の Apify actor、商用 API だけです。スター 1,000 以上や週間ダウンロード 10,000 以上の根拠は確認できず、見落としには当たりません。mercapi は PyPI にあることだけ確認し、スター数やダウンロード数は調べていません。ただ、この変更が必要とするのは出品者の評価の割合の取り方などの規則で、検索の取得ではありません。自作と採用の判断は、基準に反していません。時間の都合で、メルカリのヘルプなどの事実関係と oss-vet の個別実行は、再確認していません。"
+}

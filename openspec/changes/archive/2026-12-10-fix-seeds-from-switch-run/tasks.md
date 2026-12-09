@@ -28,5 +28,5 @@
 
 ## 6. 仕上げ
 
-- [ ] 6.1 PR を出し、CI（check・dco）が通ることを確かめる
-- [ ] 6.2 `oss-vet check-proposal . fix-seeds-from-switch-run --stage archive` が通る
+- [x] 6.1 PR を出し、CI（check・dco）が通ることを確かめる
+- [x] 6.2 `oss-vet check-proposal . fix-seeds-from-switch-run --stage archive` が通る
