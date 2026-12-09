@@ -1,0 +1,25 @@
+{
+  "proposal_sha256": "fb28ccef8d80784327551b20a5cad1372f47dcabebe83b2d38e6ccdc45431c78",
+  "reviewed_at": "2026-12-10T00:54:42+09:00",
+  "model": "sonnet",
+  "budget_usd": 1.0,
+  "cost_usd": 0.0453422,
+  "num_turns": 4,
+  "permission_denials": [],
+  "verdict": "pass",
+  "missed_candidates": [],
+  "false_claims": [],
+  "weak_reasons": [],
+  "criteria_violations": [],
+  "searches": [
+    {
+      "tool": "gh search repos",
+      "query": "yahoo auction scraper --sort stars"
+    },
+    {
+      "tool": "WebSearch",
+      "query": "mercari yahoo auctions seller rating scraper open source"
+    }
+  ],
+  "summary": "判断表の機能は、評価の件数と割合の取り方、段ごとの最安の選び方、ページの読み方とパックの注記です。どれも既存の規則や文書に文を足す作業で、新しく書くコードは小さいです。検索では、評価数の基準（スター 1,000 以上、または週間ダウンロード 10,000 以上）を満たす OSS は見つかりませんでした。GitHub の検索に出たヤフオクのスクレイパーは小規模なものでした。Web 検索に出たのは Apify などの有料サービスだけでした。そのため見落としの候補は挙げていません。事実の誤りも基準違反もありませんでした。pyyaml の warn の扱いも、既存の依存なので妥当です。ただし、今回の検索は 2 回だけで、スター数や保守状況を `oss-vet` で確かめてはいません。"
+}
