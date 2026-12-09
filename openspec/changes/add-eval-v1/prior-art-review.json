@@ -1,0 +1,37 @@
+{
+  "proposal_sha256": "240c583a41ea26ab38ccfbd313add89a86fa94fb7780d0db51427d3fbe81acb2",
+  "reviewed_at": "2026-12-10T01:15:28+09:00",
+  "model": "sonnet",
+  "budget_usd": 1.0,
+  "cost_usd": 0.0578641,
+  "num_turns": 7,
+  "permission_denials": [],
+  "verdict": "pass",
+  "missed_candidates": [],
+  "false_claims": [],
+  "weak_reasons": [],
+  "criteria_violations": [],
+  "searches": [
+    {
+      "tool": "gh search repos",
+      "query": "confusion matrix classification report python"
+    },
+    {
+      "tool": "gh search repos",
+      "query": "labeling annotation tool jsonl dataset versioning freeze"
+    },
+    {
+      "tool": "WebSearch",
+      "query": "lightweight Python library confusion matrix classification report without numpy"
+    },
+    {
+      "tool": "gh api",
+      "query": "repos/sepandhaghighi/pycm"
+    },
+    {
+      "tool": "oss-vet",
+      "query": "pypi:pycm"
+    }
+  ],
+  "summary": "見落としも事実の誤りも基準違反も見つからなかったので、pass です。gh search repos の 2 回は結果が空でした。WebSearch で見つけた pycm は MIT で、スターは 1,506 です。ただ oss-vet の総合は fail で、adoption が週間ダウンロード 2,486 しかなく基準に届きません。pycm は採点の機能に合う唯一の候補ですが、採用できる状態ではないため、見落としには数えませんでした。採点は数十行で書ける小さな機能なので、自作の判断は基準に合います。scikit-learn を見送った理由も妥当です。書式の検査・段の判定し直し・地域の残りの検査は、いずれも既存の道具を使う方針で、その判断に問題はありません。"
+}
