@@ -37,6 +37,7 @@ sites:
     shipping: ほぼ送料込み
     notes:
       - メルカリ Shops の出品は、Yahoo!フリマ・ラクマにも同時に出ていることが多い（重複を除く）
+      - 出品者の評価一覧は https://jp.mercari.com/user/reviews/{ユーザーID}。詳細から出品者のページを経由してたどる（2026-12-10 の調査で、ページのリンクから分かった形）
       - 一覧の先頭に広告の枠が混ざり、安い順の並びと除外の語が広告には効かない。広告の枠は数えずに読む（2026-12-08 の調査）
       - "絞り込みの指定: price_min・price_max（価格の範囲）、category_id（カテゴリ。値は画面で選んで得る）、shipping_payer_id=2（送料込み）。品目ごとに値が変わるので search_url には入れない（2026-12-08 の調査で画面の操作から確かめた）"
     tos:
@@ -73,6 +74,7 @@ sites:
     shipping: 全品送料無料
     notes:
       - 1 ページに出る件数が少ない。価格帯（minPrice / maxPrice）を区切って複数回見る
+      - 出品者の評価は https://paypayfleamarket.yahoo.co.jp/user/{ユーザーID}/rating。「すべて・良い・悪い」の件数が出て、「普通」は出ない（2026-12-10 の調査で、ページのリンクから分かった形）
     tos:
       url: https://paypayfleamarket.yahoo.co.jp/guide/guideline/
       checked_at: 2026-12-05
@@ -158,6 +160,7 @@ sites:
     notes:
       - 楽器・オーディオ・PC・ゴルフに強い
       - 安い順は s=3（2026-12-07 の調査で画面の操作から確かめた）
+      - 一覧に売り切れ（SOLD OUT）が混ざる。count は表示の件数で、販売中の数ではない（2026-12-10 の調査）
     tos:
       url: https://netmall.hardoff.co.jp/member/CMmMemberEntry.jsp
       checked_at: 2026-12-05
@@ -203,6 +206,7 @@ sites:
       - 家具・家電
       - 検索 URL は 2026-12-08 の調査で、トップページの検索窓から検索して得た形
       - search_url の一覧は関連順で、安い順に並ばない（2026-12-09 の調査）。安い順の指定は確かめていない
+      - 一覧に売り切れ（SOLD OUT）が混ざる。count は表示の件数で、販売中の数ではない（2026-12-10 の調査）
     tos:
       url: https://www.treasurefactory.co.jp/others/terms.html
       checked_at: 2026-12-05
@@ -232,6 +236,7 @@ sites:
     search_url: null
     notes:
       - マーケットプレイスの出品者の商品は、モールの中の出店として扱う
+      - 2026-12-10 の調査では、ブラウザの拡張（Claude in Chrome）が安全上の制限でサイトを開かなかった。開けなければ failed と書く
     tos:
       url: https://www.amazon.co.jp/gp/help/customer/display.html?nodeId=GLSBYFE9MGKKQXXM
       checked_at: 2026-12-05
