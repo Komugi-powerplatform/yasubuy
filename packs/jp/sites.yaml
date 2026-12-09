@@ -56,7 +56,7 @@ sites:
     notes:
       - 当て推量のカテゴリ ID を入れると 0 件になる
       - "個人の出品は Yahoo!かんたん決済で運営が代金を預かる（出品として判定する）。ストアの出品は対象外で、支払いの手続きのあとすぐにストアへ代金が渡り、返金の申請と商品満足サポートも効かない。ストアの出品は店（store）として判定し、mall_buyer_protection: false とする。モールの出店なのでドメインの信号は記録しない（spec/tiers.md）。根拠: https://auctions.yahoo.co.jp/special/html/shiharaikanri/ 、https://support.yahoo-net.jp/PccAuctions/s/article/H000005222 、https://support.yahoo-net.jp/PccAuctions/s/article/H000013198 （2026-12-08 確認）"
-      - "絞り込みの指定: min（現在価格の下限）。小物や付属品を除くのに使う（2026-12-08 の調査で画面の操作から確かめた）"
+      - "絞り込みの指定: min（現在価格の下限）を 2026-12-08 の調査で画面の操作から得たが、2026-12-09 の調査では search_url に付けても効かず、1 円からの一覧になった（URL は /search/search/{q}/0?… に書き換わった）。効く指定は確かめていない"
     tos:
       url: https://www.lycorp.co.jp/ja/company/terms/
       checked_at: 2026-12-05
@@ -108,6 +108,7 @@ sites:
     notes:
       - "{area} の値は地域の台帳（areas.yaml）の romaji。tools/yasubuy_settings.py areas --json が地域ごとに出す。全国の検索の 1 ページ目だけでは、地元の出品を見落とす"
       - 一覧に受付終了・取引中が混ざる
+      - search_url の一覧は新しい順で、安い順に並ばない（2026-12-09 の調査）。安い順の指定は確かめていない
       - エスクローはオンライン決済を選んだ取引だけに効く
     tos:
       url: https://jmty.jp/about/terms
@@ -168,9 +169,10 @@ sites:
     name: 駿河屋
     channel: reuse
     target: store
-    search_url: null
+    search_url: "https://www.suruga-ya.jp/search?category=&search_word={q}&searchbox=1"
     notes:
       - 本・ゲーム・ホビー。スマホなども扱う（2026-12-08 の調査）
+      - 検索 URL は 2026-12-09 の調査で、トップページの検索窓から検索して得た形。価格帯は画面で選ぶと price=[下限,上限] が付く
     tos:
       url: https://www.suruga-ya.jp/text/tuhan.html
       checked_at: 2026-12-05
@@ -182,8 +184,9 @@ sites:
     name: ブックオフ公式オンラインストア
     channel: reuse
     target: store
-    search_url: null
-    notes: []
+    search_url: "https://shopping.bookoff.co.jp/search/keyword/{q}"
+    notes:
+      - 検索 URL は 2026-12-09 の調査で、トップページの検索窓から検索して得た形
     tos:
       url: https://shopping.bookoff.co.jp/policies/terms
       checked_at: 2026-12-05
@@ -199,6 +202,7 @@ sites:
     notes:
       - 家具・家電
       - 検索 URL は 2026-12-08 の調査で、トップページの検索窓から検索して得た形
+      - search_url の一覧は関連順で、安い順に並ばない（2026-12-09 の調査）。安い順の指定は確かめていない
     tos:
       url: https://www.treasurefactory.co.jp/others/terms.html
       checked_at: 2026-12-05

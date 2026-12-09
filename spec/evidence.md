@@ -31,7 +31,7 @@
 | `channel` | サイトの売り場の種類（パックの `channels` の id。例: `fleamarket`） |
 | `site` | パックのサイトの `id` |
 | `status` | `ok` / `zero`（0 件）/ `failed`（取得できなかった）/ `skipped`（回らなかった） |
-| `count` | 一覧で見えた件数。`ok` と `zero` では必須、`failed` と `skipped` では省いてよい |
+| `count` | 一覧で見えた件数。サイトが総数を出さないときは、一覧で読めた件数を書き、`note` に「総数は読めない」と書く。`ok` と `zero` では必須、`failed` と `skipped` では省いてよい |
 | `note` | `failed` と `skipped` では理由を必ず書く |
 
 ## 3. 候補の行（詳しく見た候補ごとに 1 行）

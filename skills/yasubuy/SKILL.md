@@ -19,7 +19,7 @@ license: MIT
 
 ## 1. 設定を読み、記録を始める
 
-- `PY tools/yasubuy_settings.py show --json` で設定を読む。探す範囲・段・総額の項目・止める条件はこの `settings` が正。
+- `PY tools/yasubuy_settings.py show --json --redact-receiver` で設定を読む（受け取りの地域は伏せて出る。地域は手順 2 の `areas --json` で得る）。探す範囲・段・総額の項目・止める条件はこの `settings` が正。
 - **`local_exists` が false のときだけ**、調査の前に `spec/settings.md` の「初回の質問」の 3 問を聞く。受け取りの地域を聞いたら、`PY tools/yasubuy_settings.py areas --suggest <答えの地域>` の候補を示して、手渡しで行ける範囲を聞く。答えを 1 回の `set`（`--said` に答えの原文をつなげて入れる）で書いてから始める。地域は名前のまま渡してよい（道具が台帳のコードに直す。台帳にない名前は誤りになるので、聞き直す）。`local_exists` が true なら聞かない。
 - 調査のディレクトリ `{evidence_dir}/{YYYYMMDD-HHMM}-{品名の短い英数字}/` を `ROOT` の下に作る（既定の `evidence_dir` は `runs`。git で追跡しない）。
 - `evidence.jsonl` の最初に調査の行（`kind: run`）を書く。`user_overrides` には `show --json` の `user_overrides` を入れる。書式は `spec/evidence.md`。以降、見たサイトと候補を 1 行ずつ足していく。
@@ -82,7 +82,7 @@ license: MIT
 
 - `assets/report-template.md` の型で書く。`spec/report.md` の必須の 8 項目をすべて入れる。
   - 結論（最初の 1〜2 文。取得した日時を添える）
-  - 段ごとの最安（L1 から `trust.show_up_to` まで。L1 との差額）。推定の費用を含む総額（`yasubuy_cost.py` の `has_estimated` が true）には「（推定）」を付ける
+  - 段ごとの最安（L1 から `trust.show_up_to` まで。L1 との差額）。その値で買える候補（`price_kind` が `fixed` か未記入）から選び、現在価格の候補は別の表に並べる。推定の費用を含む総額（`yasubuy_cost.py` の `has_estimated` が true）には「（推定）」を付ける
   - 見た範囲（0 件・取得できなかった・回らなかったサイトとその理由）
   - 除外の理由ごとの件数
   - 規約で自動での閲覧を禁じるサイトを使ったこと
