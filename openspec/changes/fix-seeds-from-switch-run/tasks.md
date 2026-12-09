@@ -1,7 +1,7 @@
 ## 1. 提案の確かめ
 
-- [ ] 1.1 `oss-vet review-proposal . fix-seeds-from-switch-run` と `oss-vet check-proposal . fix-seeds-from-switch-run` が通ることを確かめる
-- [ ] 1.2 承認を受けて、D-0057〜D-0059 を承認し、D-0060 を `--supersedes D-0053` の decided として起票し直す
+- [x] 1.1 `oss-vet review-proposal . fix-seeds-from-switch-run` と `oss-vet check-proposal . fix-seeds-from-switch-run` が通ることを確かめる
+- [x] 1.2 承認を受けて、D-0057〜D-0059・D-0061 を承認し、D-0060 を `--supersedes D-0053` の decided（D-0062）として起票し直す
 
 ## 2. 総額の道具（TDD）
 
