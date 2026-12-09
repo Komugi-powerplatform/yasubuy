@@ -145,3 +145,52 @@ def test_cli_error():
 
 def test_cli_bad_json():
     assert run("{x").returncode == 2
+
+
+# ---------- 出どころの形の誤り（D-0058） ----------
+
+
+@pytest.mark.parametrize(
+    "basis",
+    [{"本体": "shown"}, "shown", ["shown"], {"本体": None}],
+)
+def test_malformed_basis_is_error_not_crash(basis):
+    with pytest.raises(cost.CostError):
+        cost.compute({"本体": 9800}, basis)
+
+
+@pytest.mark.parametrize(
+    "payload",
+    [
+        {"cost": {"本体": 9800}, "cost_basis": {"本体": "shown"}},
+        {"cost": {"本体": 9800}, "cost_basis": "shown"},
+    ],
+)
+def test_cli_malformed_basis_exits_1(payload):
+    r = subprocess.run(
+        [*CLI, json.dumps(payload, ensure_ascii=False)], capture_output=True, text=True
+    )
+    assert r.returncode == 1, r.stdout + r.stderr
+    assert r.stdout.startswith("[誤り]")
+    assert "Traceback" not in r.stderr
+
+
+def test_check_schema_reports_malformed_basis(tmp_path):
+    row = {
+        "kind": "candidate",
+        "ts": "2026-12-09T00:00:00+09:00",
+        "site": "example-flea",
+        "url": "https://example-flea.test/item/1",
+        "target": "listing",
+        "cost": {"本体": 9800},
+        "cost_basis": {"本体": "shown"},
+        "total": 9800,
+        "total_has_unknown": False,
+        "match": {"result": "一致", "reason": "x"},
+        "trust": {"tier": "L3", "signals": {}, "unverified": []},
+        "excluded": False,
+    }
+    p = tmp_path / "evidence.jsonl"
+    p.write_text(json.dumps(row, ensure_ascii=False) + "\n", encoding="utf-8")
+    errs = [f for f in checks.check_schema(ROOT, [p]) if f.level == "error"]
+    assert errs

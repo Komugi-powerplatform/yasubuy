@@ -106,3 +106,10 @@ def test_listing_l1_needs_good_review_rate():
     assert evaluate_tier(RULES, "listing", {**base, "seller_good_review_rate": 0.95}).tier == "L1"
     assert evaluate_tier(RULES, "listing", {**base, "seller_good_review_rate": 0.94}).tier == "L2"
     assert evaluate_tier(RULES, "listing", base).tier == "L2"
+
+
+def test_listing_l1_with_recent_100_rate():
+    """直近 100 件の割合を使うサイト（メルカリ）でも、割合 1.00 なら L1（D-0062）。"""
+    sig = {"escrow": True, "seller_review_count": 476, "seller_good_review_rate": 1.0,
+           "off_platform_request": False}
+    assert evaluate_tier(RULES, "listing", sig).tier == "L1"

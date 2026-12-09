@@ -127,6 +127,12 @@ cases:
     signals: {escrow: true, seller_review_count: 152, seller_good_review_rate: 0.99, off_platform_request: false}
     expect: L1
 
+  - id: listing-escrow-recent-100-rate
+    target: listing
+    about: 評価の内訳が直近 100 件だけ出るサイト（メルカリ）で、その割合が 1.00 → L1（報告に「直近 100 件」と書く。D-0062）
+    signals: {escrow: true, seller_review_count: 476, seller_good_review_rate: 1.0, off_platform_request: false}
+    expect: L1
+
   - id: listing-escrow-low-good-rate
     target: listing
     about: エスクローと評価はあるが、良い評価の割合が 0.95 未満（3 件のうち 1 件が悪い） → L2

@@ -23,9 +23,17 @@ def errors(cost: dict, basis: dict | None = None) -> list[str]:
     for k, v in cost.items():
         if not _is_number(v) and v != UNKNOWN:
             out.append(f"費用 {k} の値 {v!r} は数値か「{UNKNOWN}」にする")
+    if basis is not None and not isinstance(basis, dict):
+        out.append(
+            f'cost_basis は項目ごとの辞書にする（例: {{"送料": {{"basis": "shown"}}}}。{basis!r}）'
+        )
+        return out
     for k, b in (basis or {}).items():
         if k not in cost:
             out.append(f"出どころ {k} に当たる費用がない")
+            continue
+        if b is not None and not isinstance(b, dict):
+            out.append(f'{k} の出どころは {{"basis": …}} の辞書にする（{b!r}）')
             continue
         kind = (b or {}).get("basis")
         if kind not in BASES:
@@ -65,5 +73,7 @@ def row_errors(row: dict) -> list[str]:
     if row.get("total") != want["total"]:
         out.append(f"total {row.get('total')} が費用の数値の合計 {want['total']} と合わない")
     if row.get("total_has_unknown") != want["total_has_unknown"]:
-        out.append(f"total_has_unknown は {str(want['total_has_unknown']).lower()} のはず（費用に「{UNKNOWN}」が{'ある' if want['total_has_unknown'] else 'ない'}）")
+        out.append(
+            f"total_has_unknown は {str(want['total_has_unknown']).lower()} のはず（費用に「{UNKNOWN}」が{'ある' if want['total_has_unknown'] else 'ない'}）"
+        )
     return out
