@@ -20,5 +20,5 @@
 
 ## 5. 仕上げ
 
-- [ ] 5.1 PR を出し、CI（check・dco）が通ることを確かめる
-- [ ] 5.2 `oss-vet check-proposal . fix-seeds-from-kindle-run --stage archive` が通る
+- [x] 5.1 PR を出し、CI（check・dco）が通ることを確かめる
+- [x] 5.2 `oss-vet check-proposal . fix-seeds-from-kindle-run --stage archive` が通る
