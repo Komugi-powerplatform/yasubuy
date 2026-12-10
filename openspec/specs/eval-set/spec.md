@@ -2,7 +2,7 @@
 
 ## Purpose
 
-TBD - created by archiving change add-eval-v1. Update Purpose after archive.
+使い込みの記録から公開できる評価用データ（`eval/`）を作り、メンテナーが付けた正解と比べて、信頼の段の規則を採点する。抜き出しの項目・正解の書き方・採点・凍結の約束を定める。
 
 ## Requirements
 
