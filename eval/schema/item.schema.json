@@ -1,0 +1,102 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/Komugi-powerplatform/yasubuy/eval/schema/item.schema.json",
+  "title": "yasubuy eval items.jsonl line",
+  "description": "証拠の記録の候補の行から抜き出した評価の項目。題名・判定の理由・note・検索語・出品や店の URL は入れない（原則 7・10、決定 D-0069・D-0071）",
+  "type": "object",
+  "required": [
+    "id",
+    "case",
+    "site",
+    "ts",
+    "target",
+    "total",
+    "total_has_unknown",
+    "signals",
+    "unverified",
+    "recorded_tier",
+    "match_result",
+    "spec_version"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9-]*#[1-9][0-9]*$"
+    },
+    "case": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9-]*$"
+    },
+    "site": {
+      "type": "string",
+      "minLength": 1
+    },
+    "ts": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "target": {
+      "enum": [
+        "store",
+        "listing"
+      ]
+    },
+    "receipt": {
+      "enum": [
+        "delivery",
+        "handoff"
+      ]
+    },
+    "price_kind": {
+      "enum": [
+        "fixed",
+        "current_bid"
+      ]
+    },
+    "total": {
+      "type": "number"
+    },
+    "total_has_unknown": {
+      "type": "boolean"
+    },
+    "signals": {
+      "type": "object",
+      "propertyNames": {
+        "pattern": "^[a-z][a-z0-9_]*$"
+      },
+      "additionalProperties": {
+        "type": [
+          "boolean",
+          "number",
+          "string"
+        ]
+      }
+    },
+    "unverified": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^[a-z][a-z0-9_]*$"
+      }
+    },
+    "recorded_tier": {
+      "enum": [
+        "L1",
+        "L2",
+        "L3",
+        "L4"
+      ]
+    },
+    "match_result": {
+      "enum": [
+        "一致",
+        "不一致",
+        "要確認"
+      ]
+    },
+    "spec_version": {
+      "const": "0.2.0"
+    }
+  },
+  "additionalProperties": false
+}
