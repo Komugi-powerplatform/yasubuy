@@ -1,0 +1,15 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/Komugi-powerplatform/yasubuy/eval/schema/label.schema.json",
+  "title": "yasubuy eval labels.jsonl line",
+  "description": "メンテナーが付けた正解。said にメンテナーの発言の原文を入れる（GOVERNANCE・決定 D-0069）",
+  "type": "object",
+  "required": ["id", "tier", "said", "ts"],
+  "properties": {
+    "id": { "type": "string", "pattern": "^[a-z0-9][a-z0-9-]*#[1-9][0-9]*$" },
+    "tier": { "enum": ["L1", "L2", "L3", "L4"] },
+    "said": { "type": "string", "pattern": "\\S" },
+    "ts": { "type": "string", "format": "date-time" }
+  },
+  "additionalProperties": false
+}

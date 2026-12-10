@@ -10,6 +10,8 @@
     python3 tools/yasubuy_check.py privacy [--local 差分] runs/xxx/evidence.jsonl runs/xxx/report.md
     python3 tools/yasubuy_check.py ledger --base <コミット>
     python3 tools/yasubuy_check.py dco --base <コミット> --head <コミット>
+    python3 tools/yasubuy_check.py eval
+    python3 tools/yasubuy_check.py eval-frozen --base <コミット>
 
 終了コード: 誤りがあれば 1、警告だけなら 0、使い方の誤りは 2。
 """
@@ -25,7 +27,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
-from yasubuy import checks, guards, privacy  # noqa: E402
+from yasubuy import checks, evalset, guards, privacy  # noqa: E402
 from yasubuy import settings as st  # noqa: E402
 
 DCO_HINT = """直し方: 最後のコミットだけなら `git commit --amend -s --no-edit`、
@@ -50,6 +52,24 @@ def _ledger_at(root: Path, ref: str) -> str | None:
         return _git(root, "show", f"{ref}:{guards.LEDGER}")
     except GitError:
         return None  # その時点では台帳がない
+
+
+def _eval_files_at(root: Path, ref: str) -> dict[str, str]:
+    """ref の時点の eval/ の下のファイル（パス→中身）。"""
+    _git(root, "rev-parse", "--verify", "--quiet", f"{ref}^{{commit}}")
+    names = _git(root, "ls-tree", "-r", "--name-only", ref, "--", "eval/").splitlines()
+    return {n: _git(root, "show", f"{ref}:{n}") for n in names if n}
+
+
+def _eval_files_now(root: Path) -> dict[str, str]:
+    base = root / "eval"
+    if not base.is_dir():
+        return {}
+    return {
+        p.relative_to(root).as_posix(): p.read_text(encoding="utf-8")
+        for p in sorted(base.rglob("*"))
+        if p.is_file() and "__pycache__" not in p.parts
+    }
 
 
 def _commits(root: Path, base: str, head: str) -> list[guards.Commit]:
@@ -84,7 +104,8 @@ def main(argv: list[str] | None = None) -> int:
     sub.add_parser("packs", help="パックの必須項目・参照・期限・取得用コード")
     sub.add_parser("skills", help="skills/ の前置き・行数・取得用のコード・名指ししたファイル")
     sub.add_parser("areas", help="パックの地域の台帳と、{area} を使うサイトの area_key")
-    sub.add_parser("all", help="spec の例・rules・packs・skills・areas・リンク切れをまとめて検査する")
+    sub.add_parser("eval", help="評価用データの項目と正解の書式・id の食い違い")
+    sub.add_parser("all", help="spec の例・rules・packs・skills・areas・eval・リンク切れをまとめて検査する")
     pv = sub.add_parser(
         "privacy", help="記録と報告に、受け取りの地域と手渡しの範囲の地名が残っていないか（手元で使う）"
     )
@@ -95,6 +116,8 @@ def main(argv: list[str] | None = None) -> int:
     dc = sub.add_parser("dco", help="base..head のコミット（マージを除く）に DCO の署名があるか")
     dc.add_argument("--base", required=True)
     dc.add_argument("--head", required=True)
+    ef = sub.add_parser("eval-frozen", help="base で凍結されていた評価用データの版が変わっていないか")
+    ef.add_argument("--base", required=True, help="比べる元のコミット")
     args = ap.parse_args(argv)  # 使い方の誤りは argparse が終了コード 2 で終える
 
     root = args.root
@@ -118,9 +141,13 @@ def main(argv: list[str] | None = None) -> int:
         except st.SettingsError as e:
             print(f"使い方の誤り: {e}", file=sys.stderr)
             return 2
-    elif args.cmd in ("ledger", "dco"):
+    elif args.cmd == "eval":
+        findings = evalset.check_eval(root)
+    elif args.cmd in ("ledger", "dco", "eval-frozen"):
         try:
-            if args.cmd == "ledger":
+            if args.cmd == "eval-frozen":
+                findings = evalset.check_frozen(_eval_files_at(root, args.base), _eval_files_now(root))
+            elif args.cmd == "ledger":
                 head = (root / guards.LEDGER).read_text(encoding="utf-8")
                 findings = guards.check_ledger(_ledger_at(root, args.base), head)
             else:
@@ -129,7 +156,7 @@ def main(argv: list[str] | None = None) -> int:
             print(f"使い方の誤り: {e}", file=sys.stderr)
             return 2
     else:
-        findings = checks.check_all(root, args.today)
+        findings = checks.check_all(root, args.today) + evalset.check_eval(root)
 
     errors = [f for f in findings if f.level == "error"]
     warnings = [f for f in findings if f.level == "warning"]
