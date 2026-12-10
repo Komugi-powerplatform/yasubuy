@@ -26,5 +26,5 @@
 
 ## 6. 仕上げ
 
-- [ ] 6.1 PR を出し、CI（check・dco）が通る
-- [ ] 6.2 `oss-vet check-proposal . add-eval-v1 --stage archive` が通る
+- [x] 6.1 PR を出し、CI（check・dco）が通る
+- [x] 6.2 `oss-vet check-proposal . add-eval-v1 --stage archive` が通る
