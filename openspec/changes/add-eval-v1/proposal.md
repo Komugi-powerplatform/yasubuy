@@ -9,8 +9,8 @@
 ## What Changes
 
 - **評価用データの書式（`eval/README.md`・`eval/schema/`）**: 1 件の項目は、候補の行から抜き出した次の項目だけを持つ。
-  - `id`（`<調査の短い名前>#<番号>`）・`case`（品目の短い名前。例 `switch-oled`）・`site`・`url`・`ts`（取得日時）・`target`・`receipt`・`price_kind`・`total`・`total_has_unknown`・`signals`・`unverified`・`recorded_tier`（記録のときの段）・`match_result`・`spec_version`
-  - 題名・判定の理由（`match.reason`・`exclude_reason`）・`note` は入れない（ページの本文の写しになるため。原則 10）。URL の地域の部分は記録のまま `{area}`。
+  - `id`（`<調査の短い名前>#<番号>`）・`case`（品目の短い名前。例 `switch-oled`）・`site`・`ts`（取得日時）・`target`・`receipt`・`price_kind`・`total`・`total_has_unknown`・`signals`・`unverified`・`recorded_tier`（記録のときの段）・`match_result`・`spec_version`
+  - 題名・判定の理由（`match.reason`・`exclude_reason`）・`note` は入れない（ページの本文の写しになるため。原則 10）。出品や店の URL も入れない（実在の出品を段と並べると名指しになるため。原則 7・D-0071。実装中に分かり、ユーザーが決めた）。
 - **正解（`eval/v1/labels.jsonl`）**: 1 行に `id`・`tier`（メンテナーが付けた段）・`said`（メンテナーの発言の原文）・`ts`。道具は正解を推し量って書かない。メンテナーが会話や PR で言った段だけを、発言の原文とともに書き込む。
 - **道具 `tools/yasubuy_eval.py`**:
   - `extract`: 調査のディレクトリ（`runs/…`）から項目を抜き出す。記録が `check schema` を誤りなしで通り、`spec_version` が 0.2.0 のものだけを受け付ける。抜き出した結果に、利用者の差分の受け取りの地域が残っていないかを `privacy` と同じ方法で確かめ、残っていれば書かずに止まる。
@@ -20,7 +20,7 @@
 - **検査（`tools/yasubuy_check.py`）**:
   - `eval`（`all` に含める）: 項目と正解の書式、入れてはいけない項目がないこと、正解の id が項目にあること、1 つの id に正解が 1 行だけであること。
   - `eval-frozen --base <コミット>`（CI）: base で `FROZEN` があった版のファイルが変わっていれば誤り。
-- **文書**: `eval/README.md`（書式と採点の手順と正解の付け方）、CONTRIBUTING・GOVERNANCE の評価用データの節に道具を書き足す。README の状態の欄を直す。チェックリストの項目は、凍結したときに埋める。
+- **文書**: `eval/README.md`（書式と採点の手順と正解の付け方）、CONTRIBUTING・GOVERNANCE の評価用データの節に道具を書き足す。README の状態の欄を直す。原則 10 と GOVERNANCE の表の「URL」は、置いてよいものの上限なので変えない（原則の変更には意見期間が要る）。チェックリストの項目は、凍結したときに埋める。
 - CHANGELOG に足す。
 
 この変更で作るのは、`eval/v1/items.jsonl`（抜き出した項目）と、道具と検査までとする。正解はメンテナーが付け、すべて付いたら凍結する（別の作業）。
@@ -54,6 +54,7 @@
 |---|---|---|
 | pypi:jsonschema | pass | 採用（既存の依存のまま。版は変えない）。項目と正解の書式の検査に使う |
 | pypi:pyyaml | warn | 採用（既存の依存のまま。版は変えない）。規則を読むのに使う。warn はスコアカード（4.8）と依存の情報の未取得によるもので、この変更で新しく入れる依存ではないので許す |
+| pypi:pycm | fail | 見送り。総合の fail は adoption（週間ダウンロード 2,720 < 10,000、スター 1,507）によるもので、scorecard は warn（5.2）、ライセンス・保守・脆弱性・依存（推移的依存 2 件）は pass。多クラスの混同行列とクラスごとの統計を出せるが、使うのは段ごとの割合と取り違えの表だけで、数十行で足りる。fail の候補をユーザーの決定なしに入れない |
 | pypi:scikit-learn | pass | 見送り。評価は pass だが、取り違えの表と段ごとの割合だけなら数十行で足り、numpy・scipy を含む重い依存を入れる理由にならない |
 
 ## 作らないもの
